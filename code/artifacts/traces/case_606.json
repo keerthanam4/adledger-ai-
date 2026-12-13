@@ -1,0 +1,125 @@
+{
+  "case_id": "case_606",
+  "campaign_id": "campaign_11",
+  "request": {
+    "case_id": "case_606",
+    "campaign_id": "campaign_11",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for net contribution from retained eligible playsets? Use delivery_2352 as the reference extract for this review. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+    "as_of": "2026-12-20",
+    "decision_deadline": "2026-12-23",
+    "budget_usd": 125.0,
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "outcome_value_usd": 26.0,
+    "incentive_cost_usd": null,
+    "secondary_metric": "late_gift_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded barnes-and-noble.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "3 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "4 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": true
+      },
+      "summary": "5 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1364"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1364"
+        },
+        "spend_usd": 1320.5,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 3359.5,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "unit": "percent",
+          "value": 4.44,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_2352",
+        "detail": "Reference delivery extract for review showing funnel click performance on ad_50 in scope_1363 (Northeast iOS)."
+      },
+      {
+        "source_id": "delivery_2349",
+        "detail": "Historical performance for ad_50 in scope_1364 demonstrating strong positive net value per dollar (2.5441) and compliant late gift delivery rate (4.44%)."
+      },
+      {
+        "source_id": "delivery_2350",
+        "detail": "Historical performance for ad_51 in scope_1364 demonstrating lower net value per dollar (1.7565) and higher late delivery rate (6.52%)."
+      },
+      {
+        "source_id": "scope_1364",
+        "detail": "Eligible scope for US Northeast Facebook feed (iOS) with max spend cap USD 125."
+      }
+    ],
+    "rationale": "Reviewing past delivery extract delivery_2352 alongside delivered performance in scope_1364 (delivery_2349 and delivery_2350), ad_50 (Cozy Cottage playset) proves to be a reliable benchmark and superior performer, delivering a net value per dollar of $2.5441 and a late gift delivery rate of 4.44% (well within the <= 8.0% limit). In contrast, ad_51 delivers a lower net value per dollar ($1.7565) and a higher late gift delivery rate (6.52%). Scope_1364 is the sole eligible scope with an active spend cap of USD 125.0. Therefore, the entire available budget of USD 125.0 is allocated to ad_50 in scope_1364."
+  },
+  "csv_row": {
+    "case_id": "case_606",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1364\"},\"allocation_usd\":125.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1364\"},\"spend_usd\":1320.5,\"qualifying_outcomes\":180,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":3359.5,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"percent\",\"value\":4.44,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2352\",\"detail\":\"Reference delivery extract for review showing funnel click performance on ad_50 in scope_1363 (Northeast iOS).\"},{\"source_id\":\"delivery_2349\",\"detail\":\"Historical performance for ad_50 in scope_1364 demonstrating strong positive net value per dollar (2.5441) and compliant late gift delivery rate (4.44%).\"},{\"source_id\":\"delivery_2350\",\"detail\":\"Historical performance for ad_51 in scope_1364 demonstrating lower net value per dollar (1.7565) and higher late delivery rate (6.52%).\"},{\"source_id\":\"scope_1364\",\"detail\":\"Eligible scope for US Northeast Facebook feed (iOS) with max spend cap USD 125.\"}]",
+    "rationale": "Reviewing past delivery extract delivery_2352 alongside delivered performance in scope_1364 (delivery_2349 and delivery_2350), ad_50 (Cozy Cottage playset) proves to be a reliable benchmark and superior performer, delivering a net value per dollar of $2.5441 and a late gift delivery rate of 4.44% (well within the <= 8.0% limit). In contrast, ad_51 delivers a lower net value per dollar ($1.7565) and a higher late gift delivery rate (6.52%). Scope_1364 is the sole eligible scope with an active spend cap of USD 125.0. Therefore, the entire available budget of USD 125.0 is allocated to ad_50 in scope_1364."
+  }
+}

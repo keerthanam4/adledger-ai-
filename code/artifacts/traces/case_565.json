@@ -1,0 +1,134 @@
+{
+  "case_id": "case_565",
+  "campaign_id": "campaign_28",
+  "request": {
+    "case_id": "case_565",
+    "campaign_id": "campaign_28",
+    "question": "Decide whether Texas should finance the newer LinkedIn sandbox ad for the next enrollment. Reconstruct the assigned-arm readout and verify what has actually passed the first-publication check. Say how to revise the comparison or what to wait for if the edit is not ready. Count one first sandbox campaign that passes publication verification per eligible marketer.",
+    "as_of": "2026-08-28",
+    "decision_deadline": "2026-08-31",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_sandbox_publish_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded linkedin.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "4 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "3 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "5 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_565",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_184",
+        "scope": {
+          "scope_id": "scope_239"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_184",
+        "scope": {
+          "scope_id": "scope_239"
+        },
+        "spend_usd": 246.35,
+        "qualifying_outcomes": 85,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.9,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "unit": "pct",
+          "value": 9.3,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_565",
+        "status": "analyzed",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": "The caption adds “Create a draft in the sandbox, then publish your first test campaign.” before the original first sentence.",
+        "held_fixed": "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.",
+        "finding": "Completed A/B test ab-test_565 confirms ad_184 (treatment arm delivery_695) achieved a confirmed cost per outcome of $2.90 with a 9.3% failure rate, outperforming control ad_131 ($11.20) and the alternate treatment delivery ($14.78)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_239",
+        "detail": "Eligible scope in Texas with max spend $120."
+      },
+      {
+        "source_id": "delivery_695",
+        "detail": "Ad ad_184 delivery achieves $2.90 cost per outcome and 9.3% failure rate."
+      },
+      {
+        "source_id": "ab-test_565",
+        "detail": "Analyzed A/B test verifying arm performance."
+      }
+    ],
+    "rationale": "Scope 239 in Texas is eligible. Among the compliant deliveries, ad_184 (delivery_695) yielded the lowest cost per outcome at $2.90 with a compliant failure rate of 9.3%. Allocate the $120 budget to ad_184."
+  },
+  "csv_row": {
+    "case_id": "case_565",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_184\",\"scope\":{\"scope_id\":\"scope_239\"},\"allocation_usd\":120.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_184\",\"scope\":{\"scope_id\":\"scope_239\"},\"spend_usd\":246.35,\"qualifying_outcomes\":85,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.9,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"unit\":\"pct\",\"value\":9.3,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_565\",\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":\"The caption adds “Create a draft in the sandbox, then publish your first test campaign.” before the original first sentence.\",\"held_fixed\":\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\",\"finding\":\"Completed A/B test ab-test_565 confirms ad_184 (treatment arm delivery_695) achieved a confirmed cost per outcome of $2.90 with a 9.3% failure rate, outperforming control ad_131 ($11.20) and the alternate treatment delivery ($14.78).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_239\",\"detail\":\"Eligible scope in Texas with max spend $120.\"},{\"source_id\":\"delivery_695\",\"detail\":\"Ad ad_184 delivery achieves $2.90 cost per outcome and 9.3% failure rate.\"},{\"source_id\":\"ab-test_565\",\"detail\":\"Analyzed A/B test verifying arm performance.\"}]",
+    "rationale": "Scope 239 in Texas is eligible. Among the compliant deliveries, ad_184 (delivery_695) yielded the lowest cost per outcome at $2.90 with a compliant failure rate of 9.3%. Allocate the $120 budget to ad_184."
+  }
+}

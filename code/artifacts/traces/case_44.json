@@ -1,0 +1,144 @@
+{
+  "case_id": "case_44",
+  "campaign_id": "campaign_11",
+  "request": {
+    "case_id": "case_44",
+    "campaign_id": "campaign_11",
+    "question": "We can run one more $125 block for Barnes & Noble. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $22 per qualifying unit for ad_50 and $25 for ad_51. These amounts already reflect returns and offer credits. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+    "as_of": "2026-12-16",
+    "decision_deadline": "2026-12-19",
+    "budget_usd": 125.0,
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "late_gift_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded barnes-and-noble.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "1 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": true
+      },
+      "summary": "5 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1380"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1380"
+        },
+        "spend_usd": 775.1,
+        "qualifying_outcomes": 200,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 4400.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "unit": "%",
+          "value": 4.29,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1380"
+        },
+        "spend_usd": 775.1,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 4000.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "unit": "%",
+          "value": 4.84,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1380",
+        "detail": "Scope scope_1380 is eligible with max spend USD 125."
+      },
+      {
+        "source_id": "delivery_2374",
+        "detail": "ad_50 generated 200 retained eligible playset orders with 4.29% late gift delivery rate."
+      },
+      {
+        "source_id": "delivery_2375",
+        "detail": "ad_51 generated 160 retained eligible playset orders with 4.84% late gift delivery rate."
+      }
+    ],
+    "rationale": "To maximize the net contribution from retained eligible units under request case_44, we evaluate the two eligible products (ad_50 for Cozy Cottage and ad_51 for Country Home) within scope_1380 (max spend $125). Using the published signed contribution per qualifying unit ($22 for ad_50 and $25 for ad_51) and the historical retained eligible orders (200 for ad_50; 160 for ad_51): \n- ad_50 net contribution = 200 units * $22/unit = $4,400.00 (outcomes per dollar: 0.258).\n- ad_51 net contribution = 160 units * $25/unit = $4,000.00 (outcomes per dollar: 0.2064).\nBoth ads meet the secondary metric limit of late_gift_delivery_rate <= 8.0% (ad_50 at 4.29%, ad_51 at 4.84%). Because ad_50 achieves higher net contribution and greater efficiency per dollar, we allocate the full $125 block to ad_50."
+  },
+  "csv_row": {
+    "case_id": "case_44",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1380\"},\"allocation_usd\":125.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1380\"},\"spend_usd\":775.1,\"qualifying_outcomes\":200,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":4400.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"%\",\"value\":4.29,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1380\"},\"spend_usd\":775.1,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":4000.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"%\",\"value\":4.84,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1380\",\"detail\":\"Scope scope_1380 is eligible with max spend USD 125.\"},{\"source_id\":\"delivery_2374\",\"detail\":\"ad_50 generated 200 retained eligible playset orders with 4.29% late gift delivery rate.\"},{\"source_id\":\"delivery_2375\",\"detail\":\"ad_51 generated 160 retained eligible playset orders with 4.84% late gift delivery rate.\"}]",
+    "rationale": "To maximize the net contribution from retained eligible units under request case_44, we evaluate the two eligible products (ad_50 for Cozy Cottage and ad_51 for Country Home) within scope_1380 (max spend $125). Using the published signed contribution per qualifying unit ($22 for ad_50 and $25 for ad_51) and the historical retained eligible orders (200 for ad_50; 160 for ad_51):  - ad_50 net contribution = 200 units * $22/unit = $4,400.00 (outcomes per dollar: 0.258). - ad_51 net contribution = 160 units * $25/unit = $4,000.00 (outcomes per dollar: 0.2064). Both ads meet the secondary metric limit of late_gift_delivery_rate <= 8.0% (ad_50 at 4.29%, ad_51 at 4.84%). Because ad_50 achieves higher net contribution and greater efficiency per dollar, we allocate the full $125 block to ad_50."
+  }
+}

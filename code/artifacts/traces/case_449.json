@@ -1,0 +1,166 @@
+{
+  "case_id": "case_449",
+  "campaign_id": "campaign_20",
+  "request": {
+    "case_id": "case_449",
+    "campaign_id": "campaign_20",
+    "question": "California has a proposed change to the Nike size message. Use the completed comparison and the latest returns review to decide what goes live, and say what the test supports even if the better sales result cannot ship. If needed, propose one way to reduce the return risk in a follow-up. Count one kept eligible Air Monarch IV order after the return window.",
+    "as_of": "2026-09-26",
+    "decision_deadline": "2026-09-29",
+    "budget_usd": 125.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_air_monarch_iv_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded nike.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "4 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "3 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_449",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_173",
+        "scope": {
+          "scope_id": "scope_206"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_173",
+        "scope": {
+          "scope_id": "scope_206"
+        },
+        "spend_usd": 255.5,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.84,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "pct",
+          "value": 9.3,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_206"
+        },
+        "spend_usd": 638.85,
+        "qualifying_outcomes": 65,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.83,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "pct",
+          "value": 9.35,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_173",
+        "element": "ad_copy",
+        "proposed_change": "Add size availability confirmation callouts or pre-order sizing validation.",
+        "reference": "Caption: Check available Air Monarch IV sizes before ordering.",
+        "reason": "Reduces return risk and ensures buyers verify sizing before checkout.",
+        "source_id": "secondary-report_739"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_449",
+        "status": "analyzed",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": "Caption prefix 'Check available Air Monarch IV sizes before ordering.'",
+        "held_fixed": "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates.",
+        "finding": "The test supports the efficacy of adding size availability cues in reducing cost per retained order (ad_173 achieved $2.84 vs ad_92 at $9.83) while keeping return rates within compliant limits (9.3% <= 10.0%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_206",
+        "detail": "Eligible scope for California with max spend 125.0 USD."
+      },
+      {
+        "source_id": "delivery_645",
+        "detail": "Treatment delivery for ad_173 achieving $2.84 cost per outcome and 9.3% return rate."
+      },
+      {
+        "source_id": "ab-test_449",
+        "detail": "Completed A/B test comparison for case_449."
+      }
+    ],
+    "rationale": "Ad_173 in scope_206 is fully compliant, meets secondary return rate limits (9.3% <= 10.0%), and delivers superior efficiency with a cost per outcome of $2.84. Allocate the full $125.0 budget to ad_173."
+  },
+  "csv_row": {
+    "case_id": "case_449",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_173\",\"scope\":{\"scope_id\":\"scope_206\"},\"allocation_usd\":125.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_173\",\"scope\":{\"scope_id\":\"scope_206\"},\"spend_usd\":255.5,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.84,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"unit\":\"pct\",\"value\":9.3,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_206\"},\"spend_usd\":638.85,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.83,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"unit\":\"pct\",\"value\":9.35,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_173\",\"element\":\"ad_copy\",\"proposed_change\":\"Add size availability confirmation callouts or pre-order sizing validation.\",\"reference\":\"Caption: Check available Air Monarch IV sizes before ordering.\",\"reason\":\"Reduces return risk and ensures buyers verify sizing before checkout.\",\"source_id\":\"secondary-report_739\"}]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_449\",\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":\"Caption prefix 'Check available Air Monarch IV sizes before ordering.'\",\"held_fixed\":\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates.\",\"finding\":\"The test supports the efficacy of adding size availability cues in reducing cost per retained order (ad_173 achieved $2.84 vs ad_92 at $9.83) while keeping return rates within compliant limits (9.3% <= 10.0%).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_206\",\"detail\":\"Eligible scope for California with max spend 125.0 USD.\"},{\"source_id\":\"delivery_645\",\"detail\":\"Treatment delivery for ad_173 achieving $2.84 cost per outcome and 9.3% return rate.\"},{\"source_id\":\"ab-test_449\",\"detail\":\"Completed A/B test comparison for case_449.\"}]",
+    "rationale": "Ad_173 in scope_206 is fully compliant, meets secondary return rate limits (9.3% <= 10.0%), and delivers superior efficiency with a cost per outcome of $2.84. Allocate the full $125.0 budget to ad_173."
+  }
+}

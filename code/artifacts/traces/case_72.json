@@ -1,0 +1,135 @@
+{
+  "case_id": "case_72",
+  "campaign_id": "campaign_19",
+  "request": {
+    "case_id": "case_72",
+    "campaign_id": "campaign_19",
+    "question": "Can we use Meesho to set an engagement target for the next creative test? Which client spend still makes sense for first paid delivered eligible app orders? Use delivery_1984 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+    "as_of": "2026-11-21",
+    "decision_deadline": "2026-11-24",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_order_delivery_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded flipkart.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": true
+      },
+      "summary": "13 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_72",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1097"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1097"
+        },
+        "spend_usd": 768.74,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.23,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "unit": "pct",
+          "value": 6.25,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "ad_copy",
+        "proposed_change": "Incorporate clear new-user discount and value-add callouts like free delivery and easy returns inspired by peer creatives.",
+        "reference": "ad_91 copy: 'Another reason to try Meesho? 🤩 Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns'",
+        "reason": "Peer creative ad_91 successfully drove high engagement and conversion volume in delivery_1984, establishing a benchmark engagement target and persuasive structure for first-time shoppers.",
+        "source_id": "delivery_1984"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_72",
+        "detail": "Client request and constraints for case_72."
+      },
+      {
+        "source_id": "scope_1097",
+        "detail": "Eligible scope in Hyderabad on Facebook feed with $120.0 max spend."
+      },
+      {
+        "source_id": "delivery_1981",
+        "detail": "Historical performance for ad_85 showing $5.23 CPO and 6.25% failure rate."
+      },
+      {
+        "source_id": "delivery_1984",
+        "detail": "Peer reference delivery extract from Meesho showcasing high interaction and conversion metrics."
+      }
+    ],
+    "rationale": "Ad_85 is the top-performing eligible and compliant ad in scope_1097 with a cost per outcome of $5.23 and a secondary failure rate of 6.25% (well within the 10% limit). The $120.0 budget is allocated entirely to ad_85. Meesho's peer creative (ad_91) inspires an engagement-focused recommendation featuring explicit first-order discount and service benefits."
+  },
+  "csv_row": {
+    "case_id": "case_72",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1097\"},\"allocation_usd\":120.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1097\"},\"spend_usd\":768.74,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.23,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"unit\":\"pct\",\"value\":6.25,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"ad_copy\",\"proposed_change\":\"Incorporate clear new-user discount and value-add callouts like free delivery and easy returns inspired by peer creatives.\",\"reference\":\"ad_91 copy: 'Another reason to try Meesho? 🤩 Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns'\",\"reason\":\"Peer creative ad_91 successfully drove high engagement and conversion volume in delivery_1984, establishing a benchmark engagement target and persuasive structure for first-time shoppers.\",\"source_id\":\"delivery_1984\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_72\",\"detail\":\"Client request and constraints for case_72.\"},{\"source_id\":\"scope_1097\",\"detail\":\"Eligible scope in Hyderabad on Facebook feed with $120.0 max spend.\"},{\"source_id\":\"delivery_1981\",\"detail\":\"Historical performance for ad_85 showing $5.23 CPO and 6.25% failure rate.\"},{\"source_id\":\"delivery_1984\",\"detail\":\"Peer reference delivery extract from Meesho showcasing high interaction and conversion metrics.\"}]",
+    "rationale": "Ad_85 is the top-performing eligible and compliant ad in scope_1097 with a cost per outcome of $5.23 and a secondary failure rate of 6.25% (well within the 10% limit). The $120.0 budget is allocated entirely to ad_85. Meesho's peer creative (ad_91) inspires an engagement-focused recommendation featuring explicit first-order discount and service benefits."
+  }
+}

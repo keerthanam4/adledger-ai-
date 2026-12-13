@@ -1,0 +1,140 @@
+{
+  "case_id": "case_339",
+  "campaign_id": "campaign_11",
+  "request": {
+    "case_id": "case_339",
+    "campaign_id": "campaign_11",
+    "question": "The client asks why playset carts and orders placed and the final result disagree. Where should the next $125 go? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+    "as_of": "2026-12-18",
+    "decision_deadline": "2026-12-21",
+    "budget_usd": 125.0,
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "outcome_value_usd": 26.0,
+    "incentive_cost_usd": null,
+    "secondary_metric": "late_gift_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded barnes-and-noble.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "5 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_339",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_498"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_498"
+        },
+        "spend_usd": 1368.15,
+        "qualifying_outcomes": 390,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 8771.85,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "unit": "%",
+          "value": 5.34,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_498"
+        },
+        "spend_usd": 1368.15,
+        "qualifying_outcomes": 300,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 6431.85,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "unit": "%",
+          "value": 5.33,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_498",
+        "detail": "Eligible scope in US Northeast with max spend $125.0."
+      },
+      {
+        "source_id": "delivery_1072",
+        "detail": "ad_50 delivery in scope_498 achieved net value per dollar of 6.4115 and 390 qualifying outcomes."
+      },
+      {
+        "source_id": "delivery_1073",
+        "detail": "ad_51 delivery in scope_498 achieved net value per dollar of 4.7011 and 300 qualifying outcomes."
+      }
+    ],
+    "rationale": "Scope_498 is the eligible scope with a $125.0 max spend. Both ad_50 and ad_51 are compliant, but ad_50 demonstrates superior efficiency with a net_value_per_dollar of 6.4115 compared to ad_51's 4.7011. The full $125.0 budget is allocated to ad_50."
+  },
+  "csv_row": {
+    "case_id": "case_339",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_498\"},\"allocation_usd\":125.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_498\"},\"spend_usd\":1368.15,\"qualifying_outcomes\":390,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":8771.85,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"%\",\"value\":5.34,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_498\"},\"spend_usd\":1368.15,\"qualifying_outcomes\":300,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":6431.85,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"%\",\"value\":5.33,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_498\",\"detail\":\"Eligible scope in US Northeast with max spend $125.0.\"},{\"source_id\":\"delivery_1072\",\"detail\":\"ad_50 delivery in scope_498 achieved net value per dollar of 6.4115 and 390 qualifying outcomes.\"},{\"source_id\":\"delivery_1073\",\"detail\":\"ad_51 delivery in scope_498 achieved net value per dollar of 4.7011 and 300 qualifying outcomes.\"}]",
+    "rationale": "Scope_498 is the eligible scope with a $125.0 max spend. Both ad_50 and ad_51 are compliant, but ad_50 demonstrates superior efficiency with a net_value_per_dollar of 6.4115 compared to ad_51's 4.7011. The full $125.0 budget is allocated to ad_50."
+  }
+}

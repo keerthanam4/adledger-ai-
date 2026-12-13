@@ -1,0 +1,155 @@
+{
+  "case_id": "case_59",
+  "campaign_id": "campaign_22",
+  "request": {
+    "case_id": "case_59",
+    "campaign_id": "campaign_22",
+    "question": "CHAGEE has one Los Angeles pickup placement and finance now cares about contribution from the whole pickup basket. Use the signed contribution terms for each ad and choose the better economic booking inside the cancellation ceiling. Count each paid featured tiramisu drink order once, after fulfillment. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+    "as_of": "2026-07-24",
+    "decision_deadline": "2026-07-26",
+    "budget_usd": 135.0,
+    "objective": "net_value",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": 0.55,
+    "secondary_metric": "paid_pickup_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded chagee.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 2 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": false,
+      "errors": [
+        "Allocation contradicts decision_metrics_json in scope_340: funded ad_102 (134.12), but compliant ad_101 (172.62) is strictly better."
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_340"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_340"
+        },
+        "spend_usd": 135.0,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 46.65,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "pct",
+          "value": 6.19,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_340"
+        },
+        "spend_usd": 0.0,
+        "qualifying_outcomes": 28,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 26.1,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "pct",
+          "value": 5.88,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_340",
+        "detail": "Los Angeles scope ID and max spend 135.0 USD."
+      },
+      {
+        "source_id": "ad-limit_737",
+        "detail": "Ad 101 finance terms: contribution is $9.20 per order before incentive for full $135 booking."
+      },
+      {
+        "source_id": "ad-limit_739",
+        "detail": "Ad 102 finance terms: contribution is $6.30 per order before incentive for full $135 booking."
+      },
+      {
+        "source_id": "delivery_831",
+        "detail": "Ad 102 historical outcomes per dollar 0.2148, cancellation rate 5.88%."
+      },
+      {
+        "source_id": "delivery_832",
+        "detail": "Ad 101 historical outcomes per dollar 0.1562, cancellation rate 6.19%."
+      }
+    ],
+    "rationale": "Both ads in scope_340 meet the secondary cancellation rate limit (ad_102 at 5.88% and ad_101 at 6.19%, both <= 8.0%). Projected qualifying outcomes for the full $135 budget: ad_102 yields floor(135 * 0.2148) = 28 outcomes; ad_101 yields floor(135 * 0.1562) = 21 outcomes. Net value calculation per ad: ad_102 contribution per order after incentive = $6.30 - $0.55 = $5.75; total contribution = 28 * $5.75 = $161.00; net value = $161.00 - $135.00 reservation price = $26.10. For ad_101: contribution per order after incentive = $9.20 - $0.55 = $8.65; total contribution = 21 * $8.65 = $181.65; net value = $181.65 - $135.00 = $46.65. Ad_101 provides higher net value ($46.65 vs $26.10) and is selected for the full $135 budget allocation."
+  },
+  "csv_row": {
+    "case_id": "case_59",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_340\"},\"allocation_usd\":135.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_340\"},\"spend_usd\":135.0,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":46.65,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"pct\",\"value\":6.19,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_340\"},\"spend_usd\":0.0,\"qualifying_outcomes\":28,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":26.1,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"pct\",\"value\":5.88,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_340\",\"detail\":\"Los Angeles scope ID and max spend 135.0 USD.\"},{\"source_id\":\"ad-limit_737\",\"detail\":\"Ad 101 finance terms: contribution is $9.20 per order before incentive for full $135 booking.\"},{\"source_id\":\"ad-limit_739\",\"detail\":\"Ad 102 finance terms: contribution is $6.30 per order before incentive for full $135 booking.\"},{\"source_id\":\"delivery_831\",\"detail\":\"Ad 102 historical outcomes per dollar 0.2148, cancellation rate 5.88%.\"},{\"source_id\":\"delivery_832\",\"detail\":\"Ad 101 historical outcomes per dollar 0.1562, cancellation rate 6.19%.\"}]",
+    "rationale": "Both ads in scope_340 meet the secondary cancellation rate limit (ad_102 at 5.88% and ad_101 at 6.19%, both <= 8.0%). Projected qualifying outcomes for the full $135 budget: ad_102 yields floor(135 * 0.2148) = 28 outcomes; ad_101 yields floor(135 * 0.1562) = 21 outcomes. Net value calculation per ad: ad_102 contribution per order after incentive = $6.30 - $0.55 = $5.75; total contribution = 28 * $5.75 = $161.00; net value = $161.00 - $135.00 reservation price = $26.10. For ad_101: contribution per order after incentive = $9.20 - $0.55 = $8.65; total contribution = 21 * $8.65 = $181.65; net value = $181.65 - $135.00 = $46.65. Ad_101 provides higher net value ($46.65 vs $26.10) and is selected for the full $135 budget allocation."
+  }
+}

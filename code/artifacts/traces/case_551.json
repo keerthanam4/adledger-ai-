@@ -1,0 +1,154 @@
+{
+  "case_id": "case_551",
+  "campaign_id": "campaign_29",
+  "request": {
+    "case_id": "case_551",
+    "campaign_id": "campaign_29",
+    "question": "Which creative earns the next $125 when the client is optimizing for first submitted reviews of passing agent changes and caps the first exercise test failure rate at 12%? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+    "as_of": "2026-10-10",
+    "decision_deadline": "2026-10-13",
+    "budget_usd": 125.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_exercise_test_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 12.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded cursor.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_551",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_613"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_613"
+        },
+        "spend_usd": 307.74,
+        "qualifying_outcomes": 51,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.03,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "pct",
+          "value": 10.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_613"
+        },
+        "spend_usd": 307.74,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.66,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "pct",
+          "value": 13.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_136",
+        "element": "ad_copy",
+        "proposed_change": "Use ad_136 copy and CTA ('Sign Up') to maintain compliant failure rates.",
+        "reference": "ad_136",
+        "reason": "ad_135 fails the secondary limit (13.0% > 12.0%), making ad_136 the only eligible and compliant creative.",
+        "source_id": "secondary-report_1317"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_613",
+        "detail": "Northeast scope with $125.0 budget limit."
+      },
+      {
+        "source_id": "delivery_1248",
+        "detail": "ad_135 failed secondary limit (13.0% failure rate)."
+      },
+      {
+        "source_id": "delivery_1249",
+        "detail": "ad_136 passed secondary limit (10.0% failure rate)."
+      }
+    ],
+    "rationale": "ad_135 fails the secondary limit (13.0% test failure rate > 12% limit), rendering it non-compliant. ad_136 is fully compliant (10.0% failure rate) and receives the full $125.0 allocation."
+  },
+  "csv_row": {
+    "case_id": "case_551",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_613\"},\"allocation_usd\":125.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_613\"},\"spend_usd\":307.74,\"qualifying_outcomes\":51,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.03,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"unit\":\"pct\",\"value\":10.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_613\"},\"spend_usd\":307.74,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.66,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"unit\":\"pct\",\"value\":13.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_136\",\"element\":\"ad_copy\",\"proposed_change\":\"Use ad_136 copy and CTA ('Sign Up') to maintain compliant failure rates.\",\"reference\":\"ad_136\",\"reason\":\"ad_135 fails the secondary limit (13.0% > 12.0%), making ad_136 the only eligible and compliant creative.\",\"source_id\":\"secondary-report_1317\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_613\",\"detail\":\"Northeast scope with $125.0 budget limit.\"},{\"source_id\":\"delivery_1248\",\"detail\":\"ad_135 failed secondary limit (13.0% failure rate).\"},{\"source_id\":\"delivery_1249\",\"detail\":\"ad_136 passed secondary limit (10.0% failure rate).\"}]",
+    "rationale": "ad_135 fails the secondary limit (13.0% test failure rate > 12% limit), rendering it non-compliant. ad_136 is fully compliant (10.0% failure rate) and receives the full $125.0 allocation."
+  }
+}

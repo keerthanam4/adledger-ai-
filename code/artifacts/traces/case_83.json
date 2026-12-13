@@ -1,0 +1,138 @@
+{
+  "case_id": "case_83",
+  "campaign_id": "campaign_17",
+  "request": {
+    "case_id": "case_83",
+    "campaign_id": "campaign_17",
+    "question": "The client asks whether to revise the next creative after a disappointing launch for attended eligible Kangoo E-Tech test drives. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_75 only if the current cohort has a settled count of zero. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+    "as_of": "2026-04-22",
+    "decision_deadline": "2026-04-26",
+    "budget_usd": 155.0,
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "dealer_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 18.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded renault.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 1 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_83",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_356"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "unallocated_budget_usd": 78.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_356"
+        },
+        "spend_usd": 764.64,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 11.59,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "pct",
+          "value": 15.93,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "comparison_id": null,
+        "status": "proposed",
+        "arms": [
+          "ad_75 control",
+          "ad_75 creative revision"
+        ],
+        "varied": "Creative revision for ad_75",
+        "held_fixed": "Greater London audience, Instagram Stories placement",
+        "decision_rule": "Account note: Recommend a follow-up creative test for ad_75 only if the current cohort has a settled count of zero. Since delivery_855 outcome count is null / pending review and dashboard display count is 0 as of 2026-04-22, follow-up test is recommended once settled.",
+        "estimated_cost_usd": 78.0,
+        "available_for_test_usd": 78.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_855",
+        "detail": "ad_75 delivery has pending outcome count with dashboard display count reported as 0 on 2026-04-22."
+      },
+      {
+        "source_id": "delivery_856",
+        "detail": "ad_76 has confirmed 66 outcomes at USD 11.59 and is capped at USD 77.0 by ad-limit_76."
+      },
+      {
+        "source_id": "scope_356",
+        "detail": "Greater London scope max spend is USD 155.0."
+      }
+    ],
+    "rationale": "In case_83, ad_75 has a pending outcome status with dashboard display count at 0, while ad_76 is compliant and capped at USD 77.0 by ad-limit_76. We allocate USD 77.0 to ad_76 and leave USD 78.0 unallocated, proposing a creative test for ad_75 once its cohort is fully settled."
+  },
+  "csv_row": {
+    "case_id": "case_83",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_356\"},\"allocation_usd\":77.0}]",
+    "unallocated_budget_usd": "78",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_356\"},\"spend_usd\":764.64,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":11.59,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"pct\",\"value\":15.93,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"comparison_id\":null,\"status\":\"proposed\",\"arms\":[\"ad_75 control\",\"ad_75 creative revision\"],\"varied\":\"Creative revision for ad_75\",\"held_fixed\":\"Greater London audience, Instagram Stories placement\",\"decision_rule\":\"Account note: Recommend a follow-up creative test for ad_75 only if the current cohort has a settled count of zero. Since delivery_855 outcome count is null / pending review and dashboard display count is 0 as of 2026-04-22, follow-up test is recommended once settled.\",\"estimated_cost_usd\":78.0,\"available_for_test_usd\":78.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_855\",\"detail\":\"ad_75 delivery has pending outcome count with dashboard display count reported as 0 on 2026-04-22.\"},{\"source_id\":\"delivery_856\",\"detail\":\"ad_76 has confirmed 66 outcomes at USD 11.59 and is capped at USD 77.0 by ad-limit_76.\"},{\"source_id\":\"scope_356\",\"detail\":\"Greater London scope max spend is USD 155.0.\"}]",
+    "rationale": "In case_83, ad_75 has a pending outcome status with dashboard display count at 0, while ad_76 is compliant and capped at USD 77.0 by ad-limit_76. We allocate USD 77.0 to ad_76 and leave USD 78.0 unallocated, proposing a creative test for ad_75 once its cohort is fully settled."
+  }
+}

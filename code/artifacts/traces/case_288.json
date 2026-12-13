@@ -1,0 +1,144 @@
+{
+  "case_id": "case_288",
+  "campaign_id": "campaign_06",
+  "request": {
+    "case_id": "case_288",
+    "campaign_id": "campaign_06",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for households with four active lines and completed ports? Use delivery_2155 as the reference extract for this review. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+    "as_of": "2026-03-15",
+    "decision_deadline": "2026-03-19",
+    "budget_usd": 145.0,
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "number_transfer_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded att.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "3 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "4 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_288",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1220"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1220"
+        },
+        "spend_usd": 566.5,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.4,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "pct",
+          "value": 6.67,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1220"
+        },
+        "spend_usd": 566.5,
+        "qualifying_outcomes": 85,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.66,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "pct",
+          "value": 6.67,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1220",
+        "detail": "Dallas-Fort Worth iOS scope is eligible with max spend $145.0."
+      },
+      {
+        "source_id": "scope_1219",
+        "detail": "Scope_1219 is ineligible."
+      },
+      {
+        "source_id": "delivery_2152",
+        "detail": "Ad_28 confirmed $5.40 CPO in scope_1220."
+      },
+      {
+        "source_id": "delivery_2155",
+        "detail": "Reference extract delivery_2155 has unavailable primary metrics and cannot be used as a direct benchmark."
+      }
+    ],
+    "rationale": "In case_288, scope_1220 is the only eligible scope with max spend $145.0 (scopes 1219 and 1221 are ineligible). Delivery_2155 has unavailable metrics so cannot serve as a benchmark. Between compliant ads in scope_1220, ad_28 achieves a lower CPO ($5.40) than ad_29 ($6.66) while meeting secondary limits. We allocate the full $145.0 budget to ad_28."
+  },
+  "csv_row": {
+    "case_id": "case_288",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_1220\"},\"allocation_usd\":145.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_1220\"},\"spend_usd\":566.5,\"qualifying_outcomes\":105,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.4,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"pct\",\"value\":6.67,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1220\"},\"spend_usd\":566.5,\"qualifying_outcomes\":85,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.66,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"pct\",\"value\":6.67,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1220\",\"detail\":\"Dallas-Fort Worth iOS scope is eligible with max spend $145.0.\"},{\"source_id\":\"scope_1219\",\"detail\":\"Scope_1219 is ineligible.\"},{\"source_id\":\"delivery_2152\",\"detail\":\"Ad_28 confirmed $5.40 CPO in scope_1220.\"},{\"source_id\":\"delivery_2155\",\"detail\":\"Reference extract delivery_2155 has unavailable primary metrics and cannot be used as a direct benchmark.\"}]",
+    "rationale": "In case_288, scope_1220 is the only eligible scope with max spend $145.0 (scopes 1219 and 1221 are ineligible). Delivery_2155 has unavailable metrics so cannot serve as a benchmark. Between compliant ads in scope_1220, ad_28 achieves a lower CPO ($5.40) than ad_29 ($6.66) while meeting secondary limits. We allocate the full $145.0 budget to ad_28."
+  }
+}

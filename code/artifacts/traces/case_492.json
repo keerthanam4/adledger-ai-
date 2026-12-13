@@ -1,0 +1,140 @@
+{
+  "case_id": "case_492",
+  "campaign_id": "campaign_26",
+  "request": {
+    "case_id": "case_492",
+    "campaign_id": "campaign_26",
+    "question": "Which additional spend can we actually use for net contribution from retained Coastal Collection orders before the next operating cutoff? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+    "as_of": "2026-06-18",
+    "decision_deadline": "2026-06-21",
+    "budget_usd": 155.0,
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "outcome_value_usd": 42.0,
+    "incentive_cost_usd": null,
+    "secondary_metric": "coastal_collection_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded bose.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 3 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "5 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_492",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_967"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "unallocated_budget_usd": 78.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_966"
+        },
+        "spend_usd": 943.32,
+        "qualifying_outcomes": 276,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 10648.68,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "pct",
+          "value": 4.76,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_967"
+        },
+        "spend_usd": 943.32,
+        "qualifying_outcomes": 204,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 7624.68,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "pct",
+          "value": 4.35,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_966",
+        "detail": "New York scope has zero allocation limit per updated ad-limit_387."
+      },
+      {
+        "source_id": "scope_967",
+        "detail": "Massachusetts scope has ad_124 approved for up to 77.0 USD with meets_limit true."
+      },
+      {
+        "source_id": "ad-limit_387",
+        "detail": "Ad-limit for ad_123 in scope_966 set max spend to 0.0 due to localized stock review."
+      }
+    ],
+    "rationale": "In New York (scope_966), ad_123's spend cap was reduced to $0.00 due to localized stock and contribution reviews. In Massachusetts (scope_967), ad_124 is compliant and approved up to $77.00. We allocate $77.00 to ad_124 in scope_967 and leave the remaining $78.00 unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_492",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_967\"},\"allocation_usd\":77.0}]",
+    "unallocated_budget_usd": "78",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_966\"},\"spend_usd\":943.32,\"qualifying_outcomes\":276,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":10648.68,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"pct\",\"value\":4.76,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_967\"},\"spend_usd\":943.32,\"qualifying_outcomes\":204,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":7624.68,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"pct\",\"value\":4.35,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_966\",\"detail\":\"New York scope has zero allocation limit per updated ad-limit_387.\"},{\"source_id\":\"scope_967\",\"detail\":\"Massachusetts scope has ad_124 approved for up to 77.0 USD with meets_limit true.\"},{\"source_id\":\"ad-limit_387\",\"detail\":\"Ad-limit for ad_123 in scope_966 set max spend to 0.0 due to localized stock review.\"}]",
+    "rationale": "In New York (scope_966), ad_123's spend cap was reduced to $0.00 due to localized stock and contribution reviews. In Massachusetts (scope_967), ad_124 is compliant and approved up to $77.00. We allocate $77.00 to ad_124 in scope_967 and leave the remaining $78.00 unallocated."
+  }
+}

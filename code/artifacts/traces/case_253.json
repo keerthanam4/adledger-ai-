@@ -1,0 +1,117 @@
+{
+  "case_id": "case_253",
+  "campaign_id": "campaign_15",
+  "request": {
+    "case_id": "case_253",
+    "campaign_id": "campaign_15",
+    "question": "Can we commit the last $145 today? The client needs fulfilled featured multipack orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count each paid order for the featured multipack once it is fulfilled.",
+    "as_of": "2026-12-16",
+    "decision_deadline": "2026-12-19",
+    "budget_usd": 145.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "stock_related_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded red-bull.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "1 scopes, 1 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "5 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_253",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_453"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_453"
+        },
+        "spend_usd": 104.45,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.75,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "unit": "pct",
+          "value": 6.25,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_453",
+        "detail": "Scope 453 is eligible with max spend USD 145.0."
+      },
+      {
+        "source_id": "delivery_1003",
+        "detail": "Ad ad_67 has 22 confirmed outcomes (meeting the >= 11 confirmed outcomes requirement) and USD 4.75 cost per outcome."
+      },
+      {
+        "source_id": "delivery_1004",
+        "detail": "Ad ad_68 has 13 confirmed outcomes and USD 8.03 cost per outcome, capped by ad-limit_96 at USD 72.0."
+      }
+    ],
+    "rationale": "Scope 453 is eligible with a max spend of USD 145.0. Ad ad_67 achieves USD 4.75 per outcome with 22 confirmed outcomes (satisfying the requirement of at least 11 confirmed outcomes) and meets the secondary cancellation rate limit (6.25% <= 8.0%). Ad ad_68 is less efficient (USD 8.03) and subject to an ad limit cap. We allocate the full USD 145.0 budget to ad_67."
+  },
+  "csv_row": {
+    "case_id": "case_253",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_453\"},\"allocation_usd\":145.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_453\"},\"spend_usd\":104.45,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.75,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"unit\":\"pct\",\"value\":6.25,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_453\",\"detail\":\"Scope 453 is eligible with max spend USD 145.0.\"},{\"source_id\":\"delivery_1003\",\"detail\":\"Ad ad_67 has 22 confirmed outcomes (meeting the >= 11 confirmed outcomes requirement) and USD 4.75 cost per outcome.\"},{\"source_id\":\"delivery_1004\",\"detail\":\"Ad ad_68 has 13 confirmed outcomes and USD 8.03 cost per outcome, capped by ad-limit_96 at USD 72.0.\"}]",
+    "rationale": "Scope 453 is eligible with a max spend of USD 145.0. Ad ad_67 achieves USD 4.75 per outcome with 22 confirmed outcomes (satisfying the requirement of at least 11 confirmed outcomes) and meets the secondary cancellation rate limit (6.25% <= 8.0%). Ad ad_68 is less efficient (USD 8.03) and subject to an ad limit cap. We allocate the full USD 145.0 budget to ad_67."
+  }
+}

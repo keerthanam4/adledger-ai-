@@ -1,0 +1,140 @@
+{
+  "case_id": "case_158",
+  "campaign_id": "campaign_26",
+  "request": {
+    "case_id": "case_158",
+    "campaign_id": "campaign_26",
+    "question": "We can run one more $155 block for Bose. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-06-16 are $22 per qualifying unit for ad_123 and $25 for ad_124. These amounts already reflect returns and offer credits. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+    "as_of": "2026-06-17",
+    "decision_deadline": "2026-06-20",
+    "budget_usd": 155.0,
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "coastal_collection_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded bose.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "1 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "5 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_158",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1387"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1387"
+        },
+        "spend_usd": 155.0,
+        "qualifying_outcomes": 220,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 4840.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "%",
+          "value": 5.13,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1387"
+        },
+        "spend_usd": 0.0,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 4400.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "%",
+          "value": 4.17,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1387",
+        "detail": "New York Instagram stories scope is eligible with $155 max spend."
+      },
+      {
+        "source_id": "delivery_2383",
+        "detail": "ad_123 achieved 0.2207 outcomes per dollar and $22 contribution per unit."
+      },
+      {
+        "source_id": "delivery_2384",
+        "detail": "ad_124 achieved 0.1765 outcomes per dollar and $25 contribution per unit."
+      }
+    ],
+    "rationale": "Using the signed contribution terms ($22/unit for ad_123 and $25/unit for ad_124) applied to historical delivery qualifying outcomes per dollar (0.2207 for ad_123 yields $4.85 net contribution per spend dollar; 0.1765 for ad_124 yields $4.41 net contribution per spend dollar), ad_123 is more efficient. Both ads meet the return rate limit. Allocating the full $155 to ad_123 maximizes net value."
+  },
+  "csv_row": {
+    "case_id": "case_158",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1387\"},\"allocation_usd\":155.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1387\"},\"spend_usd\":155.0,\"qualifying_outcomes\":220,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":4840.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"%\",\"value\":5.13,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1387\"},\"spend_usd\":0.0,\"qualifying_outcomes\":176,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":4400.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"%\",\"value\":4.17,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1387\",\"detail\":\"New York Instagram stories scope is eligible with $155 max spend.\"},{\"source_id\":\"delivery_2383\",\"detail\":\"ad_123 achieved 0.2207 outcomes per dollar and $22 contribution per unit.\"},{\"source_id\":\"delivery_2384\",\"detail\":\"ad_124 achieved 0.1765 outcomes per dollar and $25 contribution per unit.\"}]",
+    "rationale": "Using the signed contribution terms ($22/unit for ad_123 and $25/unit for ad_124) applied to historical delivery qualifying outcomes per dollar (0.2207 for ad_123 yields $4.85 net contribution per spend dollar; 0.1765 for ad_124 yields $4.41 net contribution per spend dollar), ad_123 is more efficient. Both ads meet the return rate limit. Allocating the full $155 to ad_123 maximizes net value."
+  }
+}

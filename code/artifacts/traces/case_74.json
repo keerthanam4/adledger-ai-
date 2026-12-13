@@ -1,0 +1,151 @@
+{
+  "case_id": "case_74",
+  "campaign_id": "campaign_27",
+  "request": {
+    "case_id": "case_74",
+    "campaign_id": "campaign_27",
+    "question": "Can we commit the last $160 today? The client needs retained orders containing a featured Creme Bar and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+    "as_of": "2026-05-05",
+    "decision_deadline": "2026-05-09",
+    "budget_usd": 160.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "featured_bar_substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded hersheys.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "1 scopes, 1 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_74",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_352"
+        },
+        "allocation_usd": 80.0
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_352"
+        },
+        "allocation_usd": 80.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_352"
+        },
+        "spend_usd": 77.56,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.53,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "pct",
+          "value": 7.27,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_352"
+        },
+        "spend_usd": 77.56,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.97,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "pct",
+          "value": 8.11,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_352",
+        "detail": "Scope 352 is eligible in US / Northeast."
+      },
+      {
+        "source_id": "ad-limit_74",
+        "detail": "Ad limit on ad_128 sets max spend to 80.0 USD."
+      },
+      {
+        "source_id": "delivery_848",
+        "detail": "Ad 127 achieved 22 confirmed outcomes at $3.53 CPO with 7.27% substitution rate."
+      },
+      {
+        "source_id": "delivery_849",
+        "detail": "Ad 128 achieved 13 confirmed outcomes at $5.97 CPO with 8.11% substitution rate."
+      }
+    ],
+    "rationale": "For case_74, scope_352 has two compliant ads (ad_127 and ad_128) exceeding the 11-outcome unproven option threshold. Ad 127 is the most efficient ($3.53 CPO) and is funded up to the remaining budget after ad_128 reaches its $80 cap (ad_128 receives $80.00, ad_127 receives $80.00, total $160.00)."
+  },
+  "csv_row": {
+    "case_id": "case_74",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_352\"},\"allocation_usd\":80.0},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_352\"},\"allocation_usd\":80.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_352\"},\"spend_usd\":77.56,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.53,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"pct\",\"value\":7.27,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_352\"},\"spend_usd\":77.56,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.97,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"pct\",\"value\":8.11,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_352\",\"detail\":\"Scope 352 is eligible in US / Northeast.\"},{\"source_id\":\"ad-limit_74\",\"detail\":\"Ad limit on ad_128 sets max spend to 80.0 USD.\"},{\"source_id\":\"delivery_848\",\"detail\":\"Ad 127 achieved 22 confirmed outcomes at $3.53 CPO with 7.27% substitution rate.\"},{\"source_id\":\"delivery_849\",\"detail\":\"Ad 128 achieved 13 confirmed outcomes at $5.97 CPO with 8.11% substitution rate.\"}]",
+    "rationale": "For case_74, scope_352 has two compliant ads (ad_127 and ad_128) exceeding the 11-outcome unproven option threshold. Ad 127 is the most efficient ($3.53 CPO) and is funded up to the remaining budget after ad_128 reaches its $80 cap (ad_128 receives $80.00, ad_127 receives $80.00, total $160.00)."
+  }
+}

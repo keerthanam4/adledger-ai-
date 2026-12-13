@@ -1,0 +1,179 @@
+{
+  "case_id": "case_330",
+  "campaign_id": "campaign_04",
+  "request": {
+    "case_id": "case_330",
+    "campaign_id": "campaign_04",
+    "question": "The latest performance deck credits one creative for confirmed free-gift claims. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+    "as_of": "2026-12-10",
+    "decision_deadline": "2026-12-12",
+    "budget_usd": 135.0,
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "rejected_eligible_area_claim_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded cadbury.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 2 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_330",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_848"
+        },
+        "allocation_usd": 67.0
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_849"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 33.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_848"
+        },
+        "spend_usd": 905.5,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.47,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "pct",
+          "value": 4.08,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit_pct": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_848"
+        },
+        "spend_usd": 905.5,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 11.32,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "pct",
+          "value": 5.26,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit_pct": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_849"
+        },
+        "spend_usd": 962.1,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 19.24,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "pct",
+          "value": 6.12,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit_pct": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_1613",
+        "detail": "ad_21 achieved $6.47 cost per outcome in scope_848 (Greater London)."
+      },
+      {
+        "source_id": "delivery_1615",
+        "detail": "ad_23 achieved $19.24 cost per outcome in scope_849 (West Midlands)."
+      },
+      {
+        "source_id": "scope_848",
+        "detail": "Scope max spend $67.0."
+      },
+      {
+        "source_id": "scope_849",
+        "detail": "Scope max spend $35.0."
+      }
+    ],
+    "rationale": "In scope_848 (Greater London), ad_21 is the more efficient creative ($6.47 CPO vs $11.32 for ad_23) and is funded up to its $67.0 cap. In scope_849 (West Midlands), ad_23 is the only compliant ad and is funded up to its $35.0 cap. Total allocated spend is $102.0, leaving $33.0 unallocated from the $135.0 budget."
+  },
+  "csv_row": {
+    "case_id": "case_330",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_848\"},\"allocation_usd\":67.0},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_849\"},\"allocation_usd\":35.0}]",
+    "unallocated_budget_usd": "33",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_848\"},\"spend_usd\":905.5,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.47,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"pct\",\"value\":4.08,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit_pct\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_848\"},\"spend_usd\":905.5,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":11.32,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"pct\",\"value\":5.26,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit_pct\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_849\"},\"spend_usd\":962.1,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":19.24,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"pct\",\"value\":6.12,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit_pct\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_1613\",\"detail\":\"ad_21 achieved $6.47 cost per outcome in scope_848 (Greater London).\"},{\"source_id\":\"delivery_1615\",\"detail\":\"ad_23 achieved $19.24 cost per outcome in scope_849 (West Midlands).\"},{\"source_id\":\"scope_848\",\"detail\":\"Scope max spend $67.0.\"},{\"source_id\":\"scope_849\",\"detail\":\"Scope max spend $35.0.\"}]",
+    "rationale": "In scope_848 (Greater London), ad_21 is the more efficient creative ($6.47 CPO vs $11.32 for ad_23) and is funded up to its $67.0 cap. In scope_849 (West Midlands), ad_23 is the only compliant ad and is funded up to its $35.0 cap. Total allocated spend is $102.0, leaving $33.0 unallocated from the $135.0 budget."
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "case_id": "case_388",
+  "campaign_id": "campaign_19",
+  "request": {
+    "case_id": "case_388",
+    "campaign_id": "campaign_19",
+    "question": "The Hyderabad account has two near-identical first-order assets. Check the actual delivered message and the current placement handoff before releasing the budget. State what the comparison supports and a useful next test inside the approved language. Credit one first app order once it is paid, delivered, and eligible for the campaign. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-11-19",
+    "decision_deadline": "2026-11-22",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_order_delivery_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded flipkart.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 4 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": true
+      },
+      "summary": "13 creatives returned"
+    },
+    {
+      "critic": "json_parse_error",
+      "error": "Expecting property name enclosed in double quotes: line 62 column 7 (char 1358)"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_216",
+        "scope": {
+          "scope_id": "scope_1273"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_216",
+        "scope": {
+          "scope_id": "scope_1273"
+        },
+        "spend_usd": 509.04,
+        "qualifying_outcomes": 93,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.47,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "unit": "%",
+          "value": 7.46,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_217",
+        "scope": {
+          "scope_id": "scope_1273"
+        },
+        "spend_usd": 509.04,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.38,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "unit": "%",
+          "value": 7.81,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "media_path": "media/flipkart/apparel-first-order-2747340085716616.jpg",
+        "element": "cta",
+        "proposed_change": "Change CTA from 'Shop Now' to 'Learn More' while keeping English body copy and approved media asset fixed.",
+        "reference": "ad_variant_id: ad_216 vs ad_217 / ad_171 vs ad_172",
+        "reason": "Test whether a lower-friction button ('Learn More') improves conversion efficiency for first-time app visitors in Hyderabad within approved English body copy.",
+        "source_id": "ad_216"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_388",
+        "status": "analyzed",
+        "arms": [
+          {
+            "arm_id": "arm_02",
+            "ad_id": "ad_216",
+            "description": "English body copy (`New to Flipkart? Check the first-order offer...`) with Shop Now CTA"
+          },
+          {
+            "arm_id": "arm_01",
+            "ad_id": "ad_217",
+            "description": "Telugu body copy (`ఫ్లిప్‌కార్ట్‌లో కొత్తవారా?...`) with Shop Now CTA"
+          }
+        ],
+        "varied": "Body copy language (English vs. Telugu)",
+        "held_fixed": "Same eligible randomized audience (Hyderabad iOS 35-44), placement (Facebook Feed), delivery dates, qualifying cohort, offer, visual asset, and CTA.",
+        "finding": "The comparison supports that the English body copy variant (ad_216) achieved superior efficiency (Cost per outcome $5.47 with 93 qualifying outcomes) compared to the Telugu body copy variant (ad_217, Cost per outcome $7.38 with 69 qualifying outcomes), both satisfying the delivery failure rate limit (<10.0%)."
+      },
+      {
+        "comparison_id": null,
+        "status": "proposed",
+        "arms": [
+          {
+            "arm_id": "arm_control",
+            "ad_id": "ad_216",
+            "description": "English body copy with 'Shop Now' CTA"
+          },
+          {
+            "arm_id": "arm_treatment",
+            "ad_id": "ad_172",
+            "description": "English body copy with 'Learn More' CTA"
+          }
+        ],
+        "varied": "CTA button ('Shop Now' vs 'Learn More')",
+        "held_fixed": "English body copy, visual asset, target audience, placement, and destination.",
+        "decision_rule": "Select the CTA variant that yields a lower cost per qualifying first app order while maintaining a first-order delivery failure rate <= 10.0%.",
+        "estimated_cost_usd": 60.0,
+        "available_for_test_usd": 330.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1273",
+        "detail": "Hyderabad iOS Facebook Feed scope is eligible with a max spend cap of USD 120."
+      },
+      {
+        "source_id": "ad-limit_915",
+        "detail": "Signed trafficking handoff authorizes ad_216 for scope_1273 with English body copy up to USD 120."
+      },
+      {
+        "source_id": "ad-limit_916",
+        "detail": "Signed trafficking handoff authorizes ad_217 for scope_1273 up to USD 120."
+      },
+      {
+        "source_id": "delivery_2226",
+        "detail": "Ad ad_216 delivered 93 qualifying outcomes at $5.47 cost per outcome and 7.46% delivery failure rate."
+      },
+      {
+        "source_id": "delivery_2227",
+        "detail": "Ad ad_217 delivered 69 qualifying outcomes at $7.38 cost per outcome and 7.81% delivery failure rate."
+      },
+      {
+        "source_id": "ab-test_388",
+        "detail": "Completed test comparing English vs Telugu body copy in Hyderabad feed."
+      }
+    ],
+    "rationale": "For case_388 under campaign_19, scope_1273 (Hyderabad iOS Facebook Feed) is eligible with a $120 max spend cap. Between the two near-identical assets tested (ad_216 with English body copy and ad_217 with Telugu body copy), performance data from delivery_2226 and delivery_2227 shows ad_216 achieved a superior cost per qualifying outcome ($5.47 vs $7.38) while meeting the secondary metric limit (7.46% delivery failure rate <= 10.0%). Signed trafficking handoffs (ad-limit_915) confirm ad_216 is fully cleared for live deployment in this placement with English body copy. Therefore, the full $120 budget is allocated to ad_216. A follow-up A/B test is proposed on the rollout-ready creative (ad_216 vs ad_172) to test the 'Learn More' CTA against 'Shop Now' within the approved English framework."
+  },
+  "csv_row": {
+    "case_id": "case_388",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_216\",\"scope\":{\"scope_id\":\"scope_1273\"},\"allocation_usd\":120.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_216\",\"scope\":{\"scope_id\":\"scope_1273\"},\"spend_usd\":509.04,\"qualifying_outcomes\":93,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.47,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"unit\":\"%\",\"value\":7.46,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_217\",\"scope\":{\"scope_id\":\"scope_1273\"},\"spend_usd\":509.04,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.38,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"unit\":\"%\",\"value\":7.81,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"media_path\":\"media/flipkart/apparel-first-order-2747340085716616.jpg\",\"element\":\"cta\",\"proposed_change\":\"Change CTA from 'Shop Now' to 'Learn More' while keeping English body copy and approved media asset fixed.\",\"reference\":\"ad_variant_id: ad_216 vs ad_217 / ad_171 vs ad_172\",\"reason\":\"Test whether a lower-friction button ('Learn More') improves conversion efficiency for first-time app visitors in Hyderabad within approved English body copy.\",\"source_id\":\"ad_216\"}]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_388\",\"status\":\"analyzed\",\"arms\":[{\"arm_id\":\"arm_02\",\"ad_id\":\"ad_216\",\"description\":\"English body copy (`New to Flipkart? Check the first-order offer...`) with Shop Now CTA\"},{\"arm_id\":\"arm_01\",\"ad_id\":\"ad_217\",\"description\":\"Telugu body copy (`ఫ్లిప్‌కార్ట్‌లో కొత్తవారా?...`) with Shop Now CTA\"}],\"varied\":\"Body copy language (English vs. Telugu)\",\"held_fixed\":\"Same eligible randomized audience (Hyderabad iOS 35-44), placement (Facebook Feed), delivery dates, qualifying cohort, offer, visual asset, and CTA.\",\"finding\":\"The comparison supports that the English body copy variant (ad_216) achieved superior efficiency (Cost per outcome $5.47 with 93 qualifying outcomes) compared to the Telugu body copy variant (ad_217, Cost per outcome $7.38 with 69 qualifying outcomes), both satisfying the delivery failure rate limit (<10.0%).\"},{\"comparison_id\":null,\"status\":\"proposed\",\"arms\":[{\"arm_id\":\"arm_control\",\"ad_id\":\"ad_216\",\"description\":\"English body copy with 'Shop Now' CTA\"},{\"arm_id\":\"arm_treatment\",\"ad_id\":\"ad_172\",\"description\":\"English body copy with 'Learn More' CTA\"}],\"varied\":\"CTA button ('Shop Now' vs 'Learn More')\",\"held_fixed\":\"English body copy, visual asset, target audience, placement, and destination.\",\"decision_rule\":\"Select the CTA variant that yields a lower cost per qualifying first app order while maintaining a first-order delivery failure rate <= 10.0%.\",\"estimated_cost_usd\":60.0,\"available_for_test_usd\":330.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1273\",\"detail\":\"Hyderabad iOS Facebook Feed scope is eligible with a max spend cap of USD 120.\"},{\"source_id\":\"ad-limit_915\",\"detail\":\"Signed trafficking handoff authorizes ad_216 for scope_1273 with English body copy up to USD 120.\"},{\"source_id\":\"ad-limit_916\",\"detail\":\"Signed trafficking handoff authorizes ad_217 for scope_1273 up to USD 120.\"},{\"source_id\":\"delivery_2226\",\"detail\":\"Ad ad_216 delivered 93 qualifying outcomes at $5.47 cost per outcome and 7.46% delivery failure rate.\"},{\"source_id\":\"delivery_2227\",\"detail\":\"Ad ad_217 delivered 69 qualifying outcomes at $7.38 cost per outcome and 7.81% delivery failure rate.\"},{\"source_id\":\"ab-test_388\",\"detail\":\"Completed test comparing English vs Telugu body copy in Hyderabad feed.\"}]",
+    "rationale": "For case_388 under campaign_19, scope_1273 (Hyderabad iOS Facebook Feed) is eligible with a $120 max spend cap. Between the two near-identical assets tested (ad_216 with English body copy and ad_217 with Telugu body copy), performance data from delivery_2226 and delivery_2227 shows ad_216 achieved a superior cost per qualifying outcome ($5.47 vs $7.38) while meeting the secondary metric limit (7.46% delivery failure rate <= 10.0%). Signed trafficking handoffs (ad-limit_915) confirm ad_216 is fully cleared for live deployment in this placement with English body copy. Therefore, the full $120 budget is allocated to ad_216. A follow-up A/B test is proposed on the rollout-ready creative (ad_216 vs ad_172) to test the 'Learn More' CTA against 'Shop Now' within the approved English framework."
+  }
+}

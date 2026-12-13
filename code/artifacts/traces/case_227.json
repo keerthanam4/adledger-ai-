@@ -1,0 +1,144 @@
+{
+  "case_id": "case_227",
+  "campaign_id": "campaign_26",
+  "request": {
+    "case_id": "case_227",
+    "campaign_id": "campaign_26",
+    "question": "Can we commit the last $155 today? The client needs net contribution from retained Coastal Collection orders and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+    "as_of": "2026-06-17",
+    "decision_deadline": "2026-06-20",
+    "budget_usd": 155.0,
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "outcome_value_usd": 42.0,
+    "incentive_cost_usd": null,
+    "secondary_metric": "coastal_collection_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded bose.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "1 scopes, 1 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "5 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_227",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_435"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "unallocated_budget_usd": 78.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_435"
+        },
+        "spend_usd": 94.21,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": null,
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "pct",
+          "value": 5.56,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_435"
+        },
+        "spend_usd": 94.21,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 409.79,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "pct",
+          "value": 5.83,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_435",
+        "detail": "Scope 435 is eligible with max spend USD 155.0."
+      },
+      {
+        "source_id": "ad-limit_92",
+        "detail": "Ad limit for ad_124 caps spend at USD 77.0."
+      },
+      {
+        "source_id": "delivery_975",
+        "detail": "ad_123 has pending primary outcomes status as of 2026-06-17."
+      },
+      {
+        "source_id": "delivery_976",
+        "detail": "ad_124 is eligible and compliant with confirmed net value USD 409.79 and return rate 5.83%."
+      }
+    ],
+    "rationale": "For case_227, scope_435 has a budget of USD 155. ad_123 has a pending primary outcome status, failing the requirement of at least 10 confirmed outcomes for an unproven option. ad_124 is fully compliant with 12 confirmed outcomes and meets the return rate limit. However, ad_124 is capped at USD 77.0 by ad_limit_92. Thus, USD 77.0 is allocated to ad_124, leaving USD 78.0 unallocated due to ad limits and eligibility constraints."
+  },
+  "csv_row": {
+    "case_id": "case_227",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_435\"},\"allocation_usd\":77.0}]",
+    "unallocated_budget_usd": "78",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_435\"},\"spend_usd\":94.21,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"pct\",\"value\":5.56,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_435\"},\"spend_usd\":94.21,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":409.79,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"pct\",\"value\":5.83,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_435\",\"detail\":\"Scope 435 is eligible with max spend USD 155.0.\"},{\"source_id\":\"ad-limit_92\",\"detail\":\"Ad limit for ad_124 caps spend at USD 77.0.\"},{\"source_id\":\"delivery_975\",\"detail\":\"ad_123 has pending primary outcomes status as of 2026-06-17.\"},{\"source_id\":\"delivery_976\",\"detail\":\"ad_124 is eligible and compliant with confirmed net value USD 409.79 and return rate 5.83%.\"}]",
+    "rationale": "For case_227, scope_435 has a budget of USD 155. ad_123 has a pending primary outcome status, failing the requirement of at least 10 confirmed outcomes for an unproven option. ad_124 is fully compliant with 12 confirmed outcomes and meets the return rate limit. However, ad_124 is capped at USD 77.0 by ad_limit_92. Thus, USD 77.0 is allocated to ad_124, leaving USD 78.0 unallocated due to ad limits and eligibility constraints."
+  }
+}

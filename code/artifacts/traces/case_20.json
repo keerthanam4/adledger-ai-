@@ -1,0 +1,151 @@
+{
+  "case_id": "case_20",
+  "campaign_id": "campaign_19",
+  "request": {
+    "case_id": "case_20",
+    "campaign_id": "campaign_19",
+    "question": "Flipkart is deciding whether to extend the payday ads after order starts came in. The same creative may win in Hyderabad and Pune. Show the share of that ad's observed order starts that reached delivery in each approved scope, and build the two bookings from the paid, delivered result. Give the ad credit only when an eligible first app order after the ad click is paid for and delivered.",
+    "as_of": "2026-11-27",
+    "decision_deadline": "2026-11-29",
+    "budget_usd": 191.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_delivery_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 11.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded flipkart.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "4 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "20 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "11 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_20",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_87",
+        "scope": {
+          "scope_id": "scope_34"
+        },
+        "allocation_usd": 94.0
+      },
+      {
+        "ad_variant_id": "ad_87",
+        "scope": {
+          "scope_id": "scope_09"
+        },
+        "allocation_usd": 74.0
+      }
+    ],
+    "unallocated_budget_usd": 23.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_87",
+        "scope": {
+          "scope_id": "scope_34"
+        },
+        "spend_usd": 56.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.8,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_delivery_failure_rate",
+          "unit": "%",
+          "value": 4.76,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_87",
+        "scope": {
+          "scope_id": "scope_09"
+        },
+        "spend_usd": 64.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.56,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_delivery_failure_rate",
+          "unit": "%",
+          "value": 5.26,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_34",
+        "detail": "Hyderabad scope max spend is USD 94.0."
+      },
+      {
+        "source_id": "scope_09",
+        "detail": "Pune scope max spend is USD 74.0."
+      },
+      {
+        "source_id": "outcome-report_636",
+        "detail": "Ad ad_87 in Hyderabad delivered 20 qualifying outcomes."
+      },
+      {
+        "source_id": "outcome-report_656",
+        "detail": "Ad ad_87 in Pune delivered 18 qualifying outcomes."
+      }
+    ],
+    "rationale": "In case_20, approved scopes are scope_34 (Hyderabad, max spend $94.0) and scope_09 (Pune, max spend $74.0). Ad ad_87 is the winning compliant creative in both scopes, satisfying the secondary limit (first delivery failure rate <= 11.0%). We allocate up to the maximum scope spend caps ($94.0 in Hyderabad and $74.0 in Pune), totaling $168.0. The remaining $23.0 is left unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_20",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_87\",\"scope\":{\"scope_id\":\"scope_34\"},\"allocation_usd\":94.0},{\"ad_variant_id\":\"ad_87\",\"scope\":{\"scope_id\":\"scope_09\"},\"allocation_usd\":74.0}]",
+    "unallocated_budget_usd": "23",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_87\",\"scope\":{\"scope_id\":\"scope_34\"},\"spend_usd\":56.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.8,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_delivery_failure_rate\",\"unit\":\"%\",\"value\":4.76,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":11.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_87\",\"scope\":{\"scope_id\":\"scope_09\"},\"spend_usd\":64.0,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.56,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_delivery_failure_rate\",\"unit\":\"%\",\"value\":5.26,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":11.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_34\",\"detail\":\"Hyderabad scope max spend is USD 94.0.\"},{\"source_id\":\"scope_09\",\"detail\":\"Pune scope max spend is USD 74.0.\"},{\"source_id\":\"outcome-report_636\",\"detail\":\"Ad ad_87 in Hyderabad delivered 20 qualifying outcomes.\"},{\"source_id\":\"outcome-report_656\",\"detail\":\"Ad ad_87 in Pune delivered 18 qualifying outcomes.\"}]",
+    "rationale": "In case_20, approved scopes are scope_34 (Hyderabad, max spend $94.0) and scope_09 (Pune, max spend $74.0). Ad ad_87 is the winning compliant creative in both scopes, satisfying the secondary limit (first delivery failure rate <= 11.0%). We allocate up to the maximum scope spend caps ($94.0 in Hyderabad and $74.0 in Pune), totaling $168.0. The remaining $23.0 is left unallocated."
+  }
+}

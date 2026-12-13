@@ -1,0 +1,145 @@
+{
+  "case_id": "case_366",
+  "campaign_id": "campaign_06",
+  "request": {
+    "case_id": "case_366",
+    "campaign_id": "campaign_06",
+    "question": "The client asks whether to revise the next creative after a disappointing launch for households with four active lines and completed ports. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_28 only if the current cohort has a settled count of zero. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+    "as_of": "2026-03-11",
+    "decision_deadline": "2026-03-15",
+    "budget_usd": 145.0,
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "number_transfer_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded att.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 1 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_366",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_517"
+        },
+        "allocation_usd": 72.0
+      }
+    ],
+    "unallocated_budget_usd": 73.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_517"
+        },
+        "spend_usd": 615.8,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.26,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "pct",
+          "value": 7.55,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_517"
+        },
+        "spend_usd": 518.6,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "pct",
+          "value": 7.87,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_517",
+        "detail": "Dallas-Fort Worth scope for households pricing four lines."
+      },
+      {
+        "source_id": "ad-limit_106",
+        "detail": "Approved ceiling of $72.0 for ad_29 in scope_517."
+      },
+      {
+        "source_id": "delivery_1101",
+        "detail": "Ad_28 outcome report status is pending review settling on 2026-03-16."
+      }
+    ],
+    "rationale": "Ad_29 in scope_517 is compliant and has an approved limit (ad-limit_106) of $72.0, which we allocate. Ad_28's outcome report is pending settlement (settles_on 2026-03-16, past as_of 2026-03-11), so we cannot evaluate its final outcome count or run a follow-up test yet per account instructions. The remaining budget of $73.0 is left unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_366",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_517\"},\"allocation_usd\":72.0}]",
+    "unallocated_budget_usd": "73",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_517\"},\"spend_usd\":615.8,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.26,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"pct\",\"value\":7.55,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_517\"},\"spend_usd\":518.6,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"pct\",\"value\":7.87,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_517\",\"detail\":\"Dallas-Fort Worth scope for households pricing four lines.\"},{\"source_id\":\"ad-limit_106\",\"detail\":\"Approved ceiling of $72.0 for ad_29 in scope_517.\"},{\"source_id\":\"delivery_1101\",\"detail\":\"Ad_28 outcome report status is pending review settling on 2026-03-16.\"}]",
+    "rationale": "Ad_29 in scope_517 is compliant and has an approved limit (ad-limit_106) of $72.0, which we allocate. Ad_28's outcome report is pending settlement (settles_on 2026-03-16, past as_of 2026-03-11), so we cannot evaluate its final outcome count or run a follow-up test yet per account instructions. The remaining budget of $73.0 is left unallocated."
+  }
+}

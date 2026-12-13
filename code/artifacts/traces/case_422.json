@@ -1,0 +1,140 @@
+{
+  "case_id": "case_422",
+  "campaign_id": "campaign_01",
+  "request": {
+    "case_id": "case_422",
+    "campaign_id": "campaign_01",
+    "question": "Can we commit the last $120 today? The client needs verified eligible kit requests and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+    "as_of": "2026-01-27",
+    "decision_deadline": "2026-01-30",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "kit_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 12.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded ikea.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "1 scopes, 1 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "9 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_422",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_547"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_547"
+        },
+        "spend_usd": 83.53,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.18,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 9.52,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_547"
+        },
+        "spend_usd": 83.53,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.59,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 9.88,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_547",
+        "detail": "Eligible NYC scope with unconstrained max spend."
+      },
+      {
+        "source_id": "delivery_1146",
+        "detail": "Ad ad_01 achieved 20 confirmed outcomes (exceeding the required >= 9 confirmed outcomes threshold) at 4.18 USD CPO."
+      },
+      {
+        "source_id": "delivery_1147",
+        "detail": "Ad ad_05 achieved 11 confirmed outcomes at 7.59 USD CPO."
+      }
+    ],
+    "rationale": "Scope_547 is eligible and compliant. Ad `ad_01` has confirmed 20 outcomes (satisfying the requirement of at least 9 confirmed outcomes for proven options) with a superior CPO of $4.18 vs $7.59 for `ad_05`, and meets the secondary rejection rate limit (9.52% <= 12%). We allocate the full $120 budget to `ad_01`."
+  },
+  "csv_row": {
+    "case_id": "case_422",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_547\"},\"allocation_usd\":120.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_547\"},\"spend_usd\":83.53,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.18,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":9.52,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_547\"},\"spend_usd\":83.53,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.59,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":9.88,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_547\",\"detail\":\"Eligible NYC scope with unconstrained max spend.\"},{\"source_id\":\"delivery_1146\",\"detail\":\"Ad ad_01 achieved 20 confirmed outcomes (exceeding the required >= 9 confirmed outcomes threshold) at 4.18 USD CPO.\"},{\"source_id\":\"delivery_1147\",\"detail\":\"Ad ad_05 achieved 11 confirmed outcomes at 7.59 USD CPO.\"}]",
+    "rationale": "Scope_547 is eligible and compliant. Ad `ad_01` has confirmed 20 outcomes (satisfying the requirement of at least 9 confirmed outcomes for proven options) with a superior CPO of $4.18 vs $7.59 for `ad_05`, and meets the secondary rejection rate limit (9.52% <= 12%). We allocate the full $120 budget to `ad_01`."
+  }
+}

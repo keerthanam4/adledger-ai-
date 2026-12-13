@@ -1,0 +1,168 @@
+{
+  "case_id": "case_138",
+  "campaign_id": "campaign_04",
+  "request": {
+    "case_id": "case_138",
+    "campaign_id": "campaign_04",
+    "question": "Cadbury’s Secret Santa team wants to try an earlier prompt to find a participating poster. Fund the supported London and West Midlands rollout first. Price the London video experiment from the signed production note and say whether both arms can settle by December 13. Count a gift claim once an eligible participant receives confirmation that their bar will be sent.",
+    "as_of": "2026-12-09",
+    "decision_deadline": "2026-12-11",
+    "budget_usd": 181.0,
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "rejected_eligible_area_claim_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded cadbury.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 2 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_138",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_295"
+        },
+        "allocation_usd": 58.0
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_296"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "unallocated_budget_usd": 46.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_295"
+        },
+        "spend_usd": 112.0,
+        "qualifying_outcomes": 24,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.67,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "percent",
+          "value": 5.88,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_296"
+        },
+        "spend_usd": 112.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.22,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "percent",
+          "value": 6.25,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "comparison_id": null,
+        "status": "proposed",
+        "arms": [
+          "London video experiment Arm A (existing booth cut)",
+          "London video experiment Arm B (new overlay)"
+        ],
+        "varied": "Talent clearance and overlay starting 2026-12-10",
+        "held_fixed": "Media cost ($23 per arm), delivery slot",
+        "decision_rule": "Select arm with lower cost per confirmed gift claim provided rejected claim rate is <=8.0%.",
+        "estimated_cost_usd": 46.0,
+        "available_for_test_usd": 46.0,
+        "fits_budget": true,
+        "fits_deadline": false
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_295",
+        "detail": "Greater London scope max spend USD 76.0, capped by ad-limit_22 at USD 58.0."
+      },
+      {
+        "source_id": "scope_296",
+        "detail": "West Midlands scope max spend USD 77.0."
+      },
+      {
+        "source_id": "ad-limit_22",
+        "detail": "Signed placement clearance details: media is $23 per arm, delivery starts 2026-12-10, requires 2 days review, resulting in completion on 2026-12-13."
+      }
+    ],
+    "rationale": "We fund the supported rollout across London and West Midlands up to active limits: USD 58.0 for ad_21 in scope_295 (capped by ad-limit_22) and USD 77.0 for ad_23 in scope_296. Total allocated spend for rollout is USD 135.0. Pricing the London video experiment: media is $23 per arm across 2 arms = $46.0 total. Regarding settlement: delivery starts on talent clearance date 2026-12-10 (1 day delivery) plus 2 required review days equals completion/settlement on 2026-12-13. Therefore, both arms cannot settle by December 13 in time for a December 11 decision deadline or prior to December 13 (it settles on December 13, missing a strict Dec 11 deadline). The remaining unallocated budget is USD 181.0 - $135.0 = USD 46.0 (which matches the video test cost reserve)."
+  },
+  "csv_row": {
+    "case_id": "case_138",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_295\"},\"allocation_usd\":58.0},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_296\"},\"allocation_usd\":77.0}]",
+    "unallocated_budget_usd": "46",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_295\"},\"spend_usd\":112.0,\"qualifying_outcomes\":24,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.67,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"percent\",\"value\":5.88,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_296\"},\"spend_usd\":112.0,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.22,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"percent\",\"value\":6.25,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"comparison_id\":null,\"status\":\"proposed\",\"arms\":[\"London video experiment Arm A (existing booth cut)\",\"London video experiment Arm B (new overlay)\"],\"varied\":\"Talent clearance and overlay starting 2026-12-10\",\"held_fixed\":\"Media cost ($23 per arm), delivery slot\",\"decision_rule\":\"Select arm with lower cost per confirmed gift claim provided rejected claim rate is <=8.0%.\",\"estimated_cost_usd\":46.0,\"available_for_test_usd\":46.0,\"fits_budget\":true,\"fits_deadline\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_295\",\"detail\":\"Greater London scope max spend USD 76.0, capped by ad-limit_22 at USD 58.0.\"},{\"source_id\":\"scope_296\",\"detail\":\"West Midlands scope max spend USD 77.0.\"},{\"source_id\":\"ad-limit_22\",\"detail\":\"Signed placement clearance details: media is $23 per arm, delivery starts 2026-12-10, requires 2 days review, resulting in completion on 2026-12-13.\"}]",
+    "rationale": "We fund the supported rollout across London and West Midlands up to active limits: USD 58.0 for ad_21 in scope_295 (capped by ad-limit_22) and USD 77.0 for ad_23 in scope_296. Total allocated spend for rollout is USD 135.0. Pricing the London video experiment: media is $23 per arm across 2 arms = $46.0 total. Regarding settlement: delivery starts on talent clearance date 2026-12-10 (1 day delivery) plus 2 required review days equals completion/settlement on 2026-12-13. Therefore, both arms cannot settle by December 13 in time for a December 11 decision deadline or prior to December 13 (it settles on December 13, missing a strict Dec 11 deadline). The remaining unallocated budget is USD 181.0 - $135.0 = USD 46.0 (which matches the video test cost reserve)."
+  }
+}

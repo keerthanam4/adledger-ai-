@@ -1,0 +1,139 @@
+{
+  "case_id": "case_377",
+  "campaign_id": "campaign_03",
+  "request": {
+    "case_id": "case_377",
+    "campaign_id": "campaign_03",
+    "question": "Can we use Dunkin’ to set an engagement target for the next creative test? Which client spend still makes sense for first fulfilled orders? Use delivery_2218 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+    "as_of": "2026-06-06",
+    "decision_deadline": "2026-06-08",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded starbucks.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": true
+      },
+      "summary": "9 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_377",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1266"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1266"
+        },
+        "spend_usd": 1414.72,
+        "qualifying_outcomes": 320,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.42,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "pct",
+          "value": 6.52,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit_pct": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "ad_copy",
+        "proposed_change": "Incorporate a specific breakfast deal or meal bundling hook inspired by Dunkin's peer creative to drive higher initial engagement.",
+        "reference": "ad_17 copy: 'Everything you want in one breakfast deal: a bacon, egg & cheese, medium coffee, and six hash browns for $6. Only at Dunkin'.'",
+        "reason": "Peer creative ad_17 achieved strong engagement (1,296 interactions in delivery_2218) by highlighting a clear bundle deal.",
+        "source_id": "delivery_2218"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1266",
+        "detail": "Seattle scope is eligible with max spend $130.00."
+      },
+      {
+        "source_id": "scope_1267",
+        "detail": "Boston scope is ineligible (eligible == 0)."
+      },
+      {
+        "source_id": "delivery_2215",
+        "detail": "ad_13 in Seattle achieved cost per outcome of $4.42, outperforming ad_12 ($5.53)."
+      },
+      {
+        "source_id": "secondary-report_2245",
+        "detail": "ad_13 seven_day_uninstall_rate is 6.52%, meeting the 10% limit."
+      },
+      {
+        "source_id": "delivery_2218",
+        "detail": "Dunkin peer delivery reference showing high interaction volume."
+      }
+    ],
+    "rationale": "Allocate the full $130.00 budget to ad_13 in Seattle scope_1266 as it has the lower cost per outcome ($4.42 vs $5.53) and satisfies the uninstall rate limit."
+  },
+  "csv_row": {
+    "case_id": "case_377",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1266\"},\"allocation_usd\":130.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1266\"},\"spend_usd\":1414.72,\"qualifying_outcomes\":320,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.42,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"pct\",\"value\":6.52,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit_pct\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_13\",\"element\":\"ad_copy\",\"proposed_change\":\"Incorporate a specific breakfast deal or meal bundling hook inspired by Dunkin's peer creative to drive higher initial engagement.\",\"reference\":\"ad_17 copy: 'Everything you want in one breakfast deal: a bacon, egg & cheese, medium coffee, and six hash browns for $6. Only at Dunkin'.'\",\"reason\":\"Peer creative ad_17 achieved strong engagement (1,296 interactions in delivery_2218) by highlighting a clear bundle deal.\",\"source_id\":\"delivery_2218\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1266\",\"detail\":\"Seattle scope is eligible with max spend $130.00.\"},{\"source_id\":\"scope_1267\",\"detail\":\"Boston scope is ineligible (eligible == 0).\"},{\"source_id\":\"delivery_2215\",\"detail\":\"ad_13 in Seattle achieved cost per outcome of $4.42, outperforming ad_12 ($5.53).\"},{\"source_id\":\"secondary-report_2245\",\"detail\":\"ad_13 seven_day_uninstall_rate is 6.52%, meeting the 10% limit.\"},{\"source_id\":\"delivery_2218\",\"detail\":\"Dunkin peer delivery reference showing high interaction volume.\"}]",
+    "rationale": "Allocate the full $130.00 budget to ad_13 in Seattle scope_1266 as it has the lower cost per outcome ($4.42 vs $5.53) and satisfies the uninstall rate limit."
+  }
+}

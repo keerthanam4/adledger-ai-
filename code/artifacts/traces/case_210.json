@@ -1,0 +1,154 @@
+{
+  "case_id": "case_210",
+  "campaign_id": "campaign_29",
+  "request": {
+    "case_id": "case_210",
+    "campaign_id": "campaign_29",
+    "question": "The client asks whether to revise the next creative after a disappointing launch for first submitted reviews of passing agent changes. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_135 only if the current cohort has a settled count of zero. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+    "as_of": "2026-10-06",
+    "decision_deadline": "2026-10-09",
+    "budget_usd": 125.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_exercise_test_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 12.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded cursor.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 1 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_210",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_427"
+        },
+        "allocation_usd": 62.0
+      }
+    ],
+    "unallocated_budget_usd": 63.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_427"
+        },
+        "spend_usd": 587.85,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "pct",
+          "value": 10.16,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_427"
+        },
+        "spend_usd": 698.05,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 12.69,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "pct",
+          "value": 10.47,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "element": "creative_angle",
+        "proposed_change": "Recommend a follow-up creative test for ad_135 once cohort outcomes settle.",
+        "reference": "Account note: Recommend a follow-up creative test for ad_135 only if the current cohort has a settled count of zero.",
+        "reason": "Ad 135 outcome report is pending settlement (settles on 2026-10-10); dashboard display count is 0 but official qualifying outcome report is pending.",
+        "source_id": "case_210"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_427",
+        "detail": "Scope 427 has an ad limit of USD 62.0 for ad_136."
+      },
+      {
+        "source_id": "delivery_964",
+        "detail": "Ad 135 outcome count is pending (settles on 2026-10-10), making primary metric pending/unavailable for immediate reallocation."
+      },
+      {
+        "source_id": "delivery_965",
+        "detail": "Ad 136 is confirmed compliant with cost per outcome USD 12.69 and ad limit USD 62.0."
+      }
+    ],
+    "rationale": "Ad_135's qualifying outcomes are pending settlement (settles on 2026-10-10), so its primary metric is pending and ineligible for funding under rule 2. Ad_136 is confirmed and compliant with an approved ad ceiling of USD 62.0 in scope_427. We allocate USD 62.0 to ad_136. The remaining budget (USD 125.0 - USD 62.0 = USD 63.0) is left unallocated because ad_135 is pending settlement."
+  },
+  "csv_row": {
+    "case_id": "case_210",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_427\"},\"allocation_usd\":62.0}]",
+    "unallocated_budget_usd": "63",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_427\"},\"spend_usd\":587.85,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"unit\":\"pct\",\"value\":10.16,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_427\"},\"spend_usd\":698.05,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":12.69,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"unit\":\"pct\",\"value\":10.47,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_135\",\"element\":\"creative_angle\",\"proposed_change\":\"Recommend a follow-up creative test for ad_135 once cohort outcomes settle.\",\"reference\":\"Account note: Recommend a follow-up creative test for ad_135 only if the current cohort has a settled count of zero.\",\"reason\":\"Ad 135 outcome report is pending settlement (settles on 2026-10-10); dashboard display count is 0 but official qualifying outcome report is pending.\",\"source_id\":\"case_210\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_427\",\"detail\":\"Scope 427 has an ad limit of USD 62.0 for ad_136.\"},{\"source_id\":\"delivery_964\",\"detail\":\"Ad 135 outcome count is pending (settles on 2026-10-10), making primary metric pending/unavailable for immediate reallocation.\"},{\"source_id\":\"delivery_965\",\"detail\":\"Ad 136 is confirmed compliant with cost per outcome USD 12.69 and ad limit USD 62.0.\"}]",
+    "rationale": "Ad_135's qualifying outcomes are pending settlement (settles on 2026-10-10), so its primary metric is pending and ineligible for funding under rule 2. Ad_136 is confirmed and compliant with an approved ad ceiling of USD 62.0 in scope_427. We allocate USD 62.0 to ad_136. The remaining budget (USD 125.0 - USD 62.0 = USD 63.0) is left unallocated because ad_135 is pending settlement."
+  }
+}

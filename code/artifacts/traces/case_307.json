@@ -1,0 +1,117 @@
+{
+  "case_id": "case_307",
+  "campaign_id": "campaign_09",
+  "request": {
+    "case_id": "case_307",
+    "campaign_id": "campaign_09",
+    "question": "The California Fold8 client is measured on retained switcher households this time. Choose one of the two current fixed media bookings and estimate the number of kept orders it can deliver. Credit the first paid and fulfilled eligible Fold8 switcher order per household after its return window closes. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.",
+    "as_of": "2026-03-26",
+    "decision_deadline": "2026-03-29",
+    "budget_usd": 160.0,
+    "objective": "max_confirmed_outcomes",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_fold8_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded samsung.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 3 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_307",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_480"
+        },
+        "allocation_usd": 75.0
+      }
+    ],
+    "unallocated_budget_usd": 85.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_480"
+        },
+        "spend_usd": 1041.5,
+        "qualifying_outcomes": 190,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 190,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "%",
+          "value": 7.63,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_480",
+        "detail": "Approved scope in California for YouTube in-feed"
+      },
+      {
+        "source_id": "ad-limit_716",
+        "detail": "Signed indivisible booking quote of $75.0 for ad_41"
+      },
+      {
+        "source_id": "delivery_1045",
+        "detail": "Delivery record for ad_41 showing 190 qualifying outcomes and 7.63% return rate"
+      }
+    ],
+    "rationale": "Funded the signed indivisible block for ad_41 at $75.0 (ad-limit_716), which delivers higher confirmed outcomes (190) than ad_42 at a lower block cost ($75 vs $151). Remaining budget of $85.0 is unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_307",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_480\"},\"allocation_usd\":75.0}]",
+    "unallocated_budget_usd": "85",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_480\"},\"spend_usd\":1041.5,\"qualifying_outcomes\":190,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":190,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"%\",\"value\":7.63,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_480\",\"detail\":\"Approved scope in California for YouTube in-feed\"},{\"source_id\":\"ad-limit_716\",\"detail\":\"Signed indivisible booking quote of $75.0 for ad_41\"},{\"source_id\":\"delivery_1045\",\"detail\":\"Delivery record for ad_41 showing 190 qualifying outcomes and 7.63% return rate\"}]",
+    "rationale": "Funded the signed indivisible block for ad_41 at $75.0 (ad-limit_716), which delivers higher confirmed outcomes (190) than ad_42 at a lower block cost ($75 vs $151). Remaining budget of $85.0 is unallocated."
+  }
+}

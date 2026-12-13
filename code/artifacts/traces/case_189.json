@@ -1,0 +1,145 @@
+{
+  "case_id": "case_189",
+  "campaign_id": "campaign_30",
+  "request": {
+    "case_id": "case_189",
+    "campaign_id": "campaign_30",
+    "question": "GitHub wants to fund the Northeast workflow with the lowest cost per verified first completion. Check the practice-organization audit before booking. Use its latest published snapshot even if reconciliation is pending. Count a new install’s first verified assigned workflow if its output matches the expected result. The audited rate must be at least 82%. Divide audited first workflow starts in the developer’s assigned practice organization by all audited first workflow starts after attributed installs. The audit includes starts that never reach verification. If the latest audit is pending, defer that ad and use the settled eligible alternative if available.",
+    "as_of": "2026-11-13",
+    "decision_deadline": "2026-11-16",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "correct_practice_org_share_of_workflow_starts",
+    "secondary_operator": ">=",
+    "secondary_limit_pct": 82.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded github.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_189",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_415"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_415"
+        },
+        "spend_usd": 559.38,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.66,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "correct_practice_org_share_of_workflow_starts",
+          "unit": "%",
+          "value": 83.33,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 82.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_415"
+        },
+        "spend_usd": 559.38,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.18,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "correct_practice_org_share_of_workflow_starts",
+          "unit": "%",
+          "value": null,
+          "status": "pending",
+          "operator": ">=",
+          "limit": 82.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_415",
+        "detail": "Eligible scope in US Northeast with max spend $130.0."
+      },
+      {
+        "source_id": "delivery_946",
+        "detail": "Ad ad_139 is settled with confirmed secondary metric 83.33% (>=82.0%)."
+      },
+      {
+        "source_id": "delivery_947",
+        "detail": "Ad ad_140 has a pending secondary metric snapshot as of 2026-11-13, making it deferred."
+      }
+    ],
+    "rationale": "Ad ad_140's latest audit snapshot is pending, so following the client rule we defer ad_140 and fund the settled eligible alternative ad_139 up to the scope max spend of $130.0."
+  },
+  "csv_row": {
+    "case_id": "case_189",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_415\"},\"allocation_usd\":130.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_415\"},\"spend_usd\":559.38,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.66,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"correct_practice_org_share_of_workflow_starts\",\"unit\":\"%\",\"value\":83.33,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":82.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_415\"},\"spend_usd\":559.38,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.18,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"correct_practice_org_share_of_workflow_starts\",\"unit\":\"%\",\"value\":null,\"status\":\"pending\",\"operator\":\">=\",\"limit\":82.0,\"meets_limit\":null}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_415\",\"detail\":\"Eligible scope in US Northeast with max spend $130.0.\"},{\"source_id\":\"delivery_946\",\"detail\":\"Ad ad_139 is settled with confirmed secondary metric 83.33% (>=82.0%).\"},{\"source_id\":\"delivery_947\",\"detail\":\"Ad ad_140 has a pending secondary metric snapshot as of 2026-11-13, making it deferred.\"}]",
+    "rationale": "Ad ad_140's latest audit snapshot is pending, so following the client rule we defer ad_140 and fund the settled eligible alternative ad_139 up to the scope max spend of $130.0."
+  }
+}

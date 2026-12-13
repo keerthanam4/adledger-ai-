@@ -1,0 +1,170 @@
+{
+  "case_id": "case_294",
+  "campaign_id": "campaign_06",
+  "request": {
+    "case_id": "case_294",
+    "campaign_id": "campaign_06",
+    "question": "The account team credits a single creative edit for the improvement in households with four active lines and completed ports. What can we claim and where could we repeat it? Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+    "as_of": "2026-03-14",
+    "decision_deadline": "2026-03-18",
+    "budget_usd": 145.0,
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "number_transfer_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded att.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_294",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_152",
+        "scope": {
+          "scope_id": "scope_150"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_150"
+        },
+        "spend_usd": 621.54,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.97,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "pct",
+          "value": 8.57,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_152",
+        "scope": {
+          "scope_id": "scope_150"
+        },
+        "spend_usd": 621.54,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.84,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "pct",
+          "value": 8.66,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_152",
+        "element": "caption opening line and call to action button",
+        "proposed_change": "Use opening caption 'Check all four devices before you start switching your household.' and CTA 'Learn More'",
+        "reference": "ab-test_294 arm_02 configuration",
+        "reason": "Demonstrated superior conversion efficiency with CPO of $3.84 compared to $7.97 for the control.",
+        "source_id": "ab-test_294"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_294",
+        "status": "analyzed",
+        "arms": [
+          "arm_01: Control ad_28 (caption starts with 'Bring four eligible phones...', CTA 'Shop Now')",
+          "arm_02: Treatment ad_152 (caption starts with 'Check all four devices...', CTA 'Learn More')"
+        ],
+        "varied": "Opening caption line and call-to-action button",
+        "held_fixed": "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend.",
+        "finding": "Arm_02 (ad_152) achieved 162 qualifying outcomes at $3.84 CPO compared to 78 outcomes at $7.97 CPO for arm_01, while maintaining transfer failure rate within limits (8.66% vs 8.57%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_150",
+        "detail": "Dallas-Fort Worth Instagram feed iOS scope is eligible with max spend $145.0."
+      },
+      {
+        "source_id": "scope_151",
+        "detail": "Houston scope is ineligible."
+      },
+      {
+        "source_id": "ab-test_294",
+        "detail": "A/B test comparing control ad_28 and treatment ad_152 on 2026-03-01."
+      },
+      {
+        "source_id": "delivery_559",
+        "detail": "Ad_152 achieved confirmed CPO of $3.84 with 162 outcomes."
+      }
+    ],
+    "rationale": "In case_294, scope_150 is eligible with a max spend of $145.0. The A/B test (ab-test_294) proves that the creative edit in ad_152 (adding an opening hook caption and changing CTA to 'Learn More') significantly improves performance, delivering a CPO of $3.84 versus $7.97 for ad_28. We allocate the full $145.0 budget to ad_152."
+  },
+  "csv_row": {
+    "case_id": "case_294",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_152\",\"scope\":{\"scope_id\":\"scope_150\"},\"allocation_usd\":145.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_150\"},\"spend_usd\":621.54,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.97,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"pct\",\"value\":8.57,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_152\",\"scope\":{\"scope_id\":\"scope_150\"},\"spend_usd\":621.54,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.84,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"pct\",\"value\":8.66,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_152\",\"element\":\"caption opening line and call to action button\",\"proposed_change\":\"Use opening caption 'Check all four devices before you start switching your household.' and CTA 'Learn More'\",\"reference\":\"ab-test_294 arm_02 configuration\",\"reason\":\"Demonstrated superior conversion efficiency with CPO of $3.84 compared to $7.97 for the control.\",\"source_id\":\"ab-test_294\"}]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_294\",\"status\":\"analyzed\",\"arms\":[\"arm_01: Control ad_28 (caption starts with 'Bring four eligible phones...', CTA 'Shop Now')\",\"arm_02: Treatment ad_152 (caption starts with 'Check all four devices...', CTA 'Learn More')\"],\"varied\":\"Opening caption line and call-to-action button\",\"held_fixed\":\"Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend.\",\"finding\":\"Arm_02 (ad_152) achieved 162 qualifying outcomes at $3.84 CPO compared to 78 outcomes at $7.97 CPO for arm_01, while maintaining transfer failure rate within limits (8.66% vs 8.57%).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_150\",\"detail\":\"Dallas-Fort Worth Instagram feed iOS scope is eligible with max spend $145.0.\"},{\"source_id\":\"scope_151\",\"detail\":\"Houston scope is ineligible.\"},{\"source_id\":\"ab-test_294\",\"detail\":\"A/B test comparing control ad_28 and treatment ad_152 on 2026-03-01.\"},{\"source_id\":\"delivery_559\",\"detail\":\"Ad_152 achieved confirmed CPO of $3.84 with 162 outcomes.\"}]",
+    "rationale": "In case_294, scope_150 is eligible with a max spend of $145.0. The A/B test (ab-test_294) proves that the creative edit in ad_152 (adding an opening hook caption and changing CTA to 'Learn More') significantly improves performance, delivering a CPO of $3.84 versus $7.97 for ad_28. We allocate the full $145.0 budget to ad_152."
+  }
+}

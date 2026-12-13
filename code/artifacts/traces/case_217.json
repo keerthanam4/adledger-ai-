@@ -1,0 +1,121 @@
+{
+  "case_id": "case_217",
+  "campaign_id": "campaign_28",
+  "request": {
+    "case_id": "case_217",
+    "campaign_id": "campaign_28",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for verified first sandbox campaigns published? Use delivery_2089 as the reference extract for this review. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+    "as_of": "2026-08-29",
+    "decision_deadline": "2026-09-01",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_sandbox_publish_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded linkedin.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "3 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "4 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "5 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_217",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1172"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1172"
+        },
+        "spend_usd": 516.88,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.18,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "unit": "pct",
+          "value": 8.33,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1172",
+        "detail": "Scope 1172 is eligible in US / Texas on Facebook."
+      },
+      {
+        "source_id": "delivery_2086",
+        "detail": "Ad 131 achieved 72 confirmed outcomes at $7.18 CPO with 8.33% failure rate."
+      },
+      {
+        "source_id": "delivery_2087",
+        "detail": "Ad 132 achieved 56 confirmed outcomes at $9.23 CPO with 7.69% failure rate."
+      },
+      {
+        "source_id": "delivery_2089",
+        "detail": "Reference extract delivery_2089 showed unavailable outcome status for past test."
+      }
+    ],
+    "rationale": "For case_217, scope_1172 is the only eligible scope. Ad 131 is the most efficient compliant ad ($7.18 CPO vs $9.23 CPO) and is funded up to the full $120.00 budget."
+  },
+  "csv_row": {
+    "case_id": "case_217",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1172\"},\"allocation_usd\":120.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1172\"},\"spend_usd\":516.88,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.18,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"unit\":\"pct\",\"value\":8.33,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1172\",\"detail\":\"Scope 1172 is eligible in US / Texas on Facebook.\"},{\"source_id\":\"delivery_2086\",\"detail\":\"Ad 131 achieved 72 confirmed outcomes at $7.18 CPO with 8.33% failure rate.\"},{\"source_id\":\"delivery_2087\",\"detail\":\"Ad 132 achieved 56 confirmed outcomes at $9.23 CPO with 7.69% failure rate.\"},{\"source_id\":\"delivery_2089\",\"detail\":\"Reference extract delivery_2089 showed unavailable outcome status for past test.\"}]",
+    "rationale": "For case_217, scope_1172 is the only eligible scope. Ad 131 is the most efficient compliant ad ($7.18 CPO vs $9.23 CPO) and is funded up to the full $120.00 budget."
+  }
+}

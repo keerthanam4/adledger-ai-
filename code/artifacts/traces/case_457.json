@@ -1,0 +1,162 @@
+{
+  "case_id": "case_457",
+  "campaign_id": "campaign_16",
+  "request": {
+    "case_id": "case_457",
+    "campaign_id": "campaign_16",
+    "question": "Use the Nashik receipt pilot to reserve the next slot. The account team wants to reuse the opening. Reconcile the assignment audit, paid receipts and rejected codes, state what can be credited to the new opening line, and give a clean comparison if needed. Count one paid receipt-verified purchase per eligible campaign code. Check the signed storefront artwork clearance for the next booking and say what must be displayed if you fund either supplied caption.",
+    "as_of": "2026-05-22",
+    "decision_deadline": "2026-05-24",
+    "budget_usd": 150.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "invalid_campaign_code_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded amul.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 2 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "4 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "3 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_457",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_167",
+        "scope": {
+          "scope_id": "scope_189"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_167",
+        "scope": {
+          "scope_id": "scope_189"
+        },
+        "spend_usd": 140.91,
+        "qualifying_outcomes": 57,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.47,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "unit": "pct",
+          "value": 8.51,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_189"
+        },
+        "spend_usd": 352.23,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.34,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "unit": "pct",
+          "value": 9.17,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_167",
+        "element": "creative_artwork",
+        "proposed_change": "Render only the top 76% of the common storefront photo height with the supplied Nashik caption and CTA unchanged, excluding artwork showing another store address.",
+        "reference": "ad-limit_705",
+        "reason": "Signed storefront artwork clearance for the next Nashik booking.",
+        "source_id": "ad-limit_705"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_457",
+        "status": "analyzed",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": "The caption adds “Visit the Panchvati parlour in Nashik for this campaign.” before the original first sentence.",
+        "held_fixed": "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.",
+        "finding": "Arm_02 (ad_167) achieved significantly lower cost per outcome ($2.47 and $8.80 across treatment deliveries vs $7.34 for control) while meeting the secondary limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_457",
+        "detail": "A/B test comparing control ad_71 and treatment ad_167 in Nashik."
+      },
+      {
+        "source_id": "delivery_619",
+        "detail": "Delivery 619 (ad_167) achieved CPO of $2.47 with 57 qualifying outcomes."
+      }
+    ],
+    "rationale": "Ad_167 under scope_189 delivered superior efficiency ($2.47 CPO) and is compliant with ad limits. Allocate the $150 budget to ad_167 in scope_189."
+  },
+  "csv_row": {
+    "case_id": "case_457",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_167\",\"scope\":{\"scope_id\":\"scope_189\"},\"allocation_usd\":150.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_167\",\"scope\":{\"scope_id\":\"scope_189\"},\"spend_usd\":140.91,\"qualifying_outcomes\":57,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.47,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"unit\":\"pct\",\"value\":8.51,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_189\"},\"spend_usd\":352.23,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.34,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"unit\":\"pct\",\"value\":9.17,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_167\",\"element\":\"creative_artwork\",\"proposed_change\":\"Render only the top 76% of the common storefront photo height with the supplied Nashik caption and CTA unchanged, excluding artwork showing another store address.\",\"reference\":\"ad-limit_705\",\"reason\":\"Signed storefront artwork clearance for the next Nashik booking.\",\"source_id\":\"ad-limit_705\"}]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_457\",\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":\"The caption adds “Visit the Panchvati parlour in Nashik for this campaign.” before the original first sentence.\",\"held_fixed\":\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\",\"finding\":\"Arm_02 (ad_167) achieved significantly lower cost per outcome ($2.47 and $8.80 across treatment deliveries vs $7.34 for control) while meeting the secondary limit.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_457\",\"detail\":\"A/B test comparing control ad_71 and treatment ad_167 in Nashik.\"},{\"source_id\":\"delivery_619\",\"detail\":\"Delivery 619 (ad_167) achieved CPO of $2.47 with 57 qualifying outcomes.\"}]",
+    "rationale": "Ad_167 under scope_189 delivered superior efficiency ($2.47 CPO) and is compliant with ad limits. Allocate the $150 budget to ad_167 in scope_189."
+  }
+}

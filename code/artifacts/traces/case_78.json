@@ -1,0 +1,181 @@
+{
+  "case_id": "case_78",
+  "campaign_id": "campaign_20",
+  "request": {
+    "case_id": "case_78",
+    "campaign_id": "campaign_20",
+    "question": "California has one Air Monarch IV placement under a retailer inventory reservation. Match the current handoff to the actual shoe still before choosing a budget plan. Explain the result of the completed test and propose a next edit that preserves the approved SKU presentation. Count one paid and fulfilled eligible Air Monarch IV order once it is retained after the returns window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-09-25",
+    "decision_deadline": "2026-09-28",
+    "budget_usd": 125.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_air_monarch_iv_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded nike.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 4 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_78",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_219",
+        "scope": {
+          "scope_id": "scope_1104"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_219",
+        "scope": {
+          "scope_id": "scope_1104"
+        },
+        "spend_usd": 518.14,
+        "qualifying_outcomes": 93,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.57,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "pct",
+          "value": 7.02,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_218",
+        "scope": {
+          "scope_id": "scope_1104"
+        },
+        "spend_usd": 518.14,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.51,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "pct",
+          "value": 7.14,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_219",
+        "element": "visual",
+        "proposed_change": "Maintain the white and navy sneaker presentation with a light upper and contrasting Swoosh as mandated by the signed trafficking handoff.",
+        "reference": "Image detail: White leather upper sneaker with navy blue swoosh logo against a white background.",
+        "reason": "Meets retailer inventory reservation and inventory handoff specs.",
+        "source_id": "ad-limit_927"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_78",
+        "status": "analyzed",
+        "arms": [
+          "arm_01 (ad_218)",
+          "arm_02 (ad_219)"
+        ],
+        "varied": "Product SKU presentation (all-black vs white and navy sneaker)",
+        "held_fixed": "Same eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination.",
+        "finding": "Ad 219 (white SKU) outperformed ad 218 (black SKU) with 93 qualifying outcomes vs 69 and a lower cost per outcome (USD 5.57 vs USD 7.51), while both met the return rate limit (<=10%)."
+      },
+      {
+        "comparison_id": null,
+        "status": "proposed",
+        "arms": [
+          "Baseline rollout-ready ad_219",
+          "Tested CTA or minor caption variation on ad_219"
+        ],
+        "varied": "Call to action or framing text",
+        "held_fixed": "Approved white SKU visual presentation, audience, placement, offer, and destination.",
+        "decision_rule": "If the new variation achieves a lower cost per retained order while keeping return rate <= 10%, adopt as primary.",
+        "estimated_cost_usd": 50.0,
+        "available_for_test_usd": 125.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1104",
+        "detail": "Scope 1104 is eligible with max spend USD 125.0."
+      },
+      {
+        "source_id": "ad-limit_927",
+        "detail": "Signed trafficking handoff requires the white SKU display (ad_219) showing a light upper and contrasting Swoosh."
+      },
+      {
+        "source_id": "ab-test_78",
+        "detail": "Completed A/B test comparing ad_218 and ad_219."
+      }
+    ],
+    "rationale": "Ad 219 won the completed A/B test (ab-test_78) with USD 5.57 cost per outcome vs USD 7.51 for ad 218, and aligns with the signed trafficking handoff specifying the white SKU display. The full budget of USD 125.0 is allocated to ad_219."
+  },
+  "csv_row": {
+    "case_id": "case_78",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_219\",\"scope\":{\"scope_id\":\"scope_1104\"},\"allocation_usd\":125.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_219\",\"scope\":{\"scope_id\":\"scope_1104\"},\"spend_usd\":518.14,\"qualifying_outcomes\":93,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.57,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"unit\":\"pct\",\"value\":7.02,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_218\",\"scope\":{\"scope_id\":\"scope_1104\"},\"spend_usd\":518.14,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.51,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"unit\":\"pct\",\"value\":7.14,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_219\",\"element\":\"visual\",\"proposed_change\":\"Maintain the white and navy sneaker presentation with a light upper and contrasting Swoosh as mandated by the signed trafficking handoff.\",\"reference\":\"Image detail: White leather upper sneaker with navy blue swoosh logo against a white background.\",\"reason\":\"Meets retailer inventory reservation and inventory handoff specs.\",\"source_id\":\"ad-limit_927\"}]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_78\",\"status\":\"analyzed\",\"arms\":[\"arm_01 (ad_218)\",\"arm_02 (ad_219)\"],\"varied\":\"Product SKU presentation (all-black vs white and navy sneaker)\",\"held_fixed\":\"Same eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination.\",\"finding\":\"Ad 219 (white SKU) outperformed ad 218 (black SKU) with 93 qualifying outcomes vs 69 and a lower cost per outcome (USD 5.57 vs USD 7.51), while both met the return rate limit (<=10%).\"},{\"comparison_id\":null,\"status\":\"proposed\",\"arms\":[\"Baseline rollout-ready ad_219\",\"Tested CTA or minor caption variation on ad_219\"],\"varied\":\"Call to action or framing text\",\"held_fixed\":\"Approved white SKU visual presentation, audience, placement, offer, and destination.\",\"decision_rule\":\"If the new variation achieves a lower cost per retained order while keeping return rate <= 10%, adopt as primary.\",\"estimated_cost_usd\":50.0,\"available_for_test_usd\":125.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1104\",\"detail\":\"Scope 1104 is eligible with max spend USD 125.0.\"},{\"source_id\":\"ad-limit_927\",\"detail\":\"Signed trafficking handoff requires the white SKU display (ad_219) showing a light upper and contrasting Swoosh.\"},{\"source_id\":\"ab-test_78\",\"detail\":\"Completed A/B test comparing ad_218 and ad_219.\"}]",
+    "rationale": "Ad 219 won the completed A/B test (ab-test_78) with USD 5.57 cost per outcome vs USD 7.51 for ad 218, and aligns with the signed trafficking handoff specifying the white SKU display. The full budget of USD 125.0 is allocated to ad_219."
+  }
+}

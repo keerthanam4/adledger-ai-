@@ -1,0 +1,195 @@
+{
+  "case_id": "case_25",
+  "campaign_id": "campaign_24",
+  "request": {
+    "case_id": "case_25",
+    "campaign_id": "campaign_24",
+    "question": "Lovable's West Coast reviewer is treating a result exactly at the quality floor as a rejection. Apply the operator in the request and reserve the supported spend. Then calculate the rate if one of the currently verified projects failed review with the cohort size held fixed. Count one first published project per builder after its URL and prescribed workflow are verified.",
+    "as_of": "2026-02-15",
+    "decision_deadline": "2026-02-18",
+    "budget_usd": 171.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "published_workflow_verification_rate",
+    "secondary_operator": ">=",
+    "secondary_limit_pct": 94.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded lovable.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "4 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "16 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 32 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_25",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_94"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 106.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_94"
+        },
+        "spend_usd": 50.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.33,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "published_workflow_verification_rate",
+          "unit": "pct",
+          "value": 94.0,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 94.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_115",
+        "scope": {
+          "scope_id": "scope_94"
+        },
+        "spend_usd": 70.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.12,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "published_workflow_verification_rate",
+          "unit": "pct",
+          "value": 80.95,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 94.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_116",
+        "scope": {
+          "scope_id": "scope_94"
+        },
+        "spend_usd": 53.0,
+        "qualifying_outcomes": 9,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.89,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "published_workflow_verification_rate",
+          "unit": "pct",
+          "value": 90.0,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 94.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_94"
+        },
+        "spend_usd": 57.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.38,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "published_workflow_verification_rate",
+          "unit": "pct",
+          "value": null,
+          "status": "pending",
+          "operator": ">=",
+          "limit": 94.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_53",
+        "detail": "Northeast scope max spend is $0.0."
+      },
+      {
+        "source_id": "scope_94",
+        "detail": "West Coast scope max spend is $65.0."
+      },
+      {
+        "source_id": "delivery_414",
+        "detail": "ad_113 in scope_94 meets verification rate limit (94.0% >= 94.0%)."
+      },
+      {
+        "source_id": "delivery_413",
+        "detail": "ad_115 in scope_94 fails verification rate limit (80.95%)."
+      }
+    ],
+    "rationale": "For case_25, budget is $171.0. Northeast scope (scope_53) has max spend $0.0. West Coast scope (scope_94) has max spend $65.0. Among ads in scope_94, ad_113 is fully compliant and meets the secondary verification rate limit (94.0% >= 94.0%), while others fail or are pending. We allocate the maximum scope spend of $65.0 to ad_113, leaving $106.0 unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_25",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_94\"},\"allocation_usd\":65.0}]",
+    "unallocated_budget_usd": "106",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_94\"},\"spend_usd\":50.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.33,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"published_workflow_verification_rate\",\"unit\":\"pct\",\"value\":94.0,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":94.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_115\",\"scope\":{\"scope_id\":\"scope_94\"},\"spend_usd\":70.0,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.12,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"published_workflow_verification_rate\",\"unit\":\"pct\",\"value\":80.95,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":94.0,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_116\",\"scope\":{\"scope_id\":\"scope_94\"},\"spend_usd\":53.0,\"qualifying_outcomes\":9,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.89,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"published_workflow_verification_rate\",\"unit\":\"pct\",\"value\":90.0,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":94.0,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_94\"},\"spend_usd\":57.0,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.38,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"published_workflow_verification_rate\",\"unit\":\"pct\",\"value\":null,\"status\":\"pending\",\"operator\":\">=\",\"limit\":94.0,\"meets_limit\":null}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_53\",\"detail\":\"Northeast scope max spend is $0.0.\"},{\"source_id\":\"scope_94\",\"detail\":\"West Coast scope max spend is $65.0.\"},{\"source_id\":\"delivery_414\",\"detail\":\"ad_113 in scope_94 meets verification rate limit (94.0% >= 94.0%).\"},{\"source_id\":\"delivery_413\",\"detail\":\"ad_115 in scope_94 fails verification rate limit (80.95%).\"}]",
+    "rationale": "For case_25, budget is $171.0. Northeast scope (scope_53) has max spend $0.0. West Coast scope (scope_94) has max spend $65.0. Among ads in scope_94, ad_113 is fully compliant and meets the secondary verification rate limit (94.0% >= 94.0%), while others fail or are pending. We allocate the maximum scope spend of $65.0 to ad_113, leaving $106.0 unallocated."
+  }
+}

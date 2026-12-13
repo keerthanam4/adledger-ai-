@@ -1,0 +1,144 @@
+{
+  "case_id": "case_202",
+  "campaign_id": "campaign_02",
+  "request": {
+    "case_id": "case_202",
+    "campaign_id": "campaign_02",
+    "question": "The client asks why checkout starts and gross orders and the final result disagree. Where should the next $125 go? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+    "as_of": "2026-12-18",
+    "decision_deadline": "2026-12-21",
+    "budget_usd": 125.0,
+    "objective": "max_confirmed_outcomes",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "late_gift_fulfillment_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 6.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded target.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_202",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_421"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_421"
+        },
+        "spend_usd": 590.05,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 105,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "pct",
+          "value": 3.85,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_421"
+        },
+        "spend_usd": 590.05,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 75,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "pct",
+          "value": 4.17,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_421",
+        "detail": "Scope 421 eligible with max spend USD 125.0."
+      },
+      {
+        "source_id": "scope_422",
+        "detail": "Scope 422 ineligible (eligible == 0)."
+      },
+      {
+        "source_id": "delivery_955",
+        "detail": "ad_09 on scope_421 delivered 105 outcomes (0.178 outcomes/dollar) and 3.85% late fulfillment rate."
+      },
+      {
+        "source_id": "delivery_956",
+        "detail": "ad_11 on scope_421 delivered 75 outcomes (0.1271 outcomes/dollar) and 4.17% late fulfillment rate."
+      }
+    ],
+    "rationale": "In case_202, scope_421 is eligible with a max spend of USD 125.0. Ad ad_09 outperforms ad_11 in outcomes per dollar (0.178 vs 0.1271) while satisfying the secondary limit (3.85% <= 6.0%). We allocate the full $125.0 budget to ad_09."
+  },
+  "csv_row": {
+    "case_id": "case_202",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_421\"},\"allocation_usd\":125.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_421\"},\"spend_usd\":590.05,\"qualifying_outcomes\":105,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":105,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"pct\",\"value\":3.85,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_421\"},\"spend_usd\":590.05,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":75,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"pct\",\"value\":4.17,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_421\",\"detail\":\"Scope 421 eligible with max spend USD 125.0.\"},{\"source_id\":\"scope_422\",\"detail\":\"Scope 422 ineligible (eligible == 0).\"},{\"source_id\":\"delivery_955\",\"detail\":\"ad_09 on scope_421 delivered 105 outcomes (0.178 outcomes/dollar) and 3.85% late fulfillment rate.\"},{\"source_id\":\"delivery_956\",\"detail\":\"ad_11 on scope_421 delivered 75 outcomes (0.1271 outcomes/dollar) and 4.17% late fulfillment rate.\"}]",
+    "rationale": "In case_202, scope_421 is eligible with a max spend of USD 125.0. Ad ad_09 outperforms ad_11 in outcomes per dollar (0.178 vs 0.1271) while satisfying the secondary limit (3.85% <= 6.0%). We allocate the full $125.0 budget to ad_09."
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "case_id": "case_65",
+  "campaign_id": "campaign_13",
+  "request": {
+    "case_id": "case_65",
+    "campaign_id": "campaign_13",
+    "question": "The client asks why announcements scheduled and the final result disagree. Where should the next $135 go? A workspace counts once its first announcement is confirmed live on both assigned channels.",
+    "as_of": "2026-04-09",
+    "decision_deadline": "2026-04-12",
+    "budget_usd": 135.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "two_channel_publication_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 12.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded fanout.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_65",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_347"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_347"
+        },
+        "spend_usd": 300.72,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.36,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "unit": "%",
+          "value": 9.38,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_347"
+        },
+        "spend_usd": 300.72,
+        "qualifying_outcomes": 51,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.9,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "unit": "%",
+          "value": 9.3,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_347",
+        "detail": "Scope 347 is eligible with max spend USD 135.0."
+      },
+      {
+        "source_id": "delivery_840",
+        "detail": "ad_58 delivers superior efficiency (USD 4.36 cost per outcome) in scope_347."
+      }
+    ],
+    "rationale": "Scope 347 is eligible and compliant. ad_58 achieves a better cost per outcome (USD 4.36) than ad_61 (USD 5.90) while maintaining a compliant failure rate (9.38% <= 12.0%). We allocate the full USD 135.0 to ad_58."
+  },
+  "csv_row": {
+    "case_id": "case_65",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_347\"},\"allocation_usd\":135.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_347\"},\"spend_usd\":300.72,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.36,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"unit\":\"%\",\"value\":9.38,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_347\"},\"spend_usd\":300.72,\"qualifying_outcomes\":51,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.9,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"unit\":\"%\",\"value\":9.3,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_347\",\"detail\":\"Scope 347 is eligible with max spend USD 135.0.\"},{\"source_id\":\"delivery_840\",\"detail\":\"ad_58 delivers superior efficiency (USD 4.36 cost per outcome) in scope_347.\"}]",
+    "rationale": "Scope 347 is eligible and compliant. ad_58 achieves a better cost per outcome (USD 4.36) than ad_61 (USD 5.90) while maintaining a compliant failure rate (9.38% <= 12.0%). We allocate the full USD 135.0 to ad_58."
+  }
+}

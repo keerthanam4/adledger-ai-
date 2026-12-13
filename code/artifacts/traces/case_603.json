@@ -1,0 +1,140 @@
+{
+  "case_id": "case_603",
+  "campaign_id": "campaign_15",
+  "request": {
+    "case_id": "case_603",
+    "campaign_id": "campaign_15",
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled featured multipack orders? Explain which breakdown matters. Count each paid order for the featured multipack once it is fulfilled.",
+    "as_of": "2026-12-19",
+    "decision_deadline": "2026-12-22",
+    "budget_usd": 145.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "stock_related_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded red-bull.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "3 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "6 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "5 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_603",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1050"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1050"
+        },
+        "spend_usd": 430.25,
+        "qualifying_outcomes": 85,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.06,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "unit": "pct",
+          "value": 5.35,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1050"
+        },
+        "spend_usd": 430.25,
+        "qualifying_outcomes": 45,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.56,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "unit": "pct",
+          "value": 5.33,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1050",
+        "detail": "Greater London Facebook feed mobile iOS scope eligible with max spend $145.0."
+      },
+      {
+        "source_id": "delivery_1911",
+        "detail": "ad_67 delivered primary cost per outcome $5.06 with 5.35% cancellation rate."
+      },
+      {
+        "source_id": "delivery_1912",
+        "detail": "ad_68 delivered primary cost per outcome $9.56 with 5.33% cancellation rate."
+      }
+    ],
+    "rationale": "In scope_1050, ad_67 is significantly more efficient than ad_68 ($5.06 vs $9.56 cost per outcome) while meeting the secondary cancellation limit. Allocating the full $145.0 budget to ad_67 maximizes qualified delivery."
+  },
+  "csv_row": {
+    "case_id": "case_603",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1050\"},\"allocation_usd\":145.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1050\"},\"spend_usd\":430.25,\"qualifying_outcomes\":85,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.06,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"unit\":\"pct\",\"value\":5.35,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1050\"},\"spend_usd\":430.25,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.56,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"unit\":\"pct\",\"value\":5.33,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1050\",\"detail\":\"Greater London Facebook feed mobile iOS scope eligible with max spend $145.0.\"},{\"source_id\":\"delivery_1911\",\"detail\":\"ad_67 delivered primary cost per outcome $5.06 with 5.35% cancellation rate.\"},{\"source_id\":\"delivery_1912\",\"detail\":\"ad_68 delivered primary cost per outcome $9.56 with 5.33% cancellation rate.\"}]",
+    "rationale": "In scope_1050, ad_67 is significantly more efficient than ad_68 ($5.06 vs $9.56 cost per outcome) while meeting the secondary cancellation limit. Allocating the full $145.0 budget to ad_67 maximizes qualified delivery."
+  }
+}

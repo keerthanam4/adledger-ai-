@@ -1,0 +1,183 @@
+{
+  "case_id": "case_537",
+  "campaign_id": "campaign_12",
+  "request": {
+    "case_id": "case_537",
+    "campaign_id": "campaign_12",
+    "question": "The latest performance deck credits one creative for attended qualified demos. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count one attended Token Spend Management demo per qualifying company.",
+    "as_of": "2026-01-14",
+    "decision_deadline": "2026-01-18",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "qualified_demo_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 20.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded ramp.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 2 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_537",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_996"
+        },
+        "allocation_usd": 65.0
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_997"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 30.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_996"
+        },
+        "spend_usd": 480.15,
+        "qualifying_outcomes": 65,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.39,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "pct",
+          "value": 15.56,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_996"
+        },
+        "spend_usd": 480.15,
+        "qualifying_outcomes": 35,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 13.72,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "pct",
+          "value": 17.97,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_997"
+        },
+        "spend_usd": 510.15,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 25.51,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "pct",
+          "value": 17.71,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_996",
+        "detail": "Eligible scope in US Northeast with max spend USD 65.0"
+      },
+      {
+        "source_id": "scope_997",
+        "detail": "Eligible scope on US West Coast with max spend USD 35.0"
+      },
+      {
+        "source_id": "ad-limit_414",
+        "detail": "Ad limit for ad_54 in scope_996 capping spend at USD 65.0"
+      },
+      {
+        "source_id": "ad-limit_415",
+        "detail": "Ad limit for ad_55 in scope_996 capping spend at USD 65.0"
+      },
+      {
+        "source_id": "delivery_1830",
+        "detail": "Ad 55 in scope_996 achieved lower cost per outcome (USD 7.39) than ad_54 (USD 13.72)."
+      }
+    ],
+    "rationale": "In scope_996 (Northeast), ad_55 outperforms ad_54 with a lower cost per outcome (USD 7.39 vs USD 13.72) and meets the secondary no-show rate limit. Allocate the full scope cap of USD 65.0 to ad_55. In scope_997 (West Coast), ad_55 is compliant and funded up to its max spend of USD 35.0. Total allocated spend is USD 100.0, leaving USD 30.0 unallocated out of the USD 130.0 total budget due to individual scope max spend caps."
+  },
+  "csv_row": {
+    "case_id": "case_537",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_996\"},\"allocation_usd\":65.0},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_997\"},\"allocation_usd\":35.0}]",
+    "unallocated_budget_usd": "30",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_996\"},\"spend_usd\":480.15,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.39,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"unit\":\"pct\",\"value\":15.56,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_996\"},\"spend_usd\":480.15,\"qualifying_outcomes\":35,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":13.72,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"unit\":\"pct\",\"value\":17.97,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_997\"},\"spend_usd\":510.15,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":25.51,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"unit\":\"pct\",\"value\":17.71,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_996\",\"detail\":\"Eligible scope in US Northeast with max spend USD 65.0\"},{\"source_id\":\"scope_997\",\"detail\":\"Eligible scope on US West Coast with max spend USD 35.0\"},{\"source_id\":\"ad-limit_414\",\"detail\":\"Ad limit for ad_54 in scope_996 capping spend at USD 65.0\"},{\"source_id\":\"ad-limit_415\",\"detail\":\"Ad limit for ad_55 in scope_996 capping spend at USD 65.0\"},{\"source_id\":\"delivery_1830\",\"detail\":\"Ad 55 in scope_996 achieved lower cost per outcome (USD 7.39) than ad_54 (USD 13.72).\"}]",
+    "rationale": "In scope_996 (Northeast), ad_55 outperforms ad_54 with a lower cost per outcome (USD 7.39 vs USD 13.72) and meets the secondary no-show rate limit. Allocate the full scope cap of USD 65.0 to ad_55. In scope_997 (West Coast), ad_55 is compliant and funded up to its max spend of USD 35.0. Total allocated spend is USD 100.0, leaving USD 30.0 unallocated out of the USD 130.0 total budget due to individual scope max spend caps."
+  }
+}

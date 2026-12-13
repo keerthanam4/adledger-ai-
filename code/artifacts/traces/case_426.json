@@ -1,0 +1,152 @@
+{
+  "case_id": "case_426",
+  "campaign_id": "campaign_04",
+  "request": {
+    "case_id": "case_426",
+    "campaign_id": "campaign_04",
+    "question": "The Secret Santa review is on December 13. After reserving the eligible London and West Midlands placements, can Cadbury put the poster instructions earlier in the booth cut and have a result by that review? Use the actual footage and the latest signed timeline. Only eligible gift claims confirmed for dispatch count.",
+    "as_of": "2026-12-09",
+    "decision_deadline": "2026-12-11",
+    "budget_usd": 181.0,
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "rejected_eligible_area_claim_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded cadbury.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 2 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_426",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_297"
+        },
+        "allocation_usd": 58.0
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_298"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "unallocated_budget_usd": 46.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_297"
+        },
+        "spend_usd": 112.0,
+        "qualifying_outcomes": 24,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.67,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "pct",
+          "value": 5.88,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_298"
+        },
+        "spend_usd": 112.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.22,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "pct",
+          "value": 6.25,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_297",
+        "detail": "Scope 297 max spend USD 76.0, capped at USD 58.0 by ad-limit_25."
+      },
+      {
+        "source_id": "scope_298",
+        "detail": "Scope 298 max spend USD 77.0, fully allocatable to ad_23."
+      },
+      {
+        "source_id": "ad-limit_25",
+        "detail": "Effective max spend limit of USD 58.0 for ad_21 on scope_297."
+      }
+    ],
+    "rationale": "In case_426, budget is USD 181.0 across scopes scope_297 (max USD 76.0) and scope_298 (max USD 77.0). For scope_297, ad_21 is compliant but capped at USD 58.0 by ad-limit_25. For scope_298, ad_23 is compliant and funded up to its scope max of USD 77.0. Total allocated spend is USD 58.0 + USD 77.0 = USD 135.0. Remaining budget USD 46.0 is left unallocated due to scope and ad limits."
+  },
+  "csv_row": {
+    "case_id": "case_426",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_297\"},\"allocation_usd\":58.0},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_298\"},\"allocation_usd\":77.0}]",
+    "unallocated_budget_usd": "46",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_297\"},\"spend_usd\":112.0,\"qualifying_outcomes\":24,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.67,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"pct\",\"value\":5.88,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_298\"},\"spend_usd\":112.0,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.22,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"pct\",\"value\":6.25,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_297\",\"detail\":\"Scope 297 max spend USD 76.0, capped at USD 58.0 by ad-limit_25.\"},{\"source_id\":\"scope_298\",\"detail\":\"Scope 298 max spend USD 77.0, fully allocatable to ad_23.\"},{\"source_id\":\"ad-limit_25\",\"detail\":\"Effective max spend limit of USD 58.0 for ad_21 on scope_297.\"}]",
+    "rationale": "In case_426, budget is USD 181.0 across scopes scope_297 (max USD 76.0) and scope_298 (max USD 77.0). For scope_297, ad_21 is compliant but capped at USD 58.0 by ad-limit_25. For scope_298, ad_23 is compliant and funded up to its scope max of USD 77.0. Total allocated spend is USD 58.0 + USD 77.0 = USD 135.0. Remaining budget USD 46.0 is left unallocated due to scope and ad limits."
+  }
+}

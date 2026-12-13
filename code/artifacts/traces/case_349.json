@@ -1,0 +1,140 @@
+{
+  "case_id": "case_349",
+  "campaign_id": "campaign_05",
+  "request": {
+    "case_id": "case_349",
+    "campaign_id": "campaign_05",
+    "question": "Postman’s acquisition lead needs to justify the next US guide buy. Minimize cost per confirmed intended-guide download among ads whose delivered guides pass the audience audit. Credit the first confirmed delivery of the version advertised to that person. The audited rate must be at least 80%. Divide audited successful PDF deliveries to people whose role fits the advertised guide by all audited successful PDF deliveries. The audit combines role verification with the guide’s audience list. It excludes failed deliveries from the denominator.",
+    "as_of": "2026-02-20",
+    "decision_deadline": "2026-02-23",
+    "budget_usd": 140.0,
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "intended_audience_share_of_delivered_guides",
+    "secondary_operator": ">=",
+    "secondary_limit_pct": 80.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded postman.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_349",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_507"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_507"
+        },
+        "spend_usd": 631.08,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.01,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "intended_audience_share_of_delivered_guides",
+          "unit": "pct",
+          "value": 80.0,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 80.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_507"
+        },
+        "spend_usd": 631.08,
+        "qualifying_outcomes": 126,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.01,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "intended_audience_share_of_delivered_guides",
+          "unit": "pct",
+          "value": 77.5,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 80.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_507",
+        "detail": "Scope 507 is eligible with max spend USD 140.0."
+      },
+      {
+        "source_id": "delivery_1087",
+        "detail": "Ad ad_25 passed the intended audience share limit of 80% (value 80.0%)."
+      },
+      {
+        "source_id": "delivery_1086",
+        "detail": "Ad ad_24 failed the intended audience share limit of 80% (value 77.5%)."
+      }
+    ],
+    "rationale": "Only ad_25 meets the secondary metric limit of >= 80.0% intended audience share (ad_24 is at 77.5% and disqualified). Ad_25 is funded up to the scope max spend of USD 140.0."
+  },
+  "csv_row": {
+    "case_id": "case_349",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_507\"},\"allocation_usd\":140.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_507\"},\"spend_usd\":631.08,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.01,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"intended_audience_share_of_delivered_guides\",\"unit\":\"pct\",\"value\":80.0,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":80.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_507\"},\"spend_usd\":631.08,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.01,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"intended_audience_share_of_delivered_guides\",\"unit\":\"pct\",\"value\":77.5,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":80.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_507\",\"detail\":\"Scope 507 is eligible with max spend USD 140.0.\"},{\"source_id\":\"delivery_1087\",\"detail\":\"Ad ad_25 passed the intended audience share limit of 80% (value 80.0%).\"},{\"source_id\":\"delivery_1086\",\"detail\":\"Ad ad_24 failed the intended audience share limit of 80% (value 77.5%).\"}]",
+    "rationale": "Only ad_25 meets the secondary metric limit of >= 80.0% intended audience share (ad_24 is at 77.5% and disqualified). Ad_25 is funded up to the scope max spend of USD 140.0."
+  }
+}

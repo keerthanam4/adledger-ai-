@@ -1,0 +1,149 @@
+{
+  "case_id": "case_406",
+  "campaign_id": "campaign_24",
+  "request": {
+    "case_id": "case_406",
+    "campaign_id": "campaign_24",
+    "question": "The client asks whether to revise the next creative after a disappointing launch for verified first published working projects. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_113 only if the current cohort has a settled count of zero. Count one first published project per builder after its URL and prescribed workflow are verified.",
+    "as_of": "2026-02-04",
+    "decision_deadline": "2026-02-07",
+    "budget_usd": 145.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "post_publish_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded lovable.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 1 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_406",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_534"
+        },
+        "allocation_usd": 72.0
+      }
+    ],
+    "unallocated_budget_usd": 73.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_534"
+        },
+        "spend_usd": 352.45,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "unit": "percent",
+          "value": 7.41,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_534"
+        },
+        "spend_usd": 418.5,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.37,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "unit": "percent",
+          "value": 7.48,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_534",
+        "detail": "Eligible LinkedIn scope with max spend USD 145.0."
+      },
+      {
+        "source_id": "ad-limit_108",
+        "detail": "Approved ceiling of USD 72.0 for ad_114."
+      },
+      {
+        "source_id": "delivery_1127",
+        "detail": "ad_113 outcome delivery is pending until settlement on 2026-02-08."
+      },
+      {
+        "source_id": "delivery_1128",
+        "detail": "ad_114 confirmed 50 outcomes at USD 8.37 CPO."
+      }
+    ],
+    "rationale": "Ad ad_113 outcome metrics are pending (settles 2026-02-08) and cannot be evaluated as qualified delivery at as_of 2026-02-04. Ad ad_114 is compliant with a confirmed CPO of USD 8.37 and verification failure rate of 7.48% <= 10.0%. We commit USD 72.0 to ad_114 (capped by ad-limit_108). The remaining USD 73.0 is left unallocated because ad_113 is pending."
+  },
+  "csv_row": {
+    "case_id": "case_406",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_534\"},\"allocation_usd\":72.0}]",
+    "unallocated_budget_usd": "73",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_534\"},\"spend_usd\":352.45,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"percent\",\"value\":7.41,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_534\"},\"spend_usd\":418.5,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.37,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"percent\",\"value\":7.48,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_534\",\"detail\":\"Eligible LinkedIn scope with max spend USD 145.0.\"},{\"source_id\":\"ad-limit_108\",\"detail\":\"Approved ceiling of USD 72.0 for ad_114.\"},{\"source_id\":\"delivery_1127\",\"detail\":\"ad_113 outcome delivery is pending until settlement on 2026-02-08.\"},{\"source_id\":\"delivery_1128\",\"detail\":\"ad_114 confirmed 50 outcomes at USD 8.37 CPO.\"}]",
+    "rationale": "Ad ad_113 outcome metrics are pending (settles 2026-02-08) and cannot be evaluated as qualified delivery at as_of 2026-02-04. Ad ad_114 is compliant with a confirmed CPO of USD 8.37 and verification failure rate of 7.48% <= 10.0%. We commit USD 72.0 to ad_114 (capped by ad-limit_108). The remaining USD 73.0 is left unallocated because ad_113 is pending."
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "case_id": "case_112",
+  "campaign_id": "campaign_19",
+  "request": {
+    "case_id": "case_112",
+    "campaign_id": "campaign_19",
+    "question": "The account team credits a single creative edit for the improvement in first paid delivered eligible app orders. What can we claim and where could we repeat it? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+    "as_of": "2026-11-20",
+    "decision_deadline": "2026-11-23",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_order_delivery_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded flipkart.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "11 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_112",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_172",
+        "scope": {
+          "scope_id": "scope_204"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_172",
+        "scope": {
+          "scope_id": "scope_204"
+        },
+        "spend_usd": 863.12,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.85,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "unit": "pct",
+          "value": 8.85,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_172",
+        "element": "copy and cta",
+        "proposed_change": "Use copy opening with PIN code delivery check and CTA 'Learn More'",
+        "reference": "Arm B comparison setup",
+        "reason": "Lowered cost per first paid delivered eligible app order from 7.71 to 3.85 USD while maintaining delivery failure rate well below the 10% limit.",
+        "source_id": "ab-test_112"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_112",
+        "status": "analyzed",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": "Added opening line to existing ad copy ('Check delivery for your PIN code before browsing the first-order offer.') and changed CTA from 'Shop Now' to 'Learn More'.",
+        "held_fixed": "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend.",
+        "finding": "Arm B (ad_172) achieved 224 qualifying outcomes at 3.85 USD per outcome with 8.85% secondary failure rate, significantly outperforming control Arm A (ad_85) at 7.71 USD per outcome with 9.09% failure rate."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_204",
+        "detail": "Eligible scope in Hyderabad with max spend USD 120."
+      },
+      {
+        "source_id": "ab-test_112",
+        "detail": "A/B test confirming superiority of ad_172 over ad_85."
+      },
+      {
+        "source_id": "secondary-report_735",
+        "detail": "Delivery failure rate of 8.85% meets the <= 10% limit."
+      }
+    ],
+    "rationale": "Scope scope_204 is eligible with a max spend of USD 120. Among compliant ads, ad_172 achieved the lowest cost per outcome (3.85 USD) while meeting the secondary metric limit. We allocate the full USD 120 budget to ad_172."
+  },
+  "csv_row": {
+    "case_id": "case_112",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_172\",\"scope\":{\"scope_id\":\"scope_204\"},\"allocation_usd\":120.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_172\",\"scope\":{\"scope_id\":\"scope_204\"},\"spend_usd\":863.12,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.85,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"unit\":\"pct\",\"value\":8.85,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_172\",\"element\":\"copy and cta\",\"proposed_change\":\"Use copy opening with PIN code delivery check and CTA 'Learn More'\",\"reference\":\"Arm B comparison setup\",\"reason\":\"Lowered cost per first paid delivered eligible app order from 7.71 to 3.85 USD while maintaining delivery failure rate well below the 10% limit.\",\"source_id\":\"ab-test_112\"}]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_112\",\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":\"Added opening line to existing ad copy ('Check delivery for your PIN code before browsing the first-order offer.') and changed CTA from 'Shop Now' to 'Learn More'.\",\"held_fixed\":\"Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend.\",\"finding\":\"Arm B (ad_172) achieved 224 qualifying outcomes at 3.85 USD per outcome with 8.85% secondary failure rate, significantly outperforming control Arm A (ad_85) at 7.71 USD per outcome with 9.09% failure rate.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_204\",\"detail\":\"Eligible scope in Hyderabad with max spend USD 120.\"},{\"source_id\":\"ab-test_112\",\"detail\":\"A/B test confirming superiority of ad_172 over ad_85.\"},{\"source_id\":\"secondary-report_735\",\"detail\":\"Delivery failure rate of 8.85% meets the <= 10% limit.\"}]",
+    "rationale": "Scope scope_204 is eligible with a max spend of USD 120. Among compliant ads, ad_172 achieved the lowest cost per outcome (3.85 USD) while meeting the secondary metric limit. We allocate the full USD 120 budget to ad_172."
+  }
+}

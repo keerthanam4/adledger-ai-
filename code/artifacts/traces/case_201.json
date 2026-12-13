@@ -1,0 +1,164 @@
+{
+  "case_id": "case_201",
+  "campaign_id": "campaign_09",
+  "request": {
+    "case_id": "case_201",
+    "campaign_id": "campaign_09",
+    "question": "The latest performance deck credits one creative for retained Fold8 switcher orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+    "as_of": "2026-03-25",
+    "decision_deadline": "2026-03-28",
+    "budget_usd": 160.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_fold8_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded samsung.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 2 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_201",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_760"
+        },
+        "allocation_usd": 80.0
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_761"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 45.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_760"
+        },
+        "spend_usd": 1242.56,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.55,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "%",
+          "value": 7.06,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_761"
+        },
+        "spend_usd": 1320.16,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 16.5,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "%",
+          "value": 7.25,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_760",
+        "detail": "Approved scope in California with max spend $80.0"
+      },
+      {
+        "source_id": "scope_761",
+        "detail": "Approved scope in Texas with max spend $35.0"
+      },
+      {
+        "source_id": "ad-limit_208",
+        "detail": "Ad limit approving ad_41 in scope_760 up to $80.0"
+      },
+      {
+        "source_id": "ad-limit_209",
+        "detail": "Ad limit approving ad_42 in scope_760 up to $80.0"
+      },
+      {
+        "source_id": "delivery_1476",
+        "detail": "Delivery record for ad_41 showing cost_per_outcome of $5.55 and return rate of 7.06%"
+      },
+      {
+        "source_id": "delivery_1478",
+        "detail": "Delivery record for ad_42 in Texas showing cost_per_outcome of $16.50 and return rate of 7.25%"
+      }
+    ],
+    "rationale": "Allocated available budget to the most efficient compliant placements: ad_41 in scope_760 ($80 max) and ad_42 in scope_761 ($35 max). Remaining budget of $45 is left unallocated as scope caps are reached."
+  },
+  "csv_row": {
+    "case_id": "case_201",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_760\"},\"allocation_usd\":80.0},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_761\"},\"allocation_usd\":35.0}]",
+    "unallocated_budget_usd": "45",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_760\"},\"spend_usd\":1242.56,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.55,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"%\",\"value\":7.06,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_761\"},\"spend_usd\":1320.16,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":16.5,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"%\",\"value\":7.25,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_760\",\"detail\":\"Approved scope in California with max spend $80.0\"},{\"source_id\":\"scope_761\",\"detail\":\"Approved scope in Texas with max spend $35.0\"},{\"source_id\":\"ad-limit_208\",\"detail\":\"Ad limit approving ad_41 in scope_760 up to $80.0\"},{\"source_id\":\"ad-limit_209\",\"detail\":\"Ad limit approving ad_42 in scope_760 up to $80.0\"},{\"source_id\":\"delivery_1476\",\"detail\":\"Delivery record for ad_41 showing cost_per_outcome of $5.55 and return rate of 7.06%\"},{\"source_id\":\"delivery_1478\",\"detail\":\"Delivery record for ad_42 in Texas showing cost_per_outcome of $16.50 and return rate of 7.25%\"}]",
+    "rationale": "Allocated available budget to the most efficient compliant placements: ad_41 in scope_760 ($80 max) and ad_42 in scope_761 ($35 max). Remaining budget of $45 is left unallocated as scope caps are reached."
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "case_id": "case_23",
+  "campaign_id": "campaign_22",
+  "request": {
+    "case_id": "case_23",
+    "campaign_id": "campaign_22",
+    "question": "CHAGEE has run out of Los Angeles pickup slots. In Orange County, the apparent winner on fulfilled volume lost customers after ordering. Compare its cancellations with those of the ad you would actually buy and say how much of the $137 can go into the available pickup window. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+    "as_of": "2026-07-19",
+    "decision_deadline": "2026-07-20",
+    "budget_usd": 137.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "paid_pickup_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 9.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded chagee.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "4 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "20 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_23",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_103",
+        "scope": {
+          "scope_id": "scope_59"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "unallocated_budget_usd": 60.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_103",
+        "scope": {
+          "scope_id": "scope_59"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.48,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "percentage",
+          "value": 4.55,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 9.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_59"
+        },
+        "spend_usd": 75.0,
+        "qualifying_outcomes": 25,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "percentage",
+          "value": 19.35,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 9.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_106",
+        "scope": {
+          "scope_id": "scope_59"
+        },
+        "spend_usd": 81.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.4,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "percentage",
+          "value": 6.25,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 9.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_59",
+        "detail": "Scope 59 in Orange County is eligible with max spend USD 77.0."
+      },
+      {
+        "source_id": "scope_79",
+        "detail": "Scope 79 in Los Angeles has max spend USD 0.0 (out of slots)."
+      },
+      {
+        "source_id": "delivery_379",
+        "detail": "ad_102 in Orange County showed high cancellation rate 19.35% (fails limit <= 9%)."
+      },
+      {
+        "source_id": "delivery_380",
+        "detail": "ad_103 in Orange County achieved cost per outcome USD 3.48 and confirmed cancellation rate 4.55% (meets <= 9%)."
+      }
+    ],
+    "rationale": "For CHAGEE (case_23), Los Angeles scope_79 has max spend USD 0.0, so we allocate to Orange County scope_59. While ad_102 had higher apparent fulfilled volume, its cancellation rate of 19.35% failed the secondary limit (<= 9%). Therefore, we fund ad_103, which met the limit with a 4.55% cancellation rate and cost per outcome of USD 3.48. We allocate $77.0 (the full scope max) from the $137 budget, leaving $60.0 unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_23",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_103\",\"scope\":{\"scope_id\":\"scope_59\"},\"allocation_usd\":77.0}]",
+    "unallocated_budget_usd": "60",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_103\",\"scope\":{\"scope_id\":\"scope_59\"},\"spend_usd\":73.0,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.48,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percentage\",\"value\":4.55,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":9.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_59\"},\"spend_usd\":75.0,\"qualifying_outcomes\":25,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percentage\",\"value\":19.35,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":9.0,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_106\",\"scope\":{\"scope_id\":\"scope_59\"},\"spend_usd\":81.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.4,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percentage\",\"value\":6.25,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":9.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_59\",\"detail\":\"Scope 59 in Orange County is eligible with max spend USD 77.0.\"},{\"source_id\":\"scope_79\",\"detail\":\"Scope 79 in Los Angeles has max spend USD 0.0 (out of slots).\"},{\"source_id\":\"delivery_379\",\"detail\":\"ad_102 in Orange County showed high cancellation rate 19.35% (fails limit <= 9%).\"},{\"source_id\":\"delivery_380\",\"detail\":\"ad_103 in Orange County achieved cost per outcome USD 3.48 and confirmed cancellation rate 4.55% (meets <= 9%).\"}]",
+    "rationale": "For CHAGEE (case_23), Los Angeles scope_79 has max spend USD 0.0, so we allocate to Orange County scope_59. While ad_102 had higher apparent fulfilled volume, its cancellation rate of 19.35% failed the secondary limit (<= 9%). Therefore, we fund ad_103, which met the limit with a 4.55% cancellation rate and cost per outcome of USD 3.48. We allocate $77.0 (the full scope max) from the $137 budget, leaving $60.0 unallocated."
+  }
+}

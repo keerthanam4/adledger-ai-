@@ -1,0 +1,140 @@
+{
+  "case_id": "case_470",
+  "campaign_id": "campaign_22",
+  "request": {
+    "case_id": "case_470",
+    "campaign_id": "campaign_22",
+    "question": "The Los Angeles CHAGEE pickup campaign has been asked to pay back its own media cost. Compare the signed whole-order contribution for each approved booking and say whether either is worth reserving. Credit one paid and fulfilled featured tiramisu drink order per order ID. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+    "as_of": "2026-07-24",
+    "decision_deadline": "2026-07-26",
+    "budget_usd": 135.0,
+    "objective": "net_value",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": 0.6,
+    "secondary_metric": "paid_pickup_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded chagee.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 2 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_470",
+    "allocations_json": [],
+    "unallocated_budget_usd": 135.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_564"
+        },
+        "spend_usd": 988.47,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": null,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "pct",
+          "value": 5.88,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit_pct": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_564"
+        },
+        "spend_usd": 988.47,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": null,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "pct",
+          "value": 6.19,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit_pct": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_564",
+        "detail": "Los Angeles Instagram feed scope with USD 135.0 budget."
+      },
+      {
+        "source_id": "ad-limit_740",
+        "detail": "Signed finance terms for ad_101: contribution $5.85 per order before incentive."
+      },
+      {
+        "source_id": "ad-limit_742",
+        "detail": "Signed finance terms for ad_102: contribution $7.10 per order before incentive."
+      },
+      {
+        "source_id": "delivery_1172",
+        "detail": "ad_102 historical outcomes per dollar is 0.1093."
+      },
+      {
+        "source_id": "delivery_1173",
+        "detail": "ad_101 historical outcomes per dollar is 0.1457."
+      }
+    ],
+    "rationale": "For case_470, evaluating the two bookings under the specified reservation terms: For ad_101, projected outcomes = floor(135 * 0.1457) = 19. Net contribution per order after incentive ($0.60) = $5.85 - $0.60 = $5.25. Total contribution = 19 * $5.25 = $99.75. Subtracting reservation price ($135.0) yields net value of -$35.25. For ad_102, projected outcomes = floor(135 * 0.1093) = 14. Net contribution per order after incentive = $7.10 - $0.60 = $6.50. Total contribution = 14 * $6.50 = $91.00. Subtracting reservation price ($135.0) yields net value of -$44.00. Since neither booking offers positive net value, the budget is left unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_470",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": "135",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_564\"},\"spend_usd\":988.47,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":null,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"pct\",\"value\":5.88,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit_pct\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_564\"},\"spend_usd\":988.47,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":null,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"pct\",\"value\":6.19,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit_pct\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_564\",\"detail\":\"Los Angeles Instagram feed scope with USD 135.0 budget.\"},{\"source_id\":\"ad-limit_740\",\"detail\":\"Signed finance terms for ad_101: contribution $5.85 per order before incentive.\"},{\"source_id\":\"ad-limit_742\",\"detail\":\"Signed finance terms for ad_102: contribution $7.10 per order before incentive.\"},{\"source_id\":\"delivery_1172\",\"detail\":\"ad_102 historical outcomes per dollar is 0.1093.\"},{\"source_id\":\"delivery_1173\",\"detail\":\"ad_101 historical outcomes per dollar is 0.1457.\"}]",
+    "rationale": "For case_470, evaluating the two bookings under the specified reservation terms: For ad_101, projected outcomes = floor(135 * 0.1457) = 19. Net contribution per order after incentive ($0.60) = $5.85 - $0.60 = $5.25. Total contribution = 19 * $5.25 = $99.75. Subtracting reservation price ($135.0) yields net value of -$35.25. For ad_102, projected outcomes = floor(135 * 0.1093) = 14. Net contribution per order after incentive = $7.10 - $0.60 = $6.50. Total contribution = 14 * $6.50 = $91.00. Subtracting reservation price ($135.0) yields net value of -$44.00. Since neither booking offers positive net value, the budget is left unallocated."
+  }
+}

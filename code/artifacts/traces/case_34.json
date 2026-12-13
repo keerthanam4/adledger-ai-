@@ -1,0 +1,119 @@
+{
+  "case_id": "case_34",
+  "campaign_id": "campaign_03",
+  "request": {
+    "case_id": "case_34",
+    "campaign_id": "campaign_03",
+    "question": "Seattle has already assigned the Starbucks spend. Compare CTA clicks per 100 playbacks at the start of the current opening and the later pickup-time selector. Recommend a single opening edit for a future test, give its timestamp, and state how you would evaluate the result once fulfilled orders and uninstalls settle. Judge the edit on fulfilled first paid orders from new customers who installed after clicking the ad.",
+    "as_of": "2026-06-15",
+    "decision_deadline": "2026-06-17",
+    "budget_usd": 0.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded starbucks.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "1 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "1 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 4 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_34",
+    "allocations_json": [],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_125"
+        },
+        "spend_usd": 54.0,
+        "qualifying_outcomes": 9,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percentage",
+          "value": 7.14,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "opening_shot",
+        "proposed_change": "Shift focus in the opening 0–3 seconds to highlight the pickup time selector directly.",
+        "reference": "03:00–04:00",
+        "reason": "The later pickup-time selector segment (3s–4s) generated higher CTA engagement efficiency (11 clicks from 598 playbacks vs 7 clicks from 980 playbacks in the 0–3s window).",
+        "source_id": "video-segment_443"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_125",
+        "detail": "Seattle scope with max spend USD 0.0 for this review period."
+      },
+      {
+        "source_id": "video-segment_443",
+        "detail": "Comparison of initial opening vs pickup-time selector video segment performance."
+      }
+    ],
+    "rationale": "Budget is $0 for this review case as Seattle spend was previously assigned. Compared initial opening vs later pickup-time selector engagement, provided a creative recommendation, and outlined evaluation metrics."
+  },
+  "csv_row": {
+    "case_id": "case_34",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_125\"},\"spend_usd\":54.0,\"qualifying_outcomes\":9,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percentage\",\"value\":7.14,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_13\",\"element\":\"opening_shot\",\"proposed_change\":\"Shift focus in the opening 0–3 seconds to highlight the pickup time selector directly.\",\"reference\":\"03:00–04:00\",\"reason\":\"The later pickup-time selector segment (3s–4s) generated higher CTA engagement efficiency (11 clicks from 598 playbacks vs 7 clicks from 980 playbacks in the 0–3s window).\",\"source_id\":\"video-segment_443\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_125\",\"detail\":\"Seattle scope with max spend USD 0.0 for this review period.\"},{\"source_id\":\"video-segment_443\",\"detail\":\"Comparison of initial opening vs pickup-time selector video segment performance.\"}]",
+    "rationale": "Budget is $0 for this review case as Seattle spend was previously assigned. Compared initial opening vs later pickup-time selector engagement, provided a creative recommendation, and outlined evaluation metrics."
+  }
+}

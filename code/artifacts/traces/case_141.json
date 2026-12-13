@@ -1,0 +1,144 @@
+{
+  "case_id": "case_141",
+  "campaign_id": "campaign_22",
+  "request": {
+    "case_id": "case_141",
+    "campaign_id": "campaign_22",
+    "question": "Which creative earns the next $135 when the client is optimizing for fulfilled paid featured-drink orders and caps the paid pickup cancellation rate at 8%? Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+    "as_of": "2026-07-26",
+    "decision_deadline": "2026-07-28",
+    "budget_usd": 135.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "paid_pickup_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded chagee.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_141",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_387"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_387"
+        },
+        "spend_usd": 898.7,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.62,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "percent",
+          "value": 6.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_387"
+        },
+        "spend_usd": 898.7,
+        "qualifying_outcomes": 210,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.28,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "percent",
+          "value": 9.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_387",
+        "detail": "Los Angeles Facebook feed scope is eligible with max spend USD 135.0."
+      },
+      {
+        "source_id": "scope_388",
+        "detail": "Orange County scope is ineligible (eligible == 0)."
+      },
+      {
+        "source_id": "delivery_903",
+        "detail": "Ad 102 failed secondary metric limit with 9.0% cancellation rate (> 8.0%)."
+      },
+      {
+        "source_id": "delivery_904",
+        "detail": "Ad 101 met secondary metric limit with 6.0% cancellation rate (<= 8.0%)."
+      }
+    ],
+    "rationale": "Scope scope_387 is eligible with max spend $135.0. Ad 102 fails the secondary metric limit (cancellation rate 9.0% > 8.0%), making it non-compliant. Ad 101 meets the secondary metric limit (6.0% <= 8.0%) and is fully compliant. Allocate the entire $135.0 budget to ad_101."
+  },
+  "csv_row": {
+    "case_id": "case_141",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_387\"},\"allocation_usd\":135.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_387\"},\"spend_usd\":898.7,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.62,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":6.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_387\"},\"spend_usd\":898.7,\"qualifying_outcomes\":210,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.28,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":9.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_387\",\"detail\":\"Los Angeles Facebook feed scope is eligible with max spend USD 135.0.\"},{\"source_id\":\"scope_388\",\"detail\":\"Orange County scope is ineligible (eligible == 0).\"},{\"source_id\":\"delivery_903\",\"detail\":\"Ad 102 failed secondary metric limit with 9.0% cancellation rate (> 8.0%).\"},{\"source_id\":\"delivery_904\",\"detail\":\"Ad 101 met secondary metric limit with 6.0% cancellation rate (<= 8.0%).\"}]",
+    "rationale": "Scope scope_387 is eligible with max spend $135.0. Ad 102 fails the secondary metric limit (cancellation rate 9.0% > 8.0%), making it non-compliant. Ad 101 meets the secondary metric limit (6.0% <= 8.0%) and is fully compliant. Allocate the entire $135.0 budget to ad_101."
+  }
+}

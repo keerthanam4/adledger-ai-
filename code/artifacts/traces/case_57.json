@@ -1,0 +1,140 @@
+{
+  "case_id": "case_57",
+  "campaign_id": "campaign_06",
+  "request": {
+    "case_id": "case_57",
+    "campaign_id": "campaign_06",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for households with four active lines and completed ports? Use delivery_1967 as the reference extract for this review. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+    "as_of": "2026-03-15",
+    "decision_deadline": "2026-03-19",
+    "budget_usd": 145.0,
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "number_transfer_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded att.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "3 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "4 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_57",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1085"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1085"
+        },
+        "spend_usd": 428.28,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.1,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "pct",
+          "value": 6.67,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1085"
+        },
+        "spend_usd": 428.28,
+        "qualifying_outcomes": 68,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.3,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "pct",
+          "value": 6.67,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1085",
+        "detail": "Eligible scope in Dallas–Fort Worth on Facebook feed with $145.0 max spend."
+      },
+      {
+        "source_id": "delivery_1964",
+        "detail": "ad_28 delivered $5.10 cost per outcome with 6.67% transfer failure rate."
+      },
+      {
+        "source_id": "delivery_1965",
+        "detail": "ad_29 delivered $6.30 cost per outcome with 6.67% transfer failure rate."
+      }
+    ],
+    "rationale": "Scope_1085 is the sole eligible scope. Between the two compliant ads, ad_28 demonstrated superior efficiency with a cost per outcome of $5.10 compared to ad_29's $6.30. Fully allocated the $145.0 budget to ad_28 in scope_1085."
+  },
+  "csv_row": {
+    "case_id": "case_57",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_1085\"},\"allocation_usd\":145.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_1085\"},\"spend_usd\":428.28,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.1,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"pct\",\"value\":6.67,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1085\"},\"spend_usd\":428.28,\"qualifying_outcomes\":68,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.3,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"pct\",\"value\":6.67,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1085\",\"detail\":\"Eligible scope in Dallas–Fort Worth on Facebook feed with $145.0 max spend.\"},{\"source_id\":\"delivery_1964\",\"detail\":\"ad_28 delivered $5.10 cost per outcome with 6.67% transfer failure rate.\"},{\"source_id\":\"delivery_1965\",\"detail\":\"ad_29 delivered $6.30 cost per outcome with 6.67% transfer failure rate.\"}]",
+    "rationale": "Scope_1085 is the sole eligible scope. Between the two compliant ads, ad_28 demonstrated superior efficiency with a cost per outcome of $5.10 compared to ad_29's $6.30. Fully allocated the $145.0 budget to ad_28 in scope_1085."
+  }
+}

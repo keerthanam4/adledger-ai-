@@ -1,0 +1,177 @@
+{
+  "case_id": "case_268",
+  "campaign_id": "campaign_30",
+  "request": {
+    "case_id": "case_268",
+    "campaign_id": "campaign_30",
+    "question": "The Northeast GitHub Copilot exercise has an available creative slot. Reconcile the served cut with the live brief, summarize the completed comparison, and propose a clean next edit that keeps the required screen. Credit the first verified assigned workflow result after installation, once per eligible developer. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-11-13",
+    "decision_deadline": "2026-11-16",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "workflow_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 12.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded github.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 4 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 6 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": true
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_268",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_203",
+        "scope": {
+          "scope_id": "scope_1196"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_203",
+        "scope": {
+          "scope_id": "scope_1196"
+        },
+        "spend_usd": 419.46,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.55,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "unit": "%",
+          "value": 8.16,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_202",
+        "scope": {
+          "scope_id": "scope_1196"
+        },
+        "spend_usd": 419.46,
+        "qualifying_outcomes": 47,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.92,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "unit": "%",
+          "value": 8.2,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_203",
+        "element": "visual",
+        "proposed_change": "Incorporate a result verification check highlight badge in the final output preview screen.",
+        "reference": "00:06-00:11",
+        "reason": "Improves clarity around output-verification requirements while maintaining the required screen flow.",
+        "source_id": "scope_1196"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_268",
+        "status": "analyzed",
+        "arms": [
+          "arm_01 (ad_203)",
+          "arm_02 (ad_202)"
+        ],
+        "varied": "Presentation / video variant",
+        "held_fixed": "Same eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination.",
+        "finding": "ad_203 achieved a superior cost per outcome ($6.55 vs $8.92) and higher qualifying outcomes (64 vs 47) while maintaining a compliant verification failure rate (8.16% <= 12.0%)."
+      },
+      {
+        "comparison_id": null,
+        "status": "proposed",
+        "arms": [
+          "Control: ad_203 standard cut",
+          "Treatment: ad_203 with verification cue badge"
+        ],
+        "varied": "Verification badge overlay",
+        "held_fixed": "Same audience, placement, offer, CTA, and destination.",
+        "decision_rule": "Select treatment if cost per outcome decreases and verification failure rate remains <= 12.0%.",
+        "estimated_cost_usd": 30.0,
+        "available_for_test_usd": 130.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_268",
+        "detail": "Completed account experiment comparing ad_203 (arm_01) and ad_202 (arm_02)."
+      },
+      {
+        "source_id": "delivery_2123",
+        "detail": "ad_203 performance record showing $6.55 cost per outcome and 64 qualifying outcomes."
+      }
+    ],
+    "rationale": "ad_203 is the superior performing variant from the completed pilot test (ab-test_268), achieving $6.55 cost per outcome. Full budget of $130.0 is allocated to ad_203 in scope_1196."
+  },
+  "csv_row": {
+    "case_id": "case_268",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_203\",\"scope\":{\"scope_id\":\"scope_1196\"},\"allocation_usd\":130.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_203\",\"scope\":{\"scope_id\":\"scope_1196\"},\"spend_usd\":419.46,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.55,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"%\",\"value\":8.16,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_1196\"},\"spend_usd\":419.46,\"qualifying_outcomes\":47,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.92,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"%\",\"value\":8.2,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_203\",\"element\":\"visual\",\"proposed_change\":\"Incorporate a result verification check highlight badge in the final output preview screen.\",\"reference\":\"00:06-00:11\",\"reason\":\"Improves clarity around output-verification requirements while maintaining the required screen flow.\",\"source_id\":\"scope_1196\"}]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_268\",\"status\":\"analyzed\",\"arms\":[\"arm_01 (ad_203)\",\"arm_02 (ad_202)\"],\"varied\":\"Presentation / video variant\",\"held_fixed\":\"Same eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination.\",\"finding\":\"ad_203 achieved a superior cost per outcome ($6.55 vs $8.92) and higher qualifying outcomes (64 vs 47) while maintaining a compliant verification failure rate (8.16% <= 12.0%).\"},{\"comparison_id\":null,\"status\":\"proposed\",\"arms\":[\"Control: ad_203 standard cut\",\"Treatment: ad_203 with verification cue badge\"],\"varied\":\"Verification badge overlay\",\"held_fixed\":\"Same audience, placement, offer, CTA, and destination.\",\"decision_rule\":\"Select treatment if cost per outcome decreases and verification failure rate remains <= 12.0%.\",\"estimated_cost_usd\":30.0,\"available_for_test_usd\":130.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_268\",\"detail\":\"Completed account experiment comparing ad_203 (arm_01) and ad_202 (arm_02).\"},{\"source_id\":\"delivery_2123\",\"detail\":\"ad_203 performance record showing $6.55 cost per outcome and 64 qualifying outcomes.\"}]",
+    "rationale": "ad_203 is the superior performing variant from the completed pilot test (ab-test_268), achieving $6.55 cost per outcome. Full budget of $130.0 is allocated to ad_203 in scope_1196."
+  }
+}

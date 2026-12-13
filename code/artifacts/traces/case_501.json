@@ -1,0 +1,161 @@
+{
+  "case_id": "case_501",
+  "campaign_id": "campaign_14",
+  "request": {
+    "case_id": "case_501",
+    "campaign_id": "campaign_14",
+    "question": "The account team credits a single creative edit for the improvement in eligible attributed first app opens. What can we claim and where could we repeat it? Count one eligible first app open following a new install attributed to the ad.",
+    "as_of": "2026-09-18",
+    "decision_deadline": "2026-09-20",
+    "budget_usd": 140.0,
+    "objective": "cost_per_outcome",
+    "success_event": "eligible_attributed_first_app_open",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "install_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 5.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded draftkings.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_501",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_164",
+        "scope": {
+          "scope_id": "scope_181"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_164",
+        "scope": {
+          "scope_id": "scope_181"
+        },
+        "spend_usd": 516.84,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.19,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "pct",
+          "value": 3.74,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_181"
+        },
+        "spend_usd": 516.84,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.63,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "pct",
+          "value": 3.66,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_501",
+        "status": "analyzed",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": "Added an opening line to existing ad copy (\"Eligible adults can open the fantasy app to see the Battle Royale format.\").",
+        "held_fixed": "Audience eligibility, platform, placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.",
+        "finding": "Arm B (ad_164) achieved 162 qualifying outcomes at $3.19 per eligible first app open compared to Arm A (ad_63) which achieved 78 qualifying outcomes at $6.63 per outcome. Both met the secondary rejection rate limit (< 5.0%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_181",
+        "detail": "Scope 181 is eligible with max spend USD 140.0."
+      },
+      {
+        "source_id": "delivery_606",
+        "detail": "ad_164 achieved 162 qualifying outcomes with CPO $3.19 and secondary rejection rate 3.74%."
+      },
+      {
+        "source_id": "delivery_605",
+        "detail": "ad_63 achieved 78 qualifying outcomes with CPO $6.63 and secondary rejection rate 3.66%."
+      },
+      {
+        "source_id": "ab-test_501",
+        "detail": "A/B test comparing ad_63 control and ad_164 treatment."
+      }
+    ],
+    "rationale": "Scope 181 is the only eligible scope with a max spend of $140.0. Between the two compliant ads, ad_164 demonstrates superior efficiency with a cost per outcome of $3.19 versus ad_63 at $6.63. Therefore, the entire $140.0 budget is allocated to ad_164 in scope_181."
+  },
+  "csv_row": {
+    "case_id": "case_501",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_164\",\"scope\":{\"scope_id\":\"scope_181\"},\"allocation_usd\":140.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_164\",\"scope\":{\"scope_id\":\"scope_181\"},\"spend_usd\":516.84,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.19,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"pct\",\"value\":3.74,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_181\"},\"spend_usd\":516.84,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.63,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"pct\",\"value\":3.66,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_501\",\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":\"Added an opening line to existing ad copy (\\\"Eligible adults can open the fantasy app to see the Battle Royale format.\\\").\",\"held_fixed\":\"Audience eligibility, platform, placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\",\"finding\":\"Arm B (ad_164) achieved 162 qualifying outcomes at $3.19 per eligible first app open compared to Arm A (ad_63) which achieved 78 qualifying outcomes at $6.63 per outcome. Both met the secondary rejection rate limit (< 5.0%).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_181\",\"detail\":\"Scope 181 is eligible with max spend USD 140.0.\"},{\"source_id\":\"delivery_606\",\"detail\":\"ad_164 achieved 162 qualifying outcomes with CPO $3.19 and secondary rejection rate 3.74%.\"},{\"source_id\":\"delivery_605\",\"detail\":\"ad_63 achieved 78 qualifying outcomes with CPO $6.63 and secondary rejection rate 3.66%.\"},{\"source_id\":\"ab-test_501\",\"detail\":\"A/B test comparing ad_63 control and ad_164 treatment.\"}]",
+    "rationale": "Scope 181 is the only eligible scope with a max spend of $140.0. Between the two compliant ads, ad_164 demonstrates superior efficiency with a cost per outcome of $3.19 versus ad_63 at $6.63. Therefore, the entire $140.0 budget is allocated to ad_164 in scope_181."
+  }
+}

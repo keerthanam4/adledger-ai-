@@ -1,0 +1,125 @@
+{
+  "case_id": "case_398",
+  "campaign_id": "campaign_29",
+  "request": {
+    "case_id": "case_398",
+    "campaign_id": "campaign_29",
+    "question": "Which additional spend can we actually use for first submitted reviews of passing agent changes before the next operating cutoff? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+    "as_of": "2026-10-07",
+    "decision_deadline": "2026-10-10",
+    "budget_usd": 125.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_exercise_test_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 12.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded cursor.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 3 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": false,
+      "errors": [
+        "Allocation[1] allocation_usd=0.0 must be strictly > 0 (omit unfunded variants)."
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_900"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_900"
+        },
+        "spend_usd": 446.95,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.06,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "pct",
+          "value": 9.72,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_900",
+        "detail": "Eligible Northeast scope with ad limit of $125.0 via ad-limit_321."
+      },
+      {
+        "source_id": "delivery_1696",
+        "detail": "ad_135 performance ledger showing $4.06 cost per outcome and 9.72% failure rate meeting the limit."
+      }
+    ],
+    "rationale": "In case_398, ad_135 in scope_900 delivers superior cost efficiency ($4.06 per outcome) and fully complies with the secondary test failure rate limit. We allocate the entire $125.0 budget to ad_135 in scope_900 up to its active ad limit cap, omitting zero-allocation variants as required."
+  },
+  "csv_row": {
+    "case_id": "case_398",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_900\"},\"allocation_usd\":125.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_900\"},\"spend_usd\":446.95,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.06,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"unit\":\"pct\",\"value\":9.72,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_900\",\"detail\":\"Eligible Northeast scope with ad limit of $125.0 via ad-limit_321.\"},{\"source_id\":\"delivery_1696\",\"detail\":\"ad_135 performance ledger showing $4.06 cost per outcome and 9.72% failure rate meeting the limit.\"}]",
+    "rationale": "In case_398, ad_135 in scope_900 delivers superior cost efficiency ($4.06 per outcome) and fully complies with the secondary test failure rate limit. We allocate the entire $125.0 budget to ad_135 in scope_900 up to its active ad limit cap, omitting zero-allocation variants as required."
+  }
+}

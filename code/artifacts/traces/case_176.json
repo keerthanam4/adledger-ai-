@@ -1,0 +1,174 @@
+{
+  "case_id": "case_176",
+  "campaign_id": "campaign_09",
+  "request": {
+    "case_id": "case_176",
+    "campaign_id": "campaign_09",
+    "question": "Can we use Google Pixel to set an engagement target for the next creative test? Which client spend still makes sense for retained Fold8 switcher orders? Use delivery_2064 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+    "as_of": "2026-03-28",
+    "decision_deadline": "2026-03-31",
+    "budget_usd": 160.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_fold8_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded samsung.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": true
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_176",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1154"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1154"
+        },
+        "spend_usd": 1205.36,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.18,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "%",
+          "value": 7.69,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1154"
+        },
+        "spend_usd": 1205.36,
+        "qualifying_outcomes": 143,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.43,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "%",
+          "value": 7.94,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_44",
+        "element": "ad_copy",
+        "proposed_change": "Incorporate notification/messaging glowing highlight feature framing inspired by peer Google Pixel ad copy 'Your inner circle just got brighter. HiLight now glows with Google Messages and @WhatsApp'",
+        "reference": "media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg",
+        "reason": "Peer delivery_2064 successfully engaged audiences with messaging feature highlights, providing a strong benchmark for setting engagement targets in upcoming creative tests.",
+        "source_id": "delivery_2064"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control: ad_41 group chat video copy",
+          "Treatment: ad_41 variant incorporating messaging highlight cues from Google Pixel peer benchmark"
+        ],
+        "varied": "Ad copy messaging focus",
+        "held_fixed": "Video asset, audience (scope_1154), platform, and CTA.",
+        "decision_rule": "Select variant achieving lower cost per retained Fold8 switcher order while keeping return rate <= 10.0%.",
+        "estimated_cost_usd": 160.0,
+        "available_for_test_usd": 160.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1154",
+        "detail": "Scope 1154 in California is eligible with max spend 160.0 USD."
+      },
+      {
+        "source_id": "delivery_2061",
+        "detail": "Ad 41 delivered 195 qualifying outcomes at $6.18 per outcome with 7.69% return rate."
+      },
+      {
+        "source_id": "delivery_2062",
+        "detail": "Ad 42 delivered 143 qualifying outcomes at $8.43 per outcome with 7.94% return rate."
+      },
+      {
+        "source_id": "delivery_2064",
+        "detail": "Peer Google Pixel ad delivery_2064 achieved robust engagement and demo completions."
+      }
+    ],
+    "rationale": "Ad 41 is the more efficient ad in scope_1154 with a CPO of $6.18 vs Ad 42's $8.43, and both meet the secondary return rate limit (7.69% <= 10.0%). We allocate the full $160 budget to ad_41."
+  },
+  "csv_row": {
+    "case_id": "case_176",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1154\"},\"allocation_usd\":160.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1154\"},\"spend_usd\":1205.36,\"qualifying_outcomes\":195,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.18,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"%\",\"value\":7.69,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1154\"},\"spend_usd\":1205.36,\"qualifying_outcomes\":143,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.43,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"%\",\"value\":7.94,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_44\",\"element\":\"ad_copy\",\"proposed_change\":\"Incorporate notification/messaging glowing highlight feature framing inspired by peer Google Pixel ad copy 'Your inner circle just got brighter. HiLight now glows with Google Messages and @WhatsApp'\",\"reference\":\"media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg\",\"reason\":\"Peer delivery_2064 successfully engaged audiences with messaging feature highlights, providing a strong benchmark for setting engagement targets in upcoming creative tests.\",\"source_id\":\"delivery_2064\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Control: ad_41 group chat video copy\",\"Treatment: ad_41 variant incorporating messaging highlight cues from Google Pixel peer benchmark\"],\"varied\":\"Ad copy messaging focus\",\"held_fixed\":\"Video asset, audience (scope_1154), platform, and CTA.\",\"decision_rule\":\"Select variant achieving lower cost per retained Fold8 switcher order while keeping return rate <= 10.0%.\",\"estimated_cost_usd\":160.0,\"available_for_test_usd\":160.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1154\",\"detail\":\"Scope 1154 in California is eligible with max spend 160.0 USD.\"},{\"source_id\":\"delivery_2061\",\"detail\":\"Ad 41 delivered 195 qualifying outcomes at $6.18 per outcome with 7.69% return rate.\"},{\"source_id\":\"delivery_2062\",\"detail\":\"Ad 42 delivered 143 qualifying outcomes at $8.43 per outcome with 7.94% return rate.\"},{\"source_id\":\"delivery_2064\",\"detail\":\"Peer Google Pixel ad delivery_2064 achieved robust engagement and demo completions.\"}]",
+    "rationale": "Ad 41 is the more efficient ad in scope_1154 with a CPO of $6.18 vs Ad 42's $8.43, and both meet the secondary return rate limit (7.69% <= 10.0%). We allocate the full $160 budget to ad_41."
+  }
+}

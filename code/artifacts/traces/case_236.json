@@ -1,0 +1,158 @@
+{
+  "case_id": "case_236",
+  "campaign_id": "campaign_03",
+  "request": {
+    "case_id": "case_236",
+    "campaign_id": "campaign_03",
+    "question": "Seattle has one pickup slot left. Which existing version can we book under the latest placement approval? Use the clip itself and the video segment report to recommend what to bring into the opening of a later test. Count only first paid app orders from attributed installs once a participating store fulfills them.",
+    "as_of": "2026-06-04",
+    "decision_deadline": "2026-06-06",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded starbucks.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 4 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 4 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_236",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1179"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1179"
+        },
+        "spend_usd": 130.0,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.41,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "pct",
+          "value": 6.52,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1179"
+        },
+        "spend_usd": 0.0,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.41,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "pct",
+          "value": 7.84,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "element": "Video opening cut / segment 00:00-03:00",
+        "proposed_change": "Incorporate the high engagement opening hook and woman smiling while handing over the Starbucks green cup from the video asset into future video treatments while respecting clearance limits.",
+        "reference": "00:00–00:02",
+        "reason": "Video segment reports (video-segment_449) show strong initial playbacks and user attention during the opening cut.",
+        "source_id": "video-segment_449"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1179",
+        "detail": "Eligible scope scope_1179 in US / Seattle with max spend 130.0 USD."
+      },
+      {
+        "source_id": "delivery_2097",
+        "detail": "Ad ad_13 capped at 105.0 USD by ad-limit_626."
+      },
+      {
+        "source_id": "delivery_2098",
+        "detail": "Ad ad_12 allowed up to 130.0 USD with cost per outcome 6.41 USD and uninstall rate 6.52%."
+      },
+      {
+        "source_id": "video-segment_449",
+        "detail": "Video segment metrics showing playbacks and engagement."
+      }
+    ],
+    "rationale": "Scope scope_1179 has a 130.0 USD budget. Ad ad_13 is capped at 105.0 USD by ad-limit_626. Ad ad_12 is fully compliant and eligible up to 130.0 USD with an identical primary cost per outcome of 6.41 USD and a lower (better) uninstall rate (6.52% vs 7.84%). Allocating the full 130.0 USD to ad_12 maximizes compliance and performance without hitting ad_13's lower spend cap."
+  },
+  "csv_row": {
+    "case_id": "case_236",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_1179\"},\"allocation_usd\":130.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_1179\"},\"spend_usd\":130.0,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.41,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"pct\",\"value\":6.52,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1179\"},\"spend_usd\":0.0,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.41,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"pct\",\"value\":7.84,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_12\",\"element\":\"Video opening cut / segment 00:00-03:00\",\"proposed_change\":\"Incorporate the high engagement opening hook and woman smiling while handing over the Starbucks green cup from the video asset into future video treatments while respecting clearance limits.\",\"reference\":\"00:00–00:02\",\"reason\":\"Video segment reports (video-segment_449) show strong initial playbacks and user attention during the opening cut.\",\"source_id\":\"video-segment_449\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1179\",\"detail\":\"Eligible scope scope_1179 in US / Seattle with max spend 130.0 USD.\"},{\"source_id\":\"delivery_2097\",\"detail\":\"Ad ad_13 capped at 105.0 USD by ad-limit_626.\"},{\"source_id\":\"delivery_2098\",\"detail\":\"Ad ad_12 allowed up to 130.0 USD with cost per outcome 6.41 USD and uninstall rate 6.52%.\"},{\"source_id\":\"video-segment_449\",\"detail\":\"Video segment metrics showing playbacks and engagement.\"}]",
+    "rationale": "Scope scope_1179 has a 130.0 USD budget. Ad ad_13 is capped at 105.0 USD by ad-limit_626. Ad ad_12 is fully compliant and eligible up to 130.0 USD with an identical primary cost per outcome of 6.41 USD and a lower (better) uninstall rate (6.52% vs 7.84%). Allocating the full 130.0 USD to ad_12 maximizes compliance and performance without hitting ad_13's lower spend cap."
+  }
+}

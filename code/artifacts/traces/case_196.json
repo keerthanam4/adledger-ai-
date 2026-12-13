@@ -1,0 +1,161 @@
+{
+  "case_id": "case_196",
+  "campaign_id": "campaign_18",
+  "request": {
+    "case_id": "case_196",
+    "campaign_id": "campaign_18",
+    "question": "Review the A/B report for fulfilled first grocery orders. Can the team apply the proposed creative edit in Atlanta before the next flight? Count one paid and fulfilled first grocery order per eligible customer.",
+    "as_of": "2026-07-04",
+    "decision_deadline": "2026-07-08",
+    "budget_usd": 160.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded amazon.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_196",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_170",
+        "scope": {
+          "scope_id": "scope_198"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_170",
+        "scope": {
+          "scope_id": "scope_198"
+        },
+        "spend_usd": 673.5,
+        "qualifying_outcomes": 132,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.1,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "unit": "pct",
+          "value": 9.09,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_198"
+        },
+        "spend_usd": 673.5,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.63,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "unit": "pct",
+          "value": 8.85,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_196",
+        "status": "analyzed",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": "Added an opening line to existing ad copy (\"Check grocery delivery for your ZIP code before building a basket.\").",
+        "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.",
+        "finding": "Arm B (ad_170) achieved a lower cost per outcome ($5.10 vs $8.63) while maintaining a compliant substitution rate (9.09% <= 10.0%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_198",
+        "detail": "Atlanta iOS mobile feed scope eligible for USD 160 max spend."
+      },
+      {
+        "source_id": "scope_199",
+        "detail": "Chicago Android scope is ineligible (eligible == 0)."
+      },
+      {
+        "source_id": "delivery_632",
+        "detail": "Ad ad_170 achieved USD 5.10 cost per outcome with a confirmed 9.09% substitution rate."
+      },
+      {
+        "source_id": "ab-test_196",
+        "detail": "A/B test confirming ad_170 outperforming control ad_81."
+      }
+    ],
+    "rationale": "Scope scope_198 is eligible with a max spend of USD 160.0. Ad ad_170 meets all compliance requirements with a superior cost per outcome ($5.10) compared to ad_81 ($8.63) and fully satisfies the substitution rate limit (9.09% <= 10%). We allocate the full USD 160 budget to ad_170."
+  },
+  "csv_row": {
+    "case_id": "case_196",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_170\",\"scope\":{\"scope_id\":\"scope_198\"},\"allocation_usd\":160.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_170\",\"scope\":{\"scope_id\":\"scope_198\"},\"spend_usd\":673.5,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.1,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"pct\",\"value\":9.09,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_198\"},\"spend_usd\":673.5,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.63,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"pct\",\"value\":8.85,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_196\",\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":\"Added an opening line to existing ad copy (\\\"Check grocery delivery for your ZIP code before building a basket.\\\").\",\"held_fixed\":\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\",\"finding\":\"Arm B (ad_170) achieved a lower cost per outcome ($5.10 vs $8.63) while maintaining a compliant substitution rate (9.09% <= 10.0%).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_198\",\"detail\":\"Atlanta iOS mobile feed scope eligible for USD 160 max spend.\"},{\"source_id\":\"scope_199\",\"detail\":\"Chicago Android scope is ineligible (eligible == 0).\"},{\"source_id\":\"delivery_632\",\"detail\":\"Ad ad_170 achieved USD 5.10 cost per outcome with a confirmed 9.09% substitution rate.\"},{\"source_id\":\"ab-test_196\",\"detail\":\"A/B test confirming ad_170 outperforming control ad_81.\"}]",
+    "rationale": "Scope scope_198 is eligible with a max spend of USD 160.0. Ad ad_170 meets all compliance requirements with a superior cost per outcome ($5.10) compared to ad_81 ($8.63) and fully satisfies the substitution rate limit (9.09% <= 10%). We allocate the full USD 160 budget to ad_170."
+  }
+}

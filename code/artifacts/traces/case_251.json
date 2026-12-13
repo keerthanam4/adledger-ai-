@@ -1,0 +1,157 @@
+{
+  "case_id": "case_251",
+  "campaign_id": "campaign_27",
+  "request": {
+    "case_id": "case_251",
+    "campaign_id": "campaign_27",
+    "question": "Review the A/B report for retained orders containing a featured Creme Bar. Can the team apply the proposed creative edit in Northeast before the next flight? Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+    "as_of": "2026-05-08",
+    "decision_deadline": "2026-05-12",
+    "budget_usd": 160.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "featured_bar_substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded hersheys.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_251",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_183",
+        "scope": {
+          "scope_id": "scope_235"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_183",
+        "scope": {
+          "scope_id": "scope_235"
+        },
+        "spend_usd": 596.4,
+        "qualifying_outcomes": 161,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.7,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "pct",
+          "value": 8.77,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_235"
+        },
+        "spend_usd": 596.4,
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.09,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "pct",
+          "value": 8.79,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_251",
+        "status": "analyzed",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": "Added opening line to existing ad copy: 'Look for the Affogato Creme Bar in your retailer’s current stock.'",
+        "held_fixed": "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.",
+        "finding": "Arm B (ad_183) achieved 161 qualifying outcomes at $3.70 CPO with an 8.77% substitution rate, outperforming control Arm A (ad_127) which had 98 outcomes at $6.09 CPO and an 8.79% substitution rate. Both met the <=10% substitution limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_235",
+        "detail": "Scope 235 (Northeast) is eligible with max spend USD 160.0."
+      },
+      {
+        "source_id": "ab-test_251",
+        "detail": "A/B test comparing control ad_127 and treatment ad_183 in Northeast."
+      },
+      {
+        "source_id": "delivery_688",
+        "detail": "Ad ad_183 has confirmed cost per outcome $3.70 and substitution rate 8.77%."
+      }
+    ],
+    "rationale": "Review of A/B test ab-test_251 confirms that treatment ad_183 significantly outperformed control ad_127 in the Northeast market (CPO $3.70 vs $6.09) while satisfying secondary substitution limits (8.77% <= 10.0%). The team can successfully apply the creative edit in Northeast. Allocate the full $160 budget to ad_183 in scope_235."
+  },
+  "csv_row": {
+    "case_id": "case_251",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_183\",\"scope\":{\"scope_id\":\"scope_235\"},\"allocation_usd\":160.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_183\",\"scope\":{\"scope_id\":\"scope_235\"},\"spend_usd\":596.4,\"qualifying_outcomes\":161,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.7,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"pct\",\"value\":8.77,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_235\"},\"spend_usd\":596.4,\"qualifying_outcomes\":98,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.09,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"pct\",\"value\":8.79,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_251\",\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":\"Added opening line to existing ad copy: 'Look for the Affogato Creme Bar in your retailer’s current stock.'\",\"held_fixed\":\"Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\",\"finding\":\"Arm B (ad_183) achieved 161 qualifying outcomes at $3.70 CPO with an 8.77% substitution rate, outperforming control Arm A (ad_127) which had 98 outcomes at $6.09 CPO and an 8.79% substitution rate. Both met the <=10% substitution limit.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_235\",\"detail\":\"Scope 235 (Northeast) is eligible with max spend USD 160.0.\"},{\"source_id\":\"ab-test_251\",\"detail\":\"A/B test comparing control ad_127 and treatment ad_183 in Northeast.\"},{\"source_id\":\"delivery_688\",\"detail\":\"Ad ad_183 has confirmed cost per outcome $3.70 and substitution rate 8.77%.\"}]",
+    "rationale": "Review of A/B test ab-test_251 confirms that treatment ad_183 significantly outperformed control ad_127 in the Northeast market (CPO $3.70 vs $6.09) while satisfying secondary substitution limits (8.77% <= 10.0%). The team can successfully apply the creative edit in Northeast. Allocate the full $160 budget to ad_183 in scope_235."
+  }
+}

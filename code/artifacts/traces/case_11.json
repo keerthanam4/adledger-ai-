@@ -1,0 +1,294 @@
+{
+  "case_id": "case_11",
+  "campaign_id": "campaign_10",
+  "request": {
+    "case_id": "case_11",
+    "campaign_id": "campaign_10",
+    "question": "NVIDIA's Northeast lead brief cites the largest number of confirmed guide downloads, while the account contract imposes a delivery-success floor. Compute the percentage-point gap for that volume leader. Then send the next buy to the qualifying Northeast and West Coast placements with the strongest cost evidence. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+    "as_of": "2026-08-07",
+    "decision_deadline": "2026-08-10",
+    "budget_usd": 200.0,
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "ai_factory_guide_delivery_success_rate",
+    "secondary_operator": ">=",
+    "secondary_limit_pct": 92.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded nvidia.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "4 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "16 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": true
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": false,
+      "errors": [
+        "Secondary limit violated: funded (ad_47, scope_96) fails ai_factory_guide_delivery_success_rate >= 92.0%.",
+        "Combined scope spend $122.0 in scope_96 exceeds scope cap $66.0."
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_11",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_17"
+        },
+        "allocation_usd": 78.0
+      },
+      {
+        "ad_variant_id": "ad_48",
+        "scope": {
+          "scope_id": "scope_96"
+        },
+        "allocation_usd": 66.0
+      }
+    ],
+    "unallocated_budget_usd": 56.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_17"
+        },
+        "spend_usd": 56.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.73,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "unit": "pct",
+          "value": 93.75,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 92.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_48",
+        "scope": {
+          "scope_id": "scope_17"
+        },
+        "spend_usd": 81.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.05,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "unit": "pct",
+          "value": 80.0,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 92.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_17"
+        },
+        "spend_usd": 56.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.31,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "unit": "pct",
+          "value": null,
+          "status": "pending",
+          "operator": ">=",
+          "limit": 92.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_49",
+        "scope": {
+          "scope_id": "scope_17"
+        },
+        "spend_usd": 68.0,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.8,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "unit": "pct",
+          "value": 90.91,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 92.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_48",
+        "scope": {
+          "scope_id": "scope_96"
+        },
+        "spend_usd": 74.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.62,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "unit": "pct",
+          "value": 94.12,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 92.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_96"
+        },
+        "spend_usd": 81.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.26,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "unit": "pct",
+          "value": 82.61,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 92.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_96"
+        },
+        "spend_usd": 61.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.36,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "unit": "pct",
+          "value": null,
+          "status": "pending",
+          "operator": ">=",
+          "limit": 92.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_49",
+        "scope": {
+          "scope_id": "scope_96"
+        },
+        "spend_usd": 77.0,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.7,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "unit": "pct",
+          "value": 90.91,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 92.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_169",
+        "detail": "Ad ad_48 in scope_17 generated 20 confirmed downloads (volume leader) but failed delivery success rate (80.0% vs 92.0% floor, gap is 12.0 percentage points)."
+      },
+      {
+        "source_id": "delivery_170",
+        "detail": "Ad ad_47 in scope_17 is compliant with 93.75% delivery success rate and cost per outcome USD 3.73."
+      },
+      {
+        "source_id": "delivery_178",
+        "detail": "Ad ad_48 in scope_96 is compliant with 94.12% delivery success rate and cost per outcome USD 4.62."
+      }
+    ],
+    "rationale": "In Northeast (scope_17), ad_48 generated 20 confirmed downloads (volume leader in delivery_169), but its delivery success rate was 80.0%, creating a 12.0 percentage-point gap below the 92.0% floor. The compliant winner in Northeast is ad_47 (93.75% success rate, USD 3.73 cost per outcome), funded up to its scope max spend of USD 78.0. In West Coast (scope_96), ad_48 is compliant (94.12% success rate, cost per outcome USD 4.62), funded up to its scope max spend of USD 66.0. No other ads in scope_96 are both compliant and eligible (ad_47 failed delivery success rate at 82.61%, ad_46 is pending, ad_49 failed at 90.91%). Total allocated spend is 78.0 + 66.0 = 144.0 USD, leaving 56.0 USD unallocated due to strict scope spend caps and compliance requirements."
+  },
+  "csv_row": {
+    "case_id": "case_11",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_17\"},\"allocation_usd\":78.0},{\"ad_variant_id\":\"ad_48\",\"scope\":{\"scope_id\":\"scope_96\"},\"allocation_usd\":66.0}]",
+    "unallocated_budget_usd": "56",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_17\"},\"spend_usd\":56.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.73,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"ai_factory_guide_delivery_success_rate\",\"unit\":\"pct\",\"value\":93.75,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":92.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_48\",\"scope\":{\"scope_id\":\"scope_17\"},\"spend_usd\":81.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.05,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"ai_factory_guide_delivery_success_rate\",\"unit\":\"pct\",\"value\":80.0,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":92.0,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_17\"},\"spend_usd\":56.0,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.31,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"ai_factory_guide_delivery_success_rate\",\"unit\":\"pct\",\"value\":null,\"status\":\"pending\",\"operator\":\">=\",\"limit\":92.0,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_49\",\"scope\":{\"scope_id\":\"scope_17\"},\"spend_usd\":68.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.8,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"ai_factory_guide_delivery_success_rate\",\"unit\":\"pct\",\"value\":90.91,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":92.0,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_48\",\"scope\":{\"scope_id\":\"scope_96\"},\"spend_usd\":74.0,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.62,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"ai_factory_guide_delivery_success_rate\",\"unit\":\"pct\",\"value\":94.12,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":92.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_96\"},\"spend_usd\":81.0,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.26,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"ai_factory_guide_delivery_success_rate\",\"unit\":\"pct\",\"value\":82.61,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":92.0,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_96\"},\"spend_usd\":61.0,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.36,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"ai_factory_guide_delivery_success_rate\",\"unit\":\"pct\",\"value\":null,\"status\":\"pending\",\"operator\":\">=\",\"limit\":92.0,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_49\",\"scope\":{\"scope_id\":\"scope_96\"},\"spend_usd\":77.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.7,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"ai_factory_guide_delivery_success_rate\",\"unit\":\"pct\",\"value\":90.91,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":92.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_169\",\"detail\":\"Ad ad_48 in scope_17 generated 20 confirmed downloads (volume leader) but failed delivery success rate (80.0% vs 92.0% floor, gap is 12.0 percentage points).\"},{\"source_id\":\"delivery_170\",\"detail\":\"Ad ad_47 in scope_17 is compliant with 93.75% delivery success rate and cost per outcome USD 3.73.\"},{\"source_id\":\"delivery_178\",\"detail\":\"Ad ad_48 in scope_96 is compliant with 94.12% delivery success rate and cost per outcome USD 4.62.\"}]",
+    "rationale": "In Northeast (scope_17), ad_48 generated 20 confirmed downloads (volume leader in delivery_169), but its delivery success rate was 80.0%, creating a 12.0 percentage-point gap below the 92.0% floor. The compliant winner in Northeast is ad_47 (93.75% success rate, USD 3.73 cost per outcome), funded up to its scope max spend of USD 78.0. In West Coast (scope_96), ad_48 is compliant (94.12% success rate, cost per outcome USD 4.62), funded up to its scope max spend of USD 66.0. No other ads in scope_96 are both compliant and eligible (ad_47 failed delivery success rate at 82.61%, ad_46 is pending, ad_49 failed at 90.91%). Total allocated spend is 78.0 + 66.0 = 144.0 USD, leaving 56.0 USD unallocated due to strict scope spend caps and compliance requirements."
+  }
+}

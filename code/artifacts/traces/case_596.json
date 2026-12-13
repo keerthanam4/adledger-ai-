@@ -1,0 +1,170 @@
+{
+  "case_id": "case_596",
+  "campaign_id": "campaign_09",
+  "request": {
+    "case_id": "case_596",
+    "campaign_id": "campaign_09",
+    "question": "Samsung has a strong Fold8 challenger result. Decide which version earns the next California booking and which part of the gain can be carried forward. Use the experiment delivery and household eligibility audit to specify any rerun. Count the first paid and fulfilled switcher order still kept after the return window, once per eligible household.",
+    "as_of": "2026-03-27",
+    "decision_deadline": "2026-03-30",
+    "budget_usd": 160.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_fold8_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded samsung.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "3 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "4 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "3 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_596",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_162"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_162"
+        },
+        "spend_usd": 582.48,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.28,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "percent",
+          "value": 8.7,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_156",
+        "scope": {
+          "scope_id": "scope_162"
+        },
+        "spend_usd": 349.44,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.74,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "percent",
+          "value": 8.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_156",
+        "element": "ad_copy",
+        "proposed_change": "Incorporate the group chat hook caption 'See what happens to your group chats when you switch to the Fold8.'",
+        "reference": "media/samsung/fold8-keep-group-chats-1127073049896464.mp4",
+        "reason": "Challenger ad_156 tests the group chat caption variant, but incumbent ad_41 achieves a superior cost per outcome (USD 7.28 vs USD 8.74) within scope_162.",
+        "source_id": "delivery_577"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_596",
+        "status": "analyzed",
+        "arms": [
+          "arm_01: ad_41 control",
+          "arm_02: ad_156 treatment with group chat caption"
+        ],
+        "varied": "Caption prefix addition in ad_156",
+        "held_fixed": "Offer, CTA, same media, market, channel, and delivery dates",
+        "finding": "Control ad_41 achieved 80 outcomes at USD 7.28 CPO (8.7% return rate), whereas treatment ad_156 achieved 40 outcomes at USD 8.74 CPO (8.0% return rate). Control ad_41 remains the efficient winner for the California booking."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_162",
+        "detail": "Eligible scope in California with max spend USD 160.0"
+      },
+      {
+        "source_id": "delivery_577",
+        "detail": "Incumbent delivery_577 (ad_41) with USD 7.28 CPO and 8.7% return rate"
+      },
+      {
+        "source_id": "delivery_578",
+        "detail": "Treatment delivery_578 (ad_156) with USD 8.74 CPO and 8.0% return rate"
+      },
+      {
+        "source_id": "ab-test_596",
+        "detail": "A/B test details noting CRM household mapping overlap issues in refill blocks"
+      }
+    ],
+    "rationale": "Assigned the full USD 160 budget to ad_41 in scope_162 (California) because it delivered a superior cost per outcome of USD 7.28 compared to ad_156's USD 8.74, while fully meeting the secondary return rate limit (8.7% <= 10%)."
+  },
+  "csv_row": {
+    "case_id": "case_596",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_162\"},\"allocation_usd\":160.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_162\"},\"spend_usd\":582.48,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.28,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":8.7,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_156\",\"scope\":{\"scope_id\":\"scope_162\"},\"spend_usd\":349.44,\"qualifying_outcomes\":40,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.74,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":8.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_156\",\"element\":\"ad_copy\",\"proposed_change\":\"Incorporate the group chat hook caption 'See what happens to your group chats when you switch to the Fold8.'\",\"reference\":\"media/samsung/fold8-keep-group-chats-1127073049896464.mp4\",\"reason\":\"Challenger ad_156 tests the group chat caption variant, but incumbent ad_41 achieves a superior cost per outcome (USD 7.28 vs USD 8.74) within scope_162.\",\"source_id\":\"delivery_577\"}]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_596\",\"status\":\"analyzed\",\"arms\":[\"arm_01: ad_41 control\",\"arm_02: ad_156 treatment with group chat caption\"],\"varied\":\"Caption prefix addition in ad_156\",\"held_fixed\":\"Offer, CTA, same media, market, channel, and delivery dates\",\"finding\":\"Control ad_41 achieved 80 outcomes at USD 7.28 CPO (8.7% return rate), whereas treatment ad_156 achieved 40 outcomes at USD 8.74 CPO (8.0% return rate). Control ad_41 remains the efficient winner for the California booking.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_162\",\"detail\":\"Eligible scope in California with max spend USD 160.0\"},{\"source_id\":\"delivery_577\",\"detail\":\"Incumbent delivery_577 (ad_41) with USD 7.28 CPO and 8.7% return rate\"},{\"source_id\":\"delivery_578\",\"detail\":\"Treatment delivery_578 (ad_156) with USD 8.74 CPO and 8.0% return rate\"},{\"source_id\":\"ab-test_596\",\"detail\":\"A/B test details noting CRM household mapping overlap issues in refill blocks\"}]",
+    "rationale": "Assigned the full USD 160 budget to ad_41 in scope_162 (California) because it delivered a superior cost per outcome of USD 7.28 compared to ad_156's USD 8.74, while fully meeting the secondary return rate limit (8.7% <= 10%)."
+  }
+}

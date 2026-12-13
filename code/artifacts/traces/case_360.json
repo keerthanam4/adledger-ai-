@@ -1,0 +1,140 @@
+{
+  "case_id": "case_360",
+  "campaign_id": "campaign_15",
+  "request": {
+    "case_id": "case_360",
+    "campaign_id": "campaign_15",
+    "question": "Which creative earns the next $145 when the client is optimizing for fulfilled featured multipack orders and caps the stock-related cancellation rate at 8%? Count each paid order for the featured multipack once it is fulfilled.",
+    "as_of": "2026-12-20",
+    "decision_deadline": "2026-12-23",
+    "budget_usd": 145.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "stock_related_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded red-bull.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "5 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_360",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_511"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_511"
+        },
+        "spend_usd": 786.76,
+        "qualifying_outcomes": 312,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.52,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "unit": "pct",
+          "value": 9.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_511"
+        },
+        "spend_usd": 786.76,
+        "qualifying_outcomes": 247,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.19,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "unit": "pct",
+          "value": 6.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_511",
+        "detail": "Scope 511 is eligible with ad_68 compliant and ad_67 failing secondary limit."
+      },
+      {
+        "source_id": "delivery_1093",
+        "detail": "ad_68 achieved cost_per_outcome of 3.19 USD and stock_related_cancellation_rate of 6.0% (meets limit)."
+      },
+      {
+        "source_id": "delivery_1092",
+        "detail": "ad_67 failed secondary limit with 9.0% cancellation rate."
+      }
+    ],
+    "rationale": "In case_360, ad_67 fails the secondary stock-related cancellation rate limit (9.0% vs 8.0% max). Therefore, ad_68 is the sole eligible and compliant creative in scope_511 and receives the full $145 budget."
+  },
+  "csv_row": {
+    "case_id": "case_360",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_511\"},\"allocation_usd\":145.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_511\"},\"spend_usd\":786.76,\"qualifying_outcomes\":312,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.52,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"unit\":\"pct\",\"value\":9.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_511\"},\"spend_usd\":786.76,\"qualifying_outcomes\":247,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.19,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"unit\":\"pct\",\"value\":6.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_511\",\"detail\":\"Scope 511 is eligible with ad_68 compliant and ad_67 failing secondary limit.\"},{\"source_id\":\"delivery_1093\",\"detail\":\"ad_68 achieved cost_per_outcome of 3.19 USD and stock_related_cancellation_rate of 6.0% (meets limit).\"},{\"source_id\":\"delivery_1092\",\"detail\":\"ad_67 failed secondary limit with 9.0% cancellation rate.\"}]",
+    "rationale": "In case_360, ad_67 fails the secondary stock-related cancellation rate limit (9.0% vs 8.0% max). Therefore, ad_68 is the sole eligible and compliant creative in scope_511 and receives the full $145 budget."
+  }
+}

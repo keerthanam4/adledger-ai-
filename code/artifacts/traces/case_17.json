@@ -1,0 +1,163 @@
+{
+  "case_id": "case_17",
+  "campaign_id": "campaign_16",
+  "request": {
+    "case_id": "case_17",
+    "campaign_id": "campaign_16",
+    "question": "One Amul market wants to lift the local creative straight into the other parlour's ad slot. Use the wording on the live ads and their current approval records to identify which message can travel and which placement has a hard stop. Give both city bookings using receipt-verified purchases. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+    "as_of": "2026-05-10",
+    "decision_deadline": "2026-05-12",
+    "budget_usd": 128.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "parlour_code_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 12.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded amul.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "4 scopes, 3 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "16 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_17",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_73",
+        "scope": {
+          "scope_id": "scope_114"
+        },
+        "allocation_usd": 69.0
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_63"
+        },
+        "allocation_usd": 59.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_73",
+        "scope": {
+          "scope_id": "scope_114"
+        },
+        "spend_usd": 56.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.11,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "parlour_code_rejection_rate",
+          "unit": "pct",
+          "value": 5.26,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_63"
+        },
+        "spend_usd": 68.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.4,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "parlour_code_rejection_rate",
+          "unit": "pct",
+          "value": 4.76,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_114",
+        "detail": "Parbhani scope max spend is $69.0."
+      },
+      {
+        "source_id": "scope_63",
+        "detail": "Nashik scope max spend is $71.0."
+      },
+      {
+        "source_id": "ad-limit_02",
+        "detail": "ad_71 in scope_114 has max spend $0.0 because creative names the other market's parlour."
+      },
+      {
+        "source_id": "ad-limit_03",
+        "detail": "ad_74 in scope_114 has max spend $0.0 because creative names the other market's parlour."
+      },
+      {
+        "source_id": "ad-limit_04",
+        "detail": "ad_72 in scope_63 has max spend $0.0 because creative names the other market's parlour."
+      },
+      {
+        "source_id": "delivery_270",
+        "detail": "ad_73 in scope_114 delivered confirmed CPO of $3.11 with 5.26% rejection rate."
+      },
+      {
+        "source_id": "delivery_278",
+        "detail": "ad_71 in scope_63 delivered confirmed CPO of $3.40 with 4.76% rejection rate."
+      }
+    ],
+    "rationale": "In case_17, budget is $128.0 across eligible scopes scope_114 (Parbhani, max spend $69.0) and scope_63 (Nashik, max spend $71.0). Ad limits restrict mismatched market creatives to $0.0 spend. In scope_114, ad_73 is compliant and efficient (CPO $3.11), funded up to its scope cap of $69.0. In scope_63, ad_71 is compliant (CPO $3.40, rejection rate 4.76% <= 12.0%) and funded with the remaining budget ($128.0 - $69.0 = $59.0), which is within Nashik's max spend of $71.0."
+  },
+  "csv_row": {
+    "case_id": "case_17",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_73\",\"scope\":{\"scope_id\":\"scope_114\"},\"allocation_usd\":69.0},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_63\"},\"allocation_usd\":59.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_73\",\"scope\":{\"scope_id\":\"scope_114\"},\"spend_usd\":56.0,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.11,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"parlour_code_rejection_rate\",\"unit\":\"pct\",\"value\":5.26,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_63\"},\"spend_usd\":68.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.4,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"parlour_code_rejection_rate\",\"unit\":\"pct\",\"value\":4.76,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_114\",\"detail\":\"Parbhani scope max spend is $69.0.\"},{\"source_id\":\"scope_63\",\"detail\":\"Nashik scope max spend is $71.0.\"},{\"source_id\":\"ad-limit_02\",\"detail\":\"ad_71 in scope_114 has max spend $0.0 because creative names the other market's parlour.\"},{\"source_id\":\"ad-limit_03\",\"detail\":\"ad_74 in scope_114 has max spend $0.0 because creative names the other market's parlour.\"},{\"source_id\":\"ad-limit_04\",\"detail\":\"ad_72 in scope_63 has max spend $0.0 because creative names the other market's parlour.\"},{\"source_id\":\"delivery_270\",\"detail\":\"ad_73 in scope_114 delivered confirmed CPO of $3.11 with 5.26% rejection rate.\"},{\"source_id\":\"delivery_278\",\"detail\":\"ad_71 in scope_63 delivered confirmed CPO of $3.40 with 4.76% rejection rate.\"}]",
+    "rationale": "In case_17, budget is $128.0 across eligible scopes scope_114 (Parbhani, max spend $69.0) and scope_63 (Nashik, max spend $71.0). Ad limits restrict mismatched market creatives to $0.0 spend. In scope_114, ad_73 is compliant and efficient (CPO $3.11), funded up to its scope cap of $69.0. In scope_63, ad_71 is compliant (CPO $3.40, rejection rate 4.76% <= 12.0%) and funded with the remaining budget ($128.0 - $69.0 = $59.0), which is within Nashik's max spend of $71.0."
+  }
+}

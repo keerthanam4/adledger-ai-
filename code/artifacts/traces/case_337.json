@@ -1,0 +1,170 @@
+{
+  "case_id": "case_337",
+  "campaign_id": "campaign_05",
+  "request": {
+    "case_id": "case_337",
+    "campaign_id": "campaign_05",
+    "question": "The account team credits a single creative edit for the improvement in unique intended PDF downloads. What can we claim and where could we repeat it? Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+    "as_of": "2026-02-21",
+    "decision_deadline": "2026-02-24",
+    "budget_usd": 140.0,
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "failed_guide_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded postman.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_337",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_149",
+        "scope": {
+          "scope_id": "scope_144"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_149",
+        "scope": {
+          "scope_id": "scope_144"
+        },
+        "spend_usd": 525.42,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.37,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "pct",
+          "value": 7.26,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_144"
+        },
+        "spend_usd": 525.42,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.3,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "pct",
+          "value": 7.45,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_149",
+        "element": "ad_copy",
+        "proposed_change": "Include the opening hook line 'Find out who owns each API before your next platform review.'",
+        "reference": "Opening line in ad_149 copy / delivery_550",
+        "reason": "Demonstrated superior performance in unique intended PDF downloads, achieving a lower cost per outcome ($3.37 vs. $7.30) compared to the baseline copy (ad_24).",
+        "source_id": "ab-test_337"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_337",
+        "status": "analyzed",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": "Added opening line to existing ad copy ('Find out who owns each API before your next platform review.')",
+        "held_fixed": "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.",
+        "finding": "Ad_149 (treatment) achieved 156 qualifying outcomes at $3.37 cost per outcome compared to ad_24 (control) with 72 qualifying outcomes at $7.30 cost per outcome, both meeting the <=8.0% failed delivery rate limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_144",
+        "detail": "Eligible US scope for LinkedIn feed mobile iOS with max spend of USD 140.0."
+      },
+      {
+        "source_id": "delivery_550",
+        "detail": "Historical performance for ad_149 showing 156 qualifying outcomes at $3.37 cost per outcome."
+      },
+      {
+        "source_id": "delivery_549",
+        "detail": "Historical performance for ad_24 showing 72 qualifying outcomes at $7.30 cost per outcome."
+      },
+      {
+        "source_id": "ab-test_337",
+        "detail": "Completed A/B test validating the creative copy edit."
+      }
+    ],
+    "rationale": "Scope_144 is eligible with a max spend of $140.0. Ad_149 is the clear winning variant with a lower cost per outcome ($3.37 vs. $7.30) and fully complies with the secondary metric limit. The entire budget of $140.0 is allocated to ad_149."
+  },
+  "csv_row": {
+    "case_id": "case_337",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_149\",\"scope\":{\"scope_id\":\"scope_144\"},\"allocation_usd\":140.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_149\",\"scope\":{\"scope_id\":\"scope_144\"},\"spend_usd\":525.42,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.37,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"pct\",\"value\":7.26,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_144\"},\"spend_usd\":525.42,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.3,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"pct\",\"value\":7.45,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_149\",\"element\":\"ad_copy\",\"proposed_change\":\"Include the opening hook line 'Find out who owns each API before your next platform review.'\",\"reference\":\"Opening line in ad_149 copy / delivery_550\",\"reason\":\"Demonstrated superior performance in unique intended PDF downloads, achieving a lower cost per outcome ($3.37 vs. $7.30) compared to the baseline copy (ad_24).\",\"source_id\":\"ab-test_337\"}]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_337\",\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":\"Added opening line to existing ad copy ('Find out who owns each API before your next platform review.')\",\"held_fixed\":\"Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\",\"finding\":\"Ad_149 (treatment) achieved 156 qualifying outcomes at $3.37 cost per outcome compared to ad_24 (control) with 72 qualifying outcomes at $7.30 cost per outcome, both meeting the <=8.0% failed delivery rate limit.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_144\",\"detail\":\"Eligible US scope for LinkedIn feed mobile iOS with max spend of USD 140.0.\"},{\"source_id\":\"delivery_550\",\"detail\":\"Historical performance for ad_149 showing 156 qualifying outcomes at $3.37 cost per outcome.\"},{\"source_id\":\"delivery_549\",\"detail\":\"Historical performance for ad_24 showing 72 qualifying outcomes at $7.30 cost per outcome.\"},{\"source_id\":\"ab-test_337\",\"detail\":\"Completed A/B test validating the creative copy edit.\"}]",
+    "rationale": "Scope_144 is eligible with a max spend of $140.0. Ad_149 is the clear winning variant with a lower cost per outcome ($3.37 vs. $7.30) and fully complies with the secondary metric limit. The entire budget of $140.0 is allocated to ad_149."
+  }
+}

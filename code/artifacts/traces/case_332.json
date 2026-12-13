@@ -1,0 +1,172 @@
+{
+  "case_id": "case_332",
+  "campaign_id": "campaign_10",
+  "request": {
+    "case_id": "case_332",
+    "campaign_id": "campaign_10",
+    "question": "The client has $120 left. How many dollars can go into next week’s budget to support unique confirmed AI factory guide downloads, and how would you test the second variant later? The shared cap covers ad_46 and ad_47 together. The shared cap published and effective on 2026-08-12 was $128. The shared cap published and effective on 2026-08-18 is $105. The draft creative question is ‘should the sizing guide show its audience more explicitly?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+    "as_of": "2026-08-19",
+    "decision_deadline": "2026-08-22",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "failed_guide_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded nvidia.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 3 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_332",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1411"
+        },
+        "allocation_usd": 70.0
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1412"
+        },
+        "allocation_usd": 50.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1411"
+        },
+        "spend_usd": 464.12,
+        "qualifying_outcomes": 96,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.83,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "%",
+          "value": 3.03,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1412"
+        },
+        "spend_usd": 464.12,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.45,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "%",
+          "value": 5.26,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control (ad_47)",
+          "Treatment (ad_48)"
+        ],
+        "varied": "Show sizing guide audience explicitly",
+        "held_fixed": "Audience segment, platform, placement, and budget",
+        "decision_rule": "Adopt second variant if cost per unique confirmed guide download improves without exceeding secondary limit.",
+        "estimated_cost_usd": 50.0,
+        "available_for_test_usd": 400.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_546",
+        "detail": "Signed spend clearance for ad_46 on scope_1411 is $70.00."
+      },
+      {
+        "source_id": "ad-limit_547",
+        "detail": "Signed spend clearance for ad_47 on scope_1412 is $50.00."
+      },
+      {
+        "source_id": "delivery_2416",
+        "detail": "ad_46 historical performance meets secondary limit."
+      },
+      {
+        "source_id": "delivery_2417",
+        "detail": "ad_47 historical performance meets secondary limit."
+      }
+    ],
+    "rationale": "Allocated the full $120.00 budget up to the signed ad limits: $70.00 to ad_46 in scope_1411 and $50.00 to ad_47 in scope_1412. Both ads meet compliance and secondary metric limits. A test is proposed for the second variant (ad_48) fitting the testing allowance and deadline."
+  },
+  "csv_row": {
+    "case_id": "case_332",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1411\"},\"allocation_usd\":70.0},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_1412\"},\"allocation_usd\":50.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1411\"},\"spend_usd\":464.12,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.83,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"%\",\"value\":3.03,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_1412\"},\"spend_usd\":464.12,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.45,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"%\",\"value\":5.26,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Control (ad_47)\",\"Treatment (ad_48)\"],\"varied\":\"Show sizing guide audience explicitly\",\"held_fixed\":\"Audience segment, platform, placement, and budget\",\"decision_rule\":\"Adopt second variant if cost per unique confirmed guide download improves without exceeding secondary limit.\",\"estimated_cost_usd\":50.0,\"available_for_test_usd\":400.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_546\",\"detail\":\"Signed spend clearance for ad_46 on scope_1411 is $70.00.\"},{\"source_id\":\"ad-limit_547\",\"detail\":\"Signed spend clearance for ad_47 on scope_1412 is $50.00.\"},{\"source_id\":\"delivery_2416\",\"detail\":\"ad_46 historical performance meets secondary limit.\"},{\"source_id\":\"delivery_2417\",\"detail\":\"ad_47 historical performance meets secondary limit.\"}]",
+    "rationale": "Allocated the full $120.00 budget up to the signed ad limits: $70.00 to ad_46 in scope_1411 and $50.00 to ad_47 in scope_1412. Both ads meet compliance and secondary metric limits. A test is proposed for the second variant (ad_48) fitting the testing allowance and deadline."
+  }
+}

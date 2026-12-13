@@ -1,0 +1,151 @@
+{
+  "case_id": "case_622",
+  "campaign_id": "campaign_21",
+  "request": {
+    "case_id": "case_622",
+    "campaign_id": "campaign_21",
+    "question": "Which additional spend can we actually use for fulfilled first app orders before the next operating cutoff? Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+    "as_of": "2026-10-15",
+    "decision_deadline": "2026-10-19",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded puma.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 3 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "5 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": false,
+      "errors": [
+        "Allocation[1] allocation_usd=0.0 must be strictly > 0 (omit unfunded variants)."
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1070"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1070"
+        },
+        "spend_usd": 1642.35,
+        "qualifying_outcomes": 315,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.21,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "pct",
+          "value": 6.12,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1071"
+        },
+        "spend_usd": 1642.35,
+        "qualifying_outcomes": 225,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.3,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "pct",
+          "value": 6.45,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1070",
+        "detail": "Colorado scope is eligible with max spend USD 130.0."
+      },
+      {
+        "source_id": "scope_1071",
+        "detail": "Texas scope is eligible with max spend USD 115.0."
+      },
+      {
+        "source_id": "ad-limit_476",
+        "detail": "Ad ad_97 in scope_1070 has an updated operations approval max spend of USD 130.0."
+      },
+      {
+        "source_id": "ad-limit_478",
+        "detail": "Ad ad_98 in scope_1071 has an approved backup capacity max spend of USD 65.0."
+      }
+    ],
+    "rationale": "Prioritizing by efficiency per dollar (lowest cost per outcome): scope_1070 (ad_97) has a lower cost per outcome ($5.21) than scope_1071 (ad_98, $7.30). We allocate up to the scope and ad limit cap of USD 130.0 to scope_1070 (ad_97), fully exhausting the USD 130.0 budget. Omitting unfunded variant ad_98 to satisfy allocation rules."
+  },
+  "csv_row": {
+    "case_id": "case_622",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1070\"},\"allocation_usd\":130.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1070\"},\"spend_usd\":1642.35,\"qualifying_outcomes\":315,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.21,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"pct\",\"value\":6.12,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_1071\"},\"spend_usd\":1642.35,\"qualifying_outcomes\":225,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.3,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"pct\",\"value\":6.45,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1070\",\"detail\":\"Colorado scope is eligible with max spend USD 130.0.\"},{\"source_id\":\"scope_1071\",\"detail\":\"Texas scope is eligible with max spend USD 115.0.\"},{\"source_id\":\"ad-limit_476\",\"detail\":\"Ad ad_97 in scope_1070 has an updated operations approval max spend of USD 130.0.\"},{\"source_id\":\"ad-limit_478\",\"detail\":\"Ad ad_98 in scope_1071 has an approved backup capacity max spend of USD 65.0.\"}]",
+    "rationale": "Prioritizing by efficiency per dollar (lowest cost per outcome): scope_1070 (ad_97) has a lower cost per outcome ($5.21) than scope_1071 (ad_98, $7.30). We allocate up to the scope and ad limit cap of USD 130.0 to scope_1070 (ad_97), fully exhausting the USD 130.0 budget. Omitting unfunded variant ad_98 to satisfy allocation rules."
+  }
+}

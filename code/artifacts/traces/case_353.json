@@ -1,0 +1,179 @@
+{
+  "case_id": "case_353",
+  "campaign_id": "campaign_23",
+  "request": {
+    "case_id": "case_353",
+    "campaign_id": "campaign_23",
+    "question": "The latest performance deck credits one creative for first completed assigned test-mode checkouts. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+    "as_of": "2026-10-22",
+    "decision_deadline": "2026-10-25",
+    "budget_usd": 140.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "live_mode_misrouting_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 2.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded stripe.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 2 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "9 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_353",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_867"
+        },
+        "allocation_usd": 70.0
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_868"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 35.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_867"
+        },
+        "spend_usd": 305.07,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.36,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "unit": "%",
+          "value": 0.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_867"
+        },
+        "spend_usd": 305.07,
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.17,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "unit": "%",
+          "value": 0.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_868"
+        },
+        "spend_usd": 324.12,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 15.43,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "unit": "%",
+          "value": 0.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "detail": "Scope 867 is eligible with max spend $70.0.",
+        "source_id": "scope_867"
+      },
+      {
+        "detail": "Scope 868 is eligible with max spend $35.0.",
+        "source_id": "scope_868"
+      },
+      {
+        "detail": "Ad 107 achieves lower cost per outcome ($6.36) in scope 867 compared to ad 108 ($10.17).",
+        "source_id": "delivery_1645"
+      },
+      {
+        "detail": "Ad 108 is compliant in scope 868 with delivery 1647.",
+        "source_id": "delivery_1647"
+      }
+    ],
+    "rationale": "In case_353, scope_867 ($70 cap) and scope_868 ($35 cap) are eligible. In scope_867, ad_107 is the best performing ad with a cost per outcome of $6.36 versus ad_108's $10.17. In scope_868, ad_108 is compliant and efficient enough to fund. Allocating $70.0 to ad_107 in scope_867 and $35.0 to ad_108 in scope_868 totals $105.0 USD, leaving $35.0 USD unallocated out of the $140.0 budget."
+  },
+  "csv_row": {
+    "case_id": "case_353",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_867\"},\"allocation_usd\":70.0},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_868\"},\"allocation_usd\":35.0}]",
+    "unallocated_budget_usd": "35",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_867\"},\"spend_usd\":305.07,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.36,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"unit\":\"%\",\"value\":0.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_867\"},\"spend_usd\":305.07,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.17,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"unit\":\"%\",\"value\":0.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_868\"},\"spend_usd\":324.12,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":15.43,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"unit\":\"%\",\"value\":0.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"detail\":\"Scope 867 is eligible with max spend $70.0.\",\"source_id\":\"scope_867\"},{\"detail\":\"Scope 868 is eligible with max spend $35.0.\",\"source_id\":\"scope_868\"},{\"detail\":\"Ad 107 achieves lower cost per outcome ($6.36) in scope 867 compared to ad 108 ($10.17).\",\"source_id\":\"delivery_1645\"},{\"detail\":\"Ad 108 is compliant in scope 868 with delivery 1647.\",\"source_id\":\"delivery_1647\"}]",
+    "rationale": "In case_353, scope_867 ($70 cap) and scope_868 ($35 cap) are eligible. In scope_867, ad_107 is the best performing ad with a cost per outcome of $6.36 versus ad_108's $10.17. In scope_868, ad_108 is compliant and efficient enough to fund. Allocating $70.0 to ad_107 in scope_867 and $35.0 to ad_108 in scope_868 totals $105.0 USD, leaving $35.0 USD unallocated out of the $140.0 budget."
+  }
+}

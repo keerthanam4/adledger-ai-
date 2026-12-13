@@ -1,0 +1,161 @@
+{
+  "case_id": "case_474",
+  "campaign_id": "campaign_26",
+  "request": {
+    "case_id": "case_474",
+    "campaign_id": "campaign_26",
+    "question": "Review the A/B report for net contribution from retained Coastal Collection orders. Can the team apply the proposed creative edit in New York before the next flight? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+    "as_of": "2026-06-20",
+    "decision_deadline": "2026-06-23",
+    "budget_usd": 155.0,
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "outcome_value_usd": 42.0,
+    "incentive_cost_usd": null,
+    "secondary_metric": "coastal_collection_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded bose.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "5 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_474",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_182",
+        "scope": {
+          "scope_id": "scope_231"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_182",
+        "scope": {
+          "scope_id": "scope_231"
+        },
+        "spend_usd": 642.32,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 6749.68,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "pct",
+          "value": 7.53,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_231"
+        },
+        "spend_usd": 642.32,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 3725.68,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "pct",
+          "value": 6.61,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit_pct": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_474",
+        "status": "analyzed",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": "Added opening headline copy (\"Check availability for the Coastal Collection open earbuds first.\").",
+        "held_fixed": "Audience eligibility, platform/placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.",
+        "finding": "Arm B (ad_182) achieved 176 qualifying outcomes and USD 6749.68 net value with a confirmed return rate of 7.53% (meeting limit <= 8.0%), outperforming Arm A (ad_123) which achieved 104 outcomes and USD 3725.68 net value with a 6.61% return rate."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_231",
+        "detail": "Eligible scope in New York with max spend USD 155.0."
+      },
+      {
+        "source_id": "delivery_682",
+        "detail": "Treatment ad ad_182 confirmed compliant with net value USD 6749.68 and return rate 7.53% <= 8.0%."
+      },
+      {
+        "source_id": "delivery_681",
+        "detail": "Control ad ad_123 confirmed compliant with net value USD 3725.68 and return rate 6.61% <= 8.0%."
+      },
+      {
+        "source_id": "ab-test_474",
+        "detail": "A/B test report for comparison_id ab-test_474 showing confirmed metrics for both arms."
+      }
+    ],
+    "rationale": "Scope scope_231 is eligible with max spend USD 155.0. Treatment ad ad_182 is fully confirmed and compliant (return rate 7.53% <= 8.0%) and significantly outperforms control ad_123 in net value ($6,749.68 vs $3,725.68). Allocate the full USD 155.0 budget to ad_182."
+  },
+  "csv_row": {
+    "case_id": "case_474",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_182\",\"scope\":{\"scope_id\":\"scope_231\"},\"allocation_usd\":155.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_182\",\"scope\":{\"scope_id\":\"scope_231\"},\"spend_usd\":642.32,\"qualifying_outcomes\":176,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":6749.68,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"pct\",\"value\":7.53,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_231\"},\"spend_usd\":642.32,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":3725.68,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"pct\",\"value\":6.61,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit_pct\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_474\",\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":\"Added opening headline copy (\\\"Check availability for the Coastal Collection open earbuds first.\\\").\",\"held_fixed\":\"Audience eligibility, platform/placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\",\"finding\":\"Arm B (ad_182) achieved 176 qualifying outcomes and USD 6749.68 net value with a confirmed return rate of 7.53% (meeting limit <= 8.0%), outperforming Arm A (ad_123) which achieved 104 outcomes and USD 3725.68 net value with a 6.61% return rate.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_231\",\"detail\":\"Eligible scope in New York with max spend USD 155.0.\"},{\"source_id\":\"delivery_682\",\"detail\":\"Treatment ad ad_182 confirmed compliant with net value USD 6749.68 and return rate 7.53% <= 8.0%.\"},{\"source_id\":\"delivery_681\",\"detail\":\"Control ad ad_123 confirmed compliant with net value USD 3725.68 and return rate 6.61% <= 8.0%.\"},{\"source_id\":\"ab-test_474\",\"detail\":\"A/B test report for comparison_id ab-test_474 showing confirmed metrics for both arms.\"}]",
+    "rationale": "Scope scope_231 is eligible with max spend USD 155.0. Treatment ad ad_182 is fully confirmed and compliant (return rate 7.53% <= 8.0%) and significantly outperforms control ad_123 in net value ($6,749.68 vs $3,725.68). Allocate the full USD 155.0 budget to ad_182."
+  }
+}

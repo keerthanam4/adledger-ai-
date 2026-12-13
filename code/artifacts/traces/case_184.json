@@ -1,0 +1,170 @@
+{
+  "case_id": "case_184",
+  "campaign_id": "campaign_17",
+  "request": {
+    "case_id": "case_184",
+    "campaign_id": "campaign_17",
+    "question": "The account team credits a single creative edit for the improvement in attended eligible Kangoo E-Tech test drives. What can we claim and where could we repeat it? Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+    "as_of": "2026-04-25",
+    "decision_deadline": "2026-04-29",
+    "budget_usd": 155.0,
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "dealer_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 18.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded renault.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_184",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_169",
+        "scope": {
+          "scope_id": "scope_196"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_169",
+        "scope": {
+          "scope_id": "scope_196"
+        },
+        "spend_usd": 734.34,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.71,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percentage",
+          "value": 17.36,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_196"
+        },
+        "spend_usd": 734.34,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.2,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percentage",
+          "value": 16.67,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_169",
+        "element": "caption_and_cta",
+        "proposed_change": "Maintain the headline addition opening with 'Ask a participating dealer to book a Kangoo E-Tech electric test drive' and the 'See Details' CTA.",
+        "reference": "ad_169 copy and CTA",
+        "reason": "Arm B generated significantly more qualifying outcomes (156 vs 72) at a lower cost per outcome ($4.71 vs $10.20) while remaining fully compliant with the dealer no-show rate limit.",
+        "source_id": "ab-test_184"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_184",
+        "status": "analyzed",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": "Added opening line to existing ad copy and changed CTA from 'Learn More' to 'See Details'.",
+        "held_fixed": "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend.",
+        "finding": "Arm B (ad_169) achieved 156 qualifying outcomes at $4.71 per outcome with a 17.36% no-show rate, outperforming Arm A (ad_75) which achieved 72 outcomes at $10.20 per outcome with a 16.67% no-show rate."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_196",
+        "detail": "Eligible scope in Greater London with max spend USD 155.0."
+      },
+      {
+        "source_id": "scope_197",
+        "detail": "Ineligible scope in West Midlands (eligible == 0)."
+      },
+      {
+        "source_id": "delivery_629",
+        "detail": "Ad ad_169 historical delivery yielding 156 outcomes at $4.71 per outcome."
+      },
+      {
+        "source_id": "ab-test_184",
+        "detail": "A/B test confirming superiority of Arm B (ad_169) over Arm A (ad_75)."
+      }
+    ],
+    "rationale": "Scope 196 is the only eligible scope and has a max spend limit of $155.0. Between the two compliant ads in this scope, ad_169 achieves a superior primary metric (cost per outcome of $4.71 vs $10.20 for ad_75) and meets the secondary dealer no-show rate limit of <= 18.0% (actual 17.36%). Therefore, the full $155.0 budget is allocated to ad_169."
+  },
+  "csv_row": {
+    "case_id": "case_184",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_169\",\"scope\":{\"scope_id\":\"scope_196\"},\"allocation_usd\":155.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_169\",\"scope\":{\"scope_id\":\"scope_196\"},\"spend_usd\":734.34,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.71,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percentage\",\"value\":17.36,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_196\"},\"spend_usd\":734.34,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.2,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percentage\",\"value\":16.67,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_169\",\"element\":\"caption_and_cta\",\"proposed_change\":\"Maintain the headline addition opening with 'Ask a participating dealer to book a Kangoo E-Tech electric test drive' and the 'See Details' CTA.\",\"reference\":\"ad_169 copy and CTA\",\"reason\":\"Arm B generated significantly more qualifying outcomes (156 vs 72) at a lower cost per outcome ($4.71 vs $10.20) while remaining fully compliant with the dealer no-show rate limit.\",\"source_id\":\"ab-test_184\"}]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_184\",\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":\"Added opening line to existing ad copy and changed CTA from 'Learn More' to 'See Details'.\",\"held_fixed\":\"Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend.\",\"finding\":\"Arm B (ad_169) achieved 156 qualifying outcomes at $4.71 per outcome with a 17.36% no-show rate, outperforming Arm A (ad_75) which achieved 72 outcomes at $10.20 per outcome with a 16.67% no-show rate.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_196\",\"detail\":\"Eligible scope in Greater London with max spend USD 155.0.\"},{\"source_id\":\"scope_197\",\"detail\":\"Ineligible scope in West Midlands (eligible == 0).\"},{\"source_id\":\"delivery_629\",\"detail\":\"Ad ad_169 historical delivery yielding 156 outcomes at $4.71 per outcome.\"},{\"source_id\":\"ab-test_184\",\"detail\":\"A/B test confirming superiority of Arm B (ad_169) over Arm A (ad_75).\"}]",
+    "rationale": "Scope 196 is the only eligible scope and has a max spend limit of $155.0. Between the two compliant ads in this scope, ad_169 achieves a superior primary metric (cost per outcome of $4.71 vs $10.20 for ad_75) and meets the secondary dealer no-show rate limit of <= 18.0% (actual 17.36%). Therefore, the full $155.0 budget is allocated to ad_169."
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "case_id": "case_82",
+  "campaign_id": "campaign_29",
+  "request": {
+    "case_id": "case_82",
+    "campaign_id": "campaign_29",
+    "question": "The client has $125 left. How many dollars can go into next week’s budget to support first submitted reviews of passing agent changes, and how would you test the second variant later? The shared cap covers ad_135 and ad_136 together. The shared cap published and effective on 2026-09-29 was $133. The shared cap published and effective on 2026-10-05 is $110. The draft creative question is ‘should the ad show a passing test result before the demo preview?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+    "as_of": "2026-10-06",
+    "decision_deadline": "2026-10-09",
+    "budget_usd": 125.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_exercise_test_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 12.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded cursor.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 3 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_82",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1381"
+        },
+        "allocation_usd": 72.0
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1382"
+        },
+        "allocation_usd": 53.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1381"
+        },
+        "spend_usd": 407.45,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.09,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "pct",
+          "value": 9.09,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1382"
+        },
+        "spend_usd": 407.45,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.15,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "pct",
+          "value": 10.47,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "ad_copy",
+        "proposed_change": "Incorporate a passing test result display before the demo preview.",
+        "reference": "Draft creative question: 'should the ad show a passing test result before the demo preview?'",
+        "reason": "Addresses the specific draft creative question to test potential conversion lift.",
+        "source_id": "case_82"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": null,
+        "status": "proposed",
+        "arms": [
+          "ad_135 (standard demo preview)",
+          "New variant showing passing test result before demo preview"
+        ],
+        "varied": "Opening video hook / sequence",
+        "held_fixed": "Targeting, CTA, and core offer",
+        "decision_rule": "Select variant with lower cost per first verified review, subject to failure rate <= 12%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_490",
+        "detail": "ad_135 max spend capped at USD 72.0 on scope_1381."
+      },
+      {
+        "source_id": "ad-limit_491",
+        "detail": "ad_136 max spend capped at USD 53.0 on scope_1382."
+      },
+      {
+        "source_id": "delivery_2376",
+        "detail": "ad_135 performance confirmed on scope_1381 with USD 5.09 cost per outcome and 9.09% failure rate."
+      },
+      {
+        "source_id": "delivery_2377",
+        "detail": "ad_136 performance confirmed on scope_1382 with USD 8.15 cost per outcome and 10.47% failure rate."
+      }
+    ],
+    "rationale": "Both scopes 1381 and 1382 are eligible. Per ad limits, ad_135 in scope_1381 is capped at USD 72.0, and ad_136 in scope_1382 is capped at USD 53.0. Allocating USD 72.0 to ad_135 and USD 53.0 to ad_136 exactly exhausts the client's USD 125.0 budget while respecting all individual ad caps and performance constraints."
+  },
+  "csv_row": {
+    "case_id": "case_82",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1381\"},\"allocation_usd\":72.0},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1382\"},\"allocation_usd\":53.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1381\"},\"spend_usd\":407.45,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.09,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"unit\":\"pct\",\"value\":9.09,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1382\"},\"spend_usd\":407.45,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.15,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"unit\":\"pct\",\"value\":10.47,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"ad_copy\",\"proposed_change\":\"Incorporate a passing test result display before the demo preview.\",\"reference\":\"Draft creative question: 'should the ad show a passing test result before the demo preview?'\",\"reason\":\"Addresses the specific draft creative question to test potential conversion lift.\",\"source_id\":\"case_82\"}]",
+    "comparisons_json": "[{\"comparison_id\":null,\"status\":\"proposed\",\"arms\":[\"ad_135 (standard demo preview)\",\"New variant showing passing test result before demo preview\"],\"varied\":\"Opening video hook / sequence\",\"held_fixed\":\"Targeting, CTA, and core offer\",\"decision_rule\":\"Select variant with lower cost per first verified review, subject to failure rate <= 12%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_490\",\"detail\":\"ad_135 max spend capped at USD 72.0 on scope_1381.\"},{\"source_id\":\"ad-limit_491\",\"detail\":\"ad_136 max spend capped at USD 53.0 on scope_1382.\"},{\"source_id\":\"delivery_2376\",\"detail\":\"ad_135 performance confirmed on scope_1381 with USD 5.09 cost per outcome and 9.09% failure rate.\"},{\"source_id\":\"delivery_2377\",\"detail\":\"ad_136 performance confirmed on scope_1382 with USD 8.15 cost per outcome and 10.47% failure rate.\"}]",
+    "rationale": "Both scopes 1381 and 1382 are eligible. Per ad limits, ad_135 in scope_1381 is capped at USD 72.0, and ad_136 in scope_1382 is capped at USD 53.0. Allocating USD 72.0 to ad_135 and USD 53.0 to ad_136 exactly exhausts the client's USD 125.0 budget while respecting all individual ad caps and performance constraints."
+  }
+}

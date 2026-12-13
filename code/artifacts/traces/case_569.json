@@ -1,0 +1,174 @@
+{
+  "case_id": "case_569",
+  "campaign_id": "campaign_11",
+  "request": {
+    "case_id": "case_569",
+    "campaign_id": "campaign_11",
+    "question": "We can run one more $125 block for Barnes & Noble. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $18 per qualifying unit for ad_50 and $25 for ad_51. These amounts already reflect returns and offer credits. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+    "as_of": "2026-12-16",
+    "decision_deadline": "2026-12-19",
+    "budget_usd": 125.0,
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "late_gift_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded barnes-and-noble.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "1 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": true
+      },
+      "summary": "5 creatives returned"
+    },
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded barnes-and-noble.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "1 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "5 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": false,
+      "errors": [
+        "Allocation contradicts decision_metrics_json in scope_1444: funded ad_50 (4480.0), but compliant ad_51 (4979.0) is strictly better."
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1444"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1444"
+        },
+        "spend_usd": 921.05,
+        "qualifying_outcomes": 260,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 4680.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "unit": "pct",
+          "value": 4.29,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1444"
+        },
+        "spend_usd": 921.05,
+        "qualifying_outcomes": 208,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 5200.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "unit": "pct",
+          "value": 4.84,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1444",
+        "detail": "Eligible scope scope_1444 has max_spend_usd of 125."
+      },
+      {
+        "source_id": "delivery_2454",
+        "detail": "ad_50 delivered 260 retained eligible playset orders with a late delivery rate of 4.29%."
+      },
+      {
+        "source_id": "delivery_2455",
+        "detail": "ad_51 delivered 208 retained eligible playset orders with a late delivery rate of 4.84%."
+      }
+    ],
+    "rationale": "To maximize contribution from retained eligible units under the $125 budget block for Barnes & Noble in scope_1444, we evaluate both eligible compliant products using the signed contribution terms effective 2026-12-15 ($18 per qualifying unit for ad_50 and $25 for ad_51). Ad_50 generates 260 * $18 = $4,680 of total signed contribution, whereas ad_51 generates 208 * $25 = $5,200 of total signed contribution. Both ads fully meet the secondary late gift delivery rate limit (4.29% for ad_50 and 4.84% for ad_51 vs 8.0% limit). Because ad_51 provides a strictly higher total net contribution ($5,200 > $4,680), ad_51 should lead the final $125 allocation."
+  },
+  "csv_row": {
+    "case_id": "case_569",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1444\"},\"allocation_usd\":125.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1444\"},\"spend_usd\":921.05,\"qualifying_outcomes\":260,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":4680.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"pct\",\"value\":4.29,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1444\"},\"spend_usd\":921.05,\"qualifying_outcomes\":208,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":5200.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"pct\",\"value\":4.84,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1444\",\"detail\":\"Eligible scope scope_1444 has max_spend_usd of 125.\"},{\"source_id\":\"delivery_2454\",\"detail\":\"ad_50 delivered 260 retained eligible playset orders with a late delivery rate of 4.29%.\"},{\"source_id\":\"delivery_2455\",\"detail\":\"ad_51 delivered 208 retained eligible playset orders with a late delivery rate of 4.84%.\"}]",
+    "rationale": "To maximize contribution from retained eligible units under the $125 budget block for Barnes & Noble in scope_1444, we evaluate both eligible compliant products using the signed contribution terms effective 2026-12-15 ($18 per qualifying unit for ad_50 and $25 for ad_51). Ad_50 generates 260 * $18 = $4,680 of total signed contribution, whereas ad_51 generates 208 * $25 = $5,200 of total signed contribution. Both ads fully meet the secondary late gift delivery rate limit (4.29% for ad_50 and 4.84% for ad_51 vs 8.0% limit). Because ad_51 provides a strictly higher total net contribution ($5,200 > $4,680), ad_51 should lead the final $125 allocation."
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "case_id": "case_477",
+  "campaign_id": "campaign_03",
+  "request": {
+    "case_id": "case_477",
+    "campaign_id": "campaign_03",
+    "question": "Seattle has two fixed Starbucks pickup bookings and can reserve only one. Pick the block expected to support the most fulfilled first app orders, within the uninstall ceiling. Count the first paid app order per new customer after an attributed install once a participating store fulfills it. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.",
+    "as_of": "2026-06-04",
+    "decision_deadline": "2026-06-06",
+    "budget_usd": 130.0,
+    "objective": "max_confirmed_outcomes",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded starbucks.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 3 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_477",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_568"
+        },
+        "allocation_usd": 57.0
+      }
+    ],
+    "unallocated_budget_usd": 73.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_568"
+        },
+        "spend_usd": 1183.49,
+        "qualifying_outcomes": 253,
+        "primary": {
+          "name": "first_fulfilled_attributed_app_order",
+          "unit": "count",
+          "value": 253,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "pct",
+          "value": 7.89,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_568",
+        "detail": "Seattle scope is eligible."
+      },
+      {
+        "source_id": "ad-limit_721",
+        "detail": "Signed indivisible booking for ad_13 at $57."
+      },
+      {
+        "source_id": "secondary-report_1247",
+        "detail": "ad_13 7-day uninstall rate is 7.89% (meets <=10% limit)."
+      }
+    ],
+    "rationale": "Ad_13 delivers higher projected qualifying outcomes (253 vs 187) and lower cost per outcome than ad_12 while fully satisfying the 10% secondary uninstall rate ceiling. The signed booking cost is $57."
+  },
+  "csv_row": {
+    "case_id": "case_477",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_568\"},\"allocation_usd\":57.0}]",
+    "unallocated_budget_usd": "73",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_568\"},\"spend_usd\":1183.49,\"qualifying_outcomes\":253,\"primary\":{\"name\":\"first_fulfilled_attributed_app_order\",\"unit\":\"count\",\"value\":253,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"pct\",\"value\":7.89,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_568\",\"detail\":\"Seattle scope is eligible.\"},{\"source_id\":\"ad-limit_721\",\"detail\":\"Signed indivisible booking for ad_13 at $57.\"},{\"source_id\":\"secondary-report_1247\",\"detail\":\"ad_13 7-day uninstall rate is 7.89% (meets <=10% limit).\"}]",
+    "rationale": "Ad_13 delivers higher projected qualifying outcomes (253 vs 187) and lower cost per outcome than ad_12 while fully satisfying the 10% secondary uninstall rate ceiling. The signed booking cost is $57."
+  }
+}

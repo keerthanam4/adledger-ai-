@@ -1,0 +1,157 @@
+{
+  "case_id": "case_134",
+  "campaign_id": "campaign_04",
+  "request": {
+    "case_id": "case_134",
+    "campaign_id": "campaign_04",
+    "question": "The account team credits a single creative edit for the improvement in confirmed free-gift claims. What can we claim and where could we repeat it? A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+    "as_of": "2026-12-12",
+    "decision_deadline": "2026-12-14",
+    "budget_usd": 135.0,
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "rejected_eligible_area_claim_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded cadbury.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_134",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_148",
+        "scope": {
+          "scope_id": "scope_142"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_148",
+        "scope": {
+          "scope_id": "scope_142"
+        },
+        "spend_usd": 506.16,
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.37,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "percent",
+          "value": 6.54,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_142"
+        },
+        "spend_usd": 506.16,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.67,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "percent",
+          "value": 7.27,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_134",
+        "status": "analyzed",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": "Added opening line 'Find a participating Secret Santa poster to start your gift claim.' and changed CTA from 'Learn More' to 'See Details'.",
+        "held_fixed": "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend.",
+        "finding": "Arm B (ad_148) achieved 150 confirmed claims at USD 3.37 per outcome with a 6.54% rejected claim rate, outperforming Arm A (ad_21 control) which achieved 66 claims at USD 7.67 per outcome with a 7.27% rejected claim rate. Both met the secondary limit of <=8.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_142",
+        "detail": "Greater London scope is eligible with max spend USD 135.0."
+      },
+      {
+        "source_id": "ab-test_134",
+        "detail": "Controlled A/B test comparing control ad_21 and treatment ad_148 in Greater London."
+      },
+      {
+        "source_id": "delivery_547",
+        "detail": "ad_148 treatment delivery yielding USD 3.37 per confirmed claim."
+      }
+    ],
+    "rationale": "The account team can claim that adding the specific opening instruction ('Find a participating Secret Santa poster to start your gift claim.') and updating the CTA to 'See Details' significantly improved performance. Treatment ad_148 achieved a cost per confirmed claim of USD 3.37 compared to USD 7.67 for control ad_21 in scope_142. We allocate the full USD 135.0 budget to ad_148 in scope_142."
+  },
+  "csv_row": {
+    "case_id": "case_134",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_148\",\"scope\":{\"scope_id\":\"scope_142\"},\"allocation_usd\":135.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_148\",\"scope\":{\"scope_id\":\"scope_142\"},\"spend_usd\":506.16,\"qualifying_outcomes\":150,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.37,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"percent\",\"value\":6.54,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_142\"},\"spend_usd\":506.16,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.67,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"percent\",\"value\":7.27,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_134\",\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":\"Added opening line 'Find a participating Secret Santa poster to start your gift claim.' and changed CTA from 'Learn More' to 'See Details'.\",\"held_fixed\":\"Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend.\",\"finding\":\"Arm B (ad_148) achieved 150 confirmed claims at USD 3.37 per outcome with a 6.54% rejected claim rate, outperforming Arm A (ad_21 control) which achieved 66 claims at USD 7.67 per outcome with a 7.27% rejected claim rate. Both met the secondary limit of <=8.0%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_142\",\"detail\":\"Greater London scope is eligible with max spend USD 135.0.\"},{\"source_id\":\"ab-test_134\",\"detail\":\"Controlled A/B test comparing control ad_21 and treatment ad_148 in Greater London.\"},{\"source_id\":\"delivery_547\",\"detail\":\"ad_148 treatment delivery yielding USD 3.37 per confirmed claim.\"}]",
+    "rationale": "The account team can claim that adding the specific opening instruction ('Find a participating Secret Santa poster to start your gift claim.') and updating the CTA to 'See Details' significantly improved performance. Treatment ad_148 achieved a cost per confirmed claim of USD 3.37 compared to USD 7.67 for control ad_21 in scope_142. We allocate the full USD 135.0 budget to ad_148 in scope_142."
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "case_id": "case_631",
+  "campaign_id": "campaign_21",
+  "request": {
+    "case_id": "case_631",
+    "campaign_id": "campaign_21",
+    "question": "How should we split $130 across the two approved markets for fulfilled first app orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘does moving the first-order cue earlier reduce low-intent installs?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+    "as_of": "2026-10-14",
+    "decision_deadline": "2026-10-18",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded puma.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 3 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "5 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": false,
+      "errors": [
+        "Ad limit violated: (ad_97, scope_1451) allocated $80.0 > ad-limit_621 max_spend_usd $60.0."
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1451"
+        },
+        "allocation_usd": 60.0
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1452"
+        },
+        "allocation_usd": 70.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1451"
+        },
+        "spend_usd": 642.6,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.36,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "pct",
+          "value": 7.69,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1452"
+        },
+        "spend_usd": 642.6,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.24,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "pct",
+          "value": 6.76,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_99",
+        "scope": {
+          "scope_id": "scope_1451"
+        },
+        "spend_usd": 642.6,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.83,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "pct",
+          "value": 15.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "comparison_id": null,
+        "status": "proposed",
+        "arms": [
+          "Control: ad_97",
+          "Treatment: ad_174"
+        ],
+        "varied": "Positioning of first-order cue earlier in ad copy",
+        "held_fixed": "Audience, platform, placement, media asset, and offer",
+        "decision_rule": "If moving the first-order cue earlier reduces low-intent installs (uninstall rate <= 10%) without harming cost per outcome, adopt the treatment."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1451",
+        "detail": "Colorado scope is eligible with null max spend."
+      },
+      {
+        "source_id": "scope_1452",
+        "detail": "Texas scope is eligible with max spend USD 110.0."
+      },
+      {
+        "source_id": "ad-limit_621",
+        "detail": "Ad ad_97 in scope_1451 is capped at USD 60.0."
+      },
+      {
+        "source_id": "ad-limit_623",
+        "detail": "Ad ad_98 in scope_1452 is capped at USD 75.0."
+      },
+      {
+        "source_id": "secondary-report_2478",
+        "detail": "Ad ad_99 failed secondary limit with 15.0% uninstall rate."
+      }
+    ],
+    "rationale": "Ranked by efficiency, ad_97 (Colorado) has a lower cost per outcome ($5.36) than ad_98 (Texas, $8.24). Ad_99 failed the secondary limit (15% uninstall rate vs 10% limit) and is disqualified. Ad_97 is capped at $60.0 by ad-limit_621. We allocate the maximum allowable $60.0 to ad_97 in Colorado, and allocate the remaining $70.0 of the $130.0 total budget to ad_98 in Texas (which is within its $75.0 limit). Total allocated equals $130.0 with zero unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_631",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1451\"},\"allocation_usd\":60.0},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_1452\"},\"allocation_usd\":70.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1451\"},\"spend_usd\":642.6,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.36,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"pct\",\"value\":7.69,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_1452\"},\"spend_usd\":642.6,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.24,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"pct\",\"value\":6.76,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_99\",\"scope\":{\"scope_id\":\"scope_1451\"},\"spend_usd\":642.6,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.83,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"pct\",\"value\":15.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"comparison_id\":null,\"status\":\"proposed\",\"arms\":[\"Control: ad_97\",\"Treatment: ad_174\"],\"varied\":\"Positioning of first-order cue earlier in ad copy\",\"held_fixed\":\"Audience, platform, placement, media asset, and offer\",\"decision_rule\":\"If moving the first-order cue earlier reduces low-intent installs (uninstall rate <= 10%) without harming cost per outcome, adopt the treatment.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1451\",\"detail\":\"Colorado scope is eligible with null max spend.\"},{\"source_id\":\"scope_1452\",\"detail\":\"Texas scope is eligible with max spend USD 110.0.\"},{\"source_id\":\"ad-limit_621\",\"detail\":\"Ad ad_97 in scope_1451 is capped at USD 60.0.\"},{\"source_id\":\"ad-limit_623\",\"detail\":\"Ad ad_98 in scope_1452 is capped at USD 75.0.\"},{\"source_id\":\"secondary-report_2478\",\"detail\":\"Ad ad_99 failed secondary limit with 15.0% uninstall rate.\"}]",
+    "rationale": "Ranked by efficiency, ad_97 (Colorado) has a lower cost per outcome ($5.36) than ad_98 (Texas, $8.24). Ad_99 failed the secondary limit (15% uninstall rate vs 10% limit) and is disqualified. Ad_97 is capped at $60.0 by ad-limit_621. We allocate the maximum allowable $60.0 to ad_97 in Colorado, and allocate the remaining $70.0 of the $130.0 total budget to ad_98 in Texas (which is within its $75.0 limit). Total allocated equals $130.0 with zero unallocated."
+  }
+}

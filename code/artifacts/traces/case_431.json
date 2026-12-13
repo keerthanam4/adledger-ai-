@@ -1,0 +1,140 @@
+{
+  "case_id": "case_431",
+  "campaign_id": "campaign_05",
+  "request": {
+    "case_id": "case_431",
+    "campaign_id": "campaign_05",
+    "question": "Which Postman guide ad can we reserve against the signed US audience audit today? Rank ads that pass the floor by cost per confirmed intended-guide download. The general and finance guides each count only when the advertised PDF is delivered once to an eligible person. The audited rate must be at least 84%. Divide audited successful PDF deliveries to people whose role fits the advertised guide by all audited successful PDF deliveries. The audit combines role verification with the guide’s audience list. It excludes failed deliveries from the denominator.",
+    "as_of": "2026-02-20",
+    "decision_deadline": "2026-02-23",
+    "budget_usd": 140.0,
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "intended_audience_share_of_delivered_guides",
+    "secondary_operator": ">=",
+    "secondary_limit_pct": 84.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded postman.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_431",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_550"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_550"
+        },
+        "spend_usd": 518.95,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.44,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "intended_audience_share_of_delivered_guides",
+          "unit": "pct",
+          "value": 85.71,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 84.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_550"
+        },
+        "spend_usd": 518.95,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.92,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "intended_audience_share_of_delivered_guides",
+          "unit": "pct",
+          "value": 78.69,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 84.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_550",
+        "detail": "Scope 550 is eligible with max spend USD 140.0."
+      },
+      {
+        "source_id": "delivery_1151",
+        "detail": "ad_24 achieves 85.71% intended audience share (passing >= 84% limit)."
+      },
+      {
+        "source_id": "delivery_1152",
+        "detail": "ad_25 achieves 78.69% intended audience share (failing >= 84% limit)."
+      }
+    ],
+    "rationale": "Only ad_24 passes the secondary metric limit of >= 84.0% intended audience share (ad_25 achieves 78.69% and fails). Ad_24 is allocated the full USD 140.0 budget."
+  },
+  "csv_row": {
+    "case_id": "case_431",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_550\"},\"allocation_usd\":140.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_550\"},\"spend_usd\":518.95,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.44,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"intended_audience_share_of_delivered_guides\",\"unit\":\"pct\",\"value\":85.71,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":84.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_550\"},\"spend_usd\":518.95,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.92,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"intended_audience_share_of_delivered_guides\",\"unit\":\"pct\",\"value\":78.69,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":84.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_550\",\"detail\":\"Scope 550 is eligible with max spend USD 140.0.\"},{\"source_id\":\"delivery_1151\",\"detail\":\"ad_24 achieves 85.71% intended audience share (passing >= 84% limit).\"},{\"source_id\":\"delivery_1152\",\"detail\":\"ad_25 achieves 78.69% intended audience share (failing >= 84% limit).\"}]",
+    "rationale": "Only ad_24 passes the secondary metric limit of >= 84.0% intended audience share (ad_25 achieves 78.69% and fails). Ad_24 is allocated the full USD 140.0 budget."
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "case_id": "case_100",
+  "campaign_id": "campaign_27",
+  "request": {
+    "case_id": "case_100",
+    "campaign_id": "campaign_27",
+    "question": "How should we split $160 across the two approved markets for retained orders containing a featured Creme Bar? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘could an isolated first-flavor shot improve qualified orders?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+    "as_of": "2026-05-05",
+    "decision_deadline": "2026-05-09",
+    "budget_usd": 160.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "featured_bar_substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded hersheys.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 3 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_100",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1383"
+        },
+        "allocation_usd": 70.0
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1384"
+        },
+        "allocation_usd": 90.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1383"
+        },
+        "spend_usd": 661.71,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.73,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "pct",
+          "value": 7.98,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1384"
+        },
+        "spend_usd": 661.71,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.27,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "pct",
+          "value": 7.62,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit_10.0": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "comparison_id": null,
+        "status": "proposed",
+        "arms": [
+          "Control: standard ad copy with mixed flavor opening",
+          "Treatment: isolated first-flavor shot opening"
+        ],
+        "varied": "Opening video/copy frame focusing on a single featured flavor",
+        "held_fixed": "Audience, platform, placement, and total spend",
+        "decision_rule": "Adopt isolated flavor opening if cost per outcome decreases without breaching substitution rate limit.",
+        "estimated_cost_usd": 0.0,
+        "available_for_test_usd": 310.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1383",
+        "detail": "Scope 1383 (Northeast) max spend $160, ad_127 ad limit $95."
+      },
+      {
+        "source_id": "scope_1384",
+        "detail": "Scope 1384 (Midwest) max spend $160, ad_128 ad limit $90."
+      },
+      {
+        "source_id": "delivery_2378",
+        "detail": "Ad 127 in Northeast has CPO $4.73 and substitution rate 7.98%."
+      },
+      {
+        "source_id": "delivery_2379",
+        "detail": "Ad 128 in Midwest has CPO $7.27 and substitution rate 7.62%."
+      }
+    ],
+    "rationale": "Split the $160 budget across scope_1383 ($70 to ad_127, capped by ad limit and remaining budget) and scope_1384 ($90 to ad_128, hitting its ad limit of $90). Both ads meet secondary substitution rate limits. The proposed creative comparison is awaiting approval and should not affect today's spend."
+  },
+  "csv_row": {
+    "case_id": "case_100",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_1383\"},\"allocation_usd\":70.0},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_1384\"},\"allocation_usd\":90.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_1383\"},\"spend_usd\":661.71,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.73,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"pct\",\"value\":7.98,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_1384\"},\"spend_usd\":661.71,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.27,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"pct\",\"value\":7.62,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit_10.0\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"comparison_id\":null,\"status\":\"proposed\",\"arms\":[\"Control: standard ad copy with mixed flavor opening\",\"Treatment: isolated first-flavor shot opening\"],\"varied\":\"Opening video/copy frame focusing on a single featured flavor\",\"held_fixed\":\"Audience, platform, placement, and total spend\",\"decision_rule\":\"Adopt isolated flavor opening if cost per outcome decreases without breaching substitution rate limit.\",\"estimated_cost_usd\":0.0,\"available_for_test_usd\":310.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1383\",\"detail\":\"Scope 1383 (Northeast) max spend $160, ad_127 ad limit $95.\"},{\"source_id\":\"scope_1384\",\"detail\":\"Scope 1384 (Midwest) max spend $160, ad_128 ad limit $90.\"},{\"source_id\":\"delivery_2378\",\"detail\":\"Ad 127 in Northeast has CPO $4.73 and substitution rate 7.98%.\"},{\"source_id\":\"delivery_2379\",\"detail\":\"Ad 128 in Midwest has CPO $7.27 and substitution rate 7.62%.\"}]",
+    "rationale": "Split the $160 budget across scope_1383 ($70 to ad_127, capped by ad limit and remaining budget) and scope_1384 ($90 to ad_128, hitting its ad limit of $90). Both ads meet secondary substitution rate limits. The proposed creative comparison is awaiting approval and should not affect today's spend."
+  }
+}

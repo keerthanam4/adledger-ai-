@@ -1,0 +1,156 @@
+{
+  "case_id": "case_31",
+  "campaign_id": "campaign_30",
+  "request": {
+    "case_id": "case_31",
+    "campaign_id": "campaign_30",
+    "question": "The GitHub Copilot install chart is being used to justify the next rollout. Rebuild the comparison around first verified workflow completions for the two funded cohorts. Give their cost per verified workflow and show which current booking could still expand if a small amount of new money became available. Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+    "as_of": "2026-11-26",
+    "decision_deadline": "2026-11-28",
+    "budget_usd": 151.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "workflow_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 6.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded github.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "4 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "16 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 32 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_31",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_82"
+        },
+        "allocation_usd": 79.0
+      },
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_61"
+        },
+        "allocation_usd": 72.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_82"
+        },
+        "spend_usd": 52.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.06,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "unit": "pct",
+          "value": 5.56,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_61"
+        },
+        "spend_usd": 60.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.75,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "unit": "pct",
+          "value": 5.88,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_82",
+        "detail": "Northeast scope for GitHub Copilot app campaign."
+      },
+      {
+        "source_id": "scope_61",
+        "detail": "West Coast scope for GitHub Copilot app campaign."
+      },
+      {
+        "source_id": "delivery_502",
+        "detail": "Confirmed compliant delivery for ad_139 in Northeast."
+      },
+      {
+        "source_id": "delivery_510",
+        "detail": "Confirmed compliant delivery for ad_139 on West Coast."
+      }
+    ],
+    "rationale": "Funded ad_139 in both Northeast ($79.0) and West Coast ($72.0) scopes up to the total budget of $151.0 while respecting scope limits."
+  },
+  "csv_row": {
+    "case_id": "case_31",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_82\"},\"allocation_usd\":79.0},{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_61\"},\"allocation_usd\":72.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_82\"},\"spend_usd\":52.0,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.06,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"pct\",\"value\":5.56,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_61\"},\"spend_usd\":60.0,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.75,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"pct\",\"value\":5.88,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_82\",\"detail\":\"Northeast scope for GitHub Copilot app campaign.\"},{\"source_id\":\"scope_61\",\"detail\":\"West Coast scope for GitHub Copilot app campaign.\"},{\"source_id\":\"delivery_502\",\"detail\":\"Confirmed compliant delivery for ad_139 in Northeast.\"},{\"source_id\":\"delivery_510\",\"detail\":\"Confirmed compliant delivery for ad_139 on West Coast.\"}]",
+    "rationale": "Funded ad_139 in both Northeast ($79.0) and West Coast ($72.0) scopes up to the total budget of $151.0 while respecting scope limits."
+  }
+}

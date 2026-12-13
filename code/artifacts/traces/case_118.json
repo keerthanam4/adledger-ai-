@@ -1,0 +1,144 @@
+{
+  "case_id": "case_118",
+  "campaign_id": "campaign_08",
+  "request": {
+    "case_id": "case_118",
+    "campaign_id": "campaign_08",
+    "question": "Can we commit the last $155 today? The client needs first completed eligible trade-in estimates and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. Count the first completed trade-in estimate for a supported device and condition.",
+    "as_of": "2026-11-04",
+    "decision_deadline": "2026-11-08",
+    "budget_usd": 155.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "invalid_estimate_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded apple.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "1 scopes, 1 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_118",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_376"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "unallocated_budget_usd": 78.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_376"
+        },
+        "spend_usd": 103.95,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.39,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "unit": "%",
+          "value": 5.49,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_376"
+        },
+        "spend_usd": 103.95,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "unit": "%",
+          "value": 6.19,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_376",
+        "detail": "California scope is eligible."
+      },
+      {
+        "source_id": "ad-limit_81",
+        "detail": "ad_38 is capped at a max spend of USD 77.0 by ad limit."
+      },
+      {
+        "source_id": "delivery_885",
+        "detail": "ad_37 has pending qualifying outcomes (pending settlement)."
+      },
+      {
+        "source_id": "delivery_886",
+        "detail": "ad_38 has 10 confirmed outcomes (>8 required) and meets secondary metric limits."
+      }
+    ],
+    "rationale": "The request specifies a budget of $155.0 and requires at least 8 confirmed outcomes before funding an unproven option. Ad ad_38 has 10 confirmed outcomes and meets the secondary metric limit (5.49% <= 8.0%), but its spend is capped at $77.0 by ad_limit_81. Ad ad_37 has pending qualifying outcomes and cannot be funded. Therefore, we allocate $77.0 to ad_38 and leave the remaining $78.0 unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_118",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_376\"},\"allocation_usd\":77.0}]",
+    "unallocated_budget_usd": "78",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_376\"},\"spend_usd\":103.95,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.39,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"unit\":\"%\",\"value\":5.49,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_376\"},\"spend_usd\":103.95,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"unit\":\"%\",\"value\":6.19,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_376\",\"detail\":\"California scope is eligible.\"},{\"source_id\":\"ad-limit_81\",\"detail\":\"ad_38 is capped at a max spend of USD 77.0 by ad limit.\"},{\"source_id\":\"delivery_885\",\"detail\":\"ad_37 has pending qualifying outcomes (pending settlement).\"},{\"source_id\":\"delivery_886\",\"detail\":\"ad_38 has 10 confirmed outcomes (>8 required) and meets secondary metric limits.\"}]",
+    "rationale": "The request specifies a budget of $155.0 and requires at least 8 confirmed outcomes before funding an unproven option. Ad ad_38 has 10 confirmed outcomes and meets the secondary metric limit (5.49% <= 8.0%), but its spend is capped at $77.0 by ad_limit_81. Ad ad_37 has pending qualifying outcomes and cannot be funded. Therefore, we allocate $77.0 to ad_38 and leave the remaining $78.0 unallocated."
+  }
+}

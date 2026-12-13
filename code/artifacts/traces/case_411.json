@@ -1,0 +1,158 @@
+{
+  "case_id": "case_411",
+  "campaign_id": "campaign_19",
+  "request": {
+    "case_id": "case_411",
+    "campaign_id": "campaign_19",
+    "question": "The account team credits a single creative edit for the improvement in first paid delivered eligible app orders. What can we claim and where could we repeat it? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+    "as_of": "2026-11-20",
+    "decision_deadline": "2026-11-23",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_order_delivery_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded flipkart.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": true
+      },
+      "summary": "13 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_171",
+        "scope": {
+          "scope_id": "scope_202"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_171",
+        "scope": {
+          "scope_id": "scope_202"
+        },
+        "spend_usd": 640.8,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.81,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "unit": "percentage",
+          "value": 9.09,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_171",
+        "element": "caption",
+        "proposed_change": "Prepend the pin-code delivery check opening line: 'Check delivery for your PIN code before browsing the first-order offer.'",
+        "reference": "ad_copy for ad_171 / ab-test_411",
+        "reason": "A/B test ab-test_411 demonstrated that adding this single opening line reduced cost per qualifying first paid delivered eligible app order from USD 7.63 (control ad_85) to USD 3.81 (treatment ad_171) in Hyderabad, while keeping delivery failure rate at 9.09% (well within the <= 10.0% limit).",
+        "source_id": "ab-test_411"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_411",
+        "status": "analyzed",
+        "arms": [
+          "arm_01 (Control ad_85: 'New to Flipkart? Check the first-order offer in the app...')",
+          "arm_02 (Treatment ad_171: 'Check delivery for your PIN code before browsing the first-order offer. New to Flipkart?...')"
+        ],
+        "varied": "Opening line added to caption (checking PIN-code delivery first vs direct welcome offer)",
+        "held_fixed": "Audience eligibility (New Flipkart app shoppers checking PIN-code delivery), platform and placement (Google Display, iOS, en-IN), delivery dates (2026-07-17), media asset (apparel-first-order image), offer, CTA ('Shop Now'), and total arm spend.",
+        "finding": "Treatment ad_171 achieved 168 qualifying outcomes at $3.81 per outcome (cost_per_outcome) with a 9.09% first_order_delivery_failure_rate, outperforming control ad_85 ($7.63 per outcome, 168 vs 84 outcomes, same 9.09% failure rate)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_411",
+        "detail": "Marketing request case_411 targeting campaign_19 with USD 120.0 budget for cost_per_outcome."
+      },
+      {
+        "source_id": "scope_202",
+        "detail": "Eligible scope in Hyderabad (iOS, Google Ads, en-IN) with max spend USD 120."
+      },
+      {
+        "source_id": "scope_203",
+        "detail": "Ineligible scope in Pune (Android) with eligible == 0."
+      },
+      {
+        "source_id": "ab-test_411",
+        "detail": "Completed A/B test comparing control ad_85 and treatment ad_171 on 2026-07-17."
+      },
+      {
+        "source_id": "delivery_638",
+        "detail": "Delivery record for ad_171 in Hyderabad on 2026-07-17."
+      },
+      {
+        "source_id": "outcome-report_1332",
+        "detail": "168 first paid delivered eligible app orders for ad_171."
+      },
+      {
+        "source_id": "secondary-report_732",
+        "detail": "9.09% first order delivery failure rate for ad_171 (meets limit <= 10.0%)."
+      }
+    ],
+    "rationale": "For campaign_19 (case_411), the account team credits a single creative edit for the improvement in first paid delivered eligible app orders. Based on completed A/B test ab-test_411, adding the opening line 'Check delivery for your PIN code before browsing the first-order offer.' (ad_171) improved cost per qualifying outcome from $7.63 (control ad_85) to $3.81 in Hyderabad (scope_202) while maintaining a delivery failure rate of 9.09% (meeting the <= 10.0% limit). Pune (scope_203) is ineligible (eligible == 0). Therefore, we allocate the full $120.0 budget to the compliant winning variant ad_171 in scope_202."
+  },
+  "csv_row": {
+    "case_id": "case_411",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_171\",\"scope\":{\"scope_id\":\"scope_202\"},\"allocation_usd\":120.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_171\",\"scope\":{\"scope_id\":\"scope_202\"},\"spend_usd\":640.8,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.81,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"unit\":\"percentage\",\"value\":9.09,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_171\",\"element\":\"caption\",\"proposed_change\":\"Prepend the pin-code delivery check opening line: 'Check delivery for your PIN code before browsing the first-order offer.'\",\"reference\":\"ad_copy for ad_171 / ab-test_411\",\"reason\":\"A/B test ab-test_411 demonstrated that adding this single opening line reduced cost per qualifying first paid delivered eligible app order from USD 7.63 (control ad_85) to USD 3.81 (treatment ad_171) in Hyderabad, while keeping delivery failure rate at 9.09% (well within the <= 10.0% limit).\",\"source_id\":\"ab-test_411\"}]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_411\",\"status\":\"analyzed\",\"arms\":[\"arm_01 (Control ad_85: 'New to Flipkart? Check the first-order offer in the app...')\",\"arm_02 (Treatment ad_171: 'Check delivery for your PIN code before browsing the first-order offer. New to Flipkart?...')\"],\"varied\":\"Opening line added to caption (checking PIN-code delivery first vs direct welcome offer)\",\"held_fixed\":\"Audience eligibility (New Flipkart app shoppers checking PIN-code delivery), platform and placement (Google Display, iOS, en-IN), delivery dates (2026-07-17), media asset (apparel-first-order image), offer, CTA ('Shop Now'), and total arm spend.\",\"finding\":\"Treatment ad_171 achieved 168 qualifying outcomes at $3.81 per outcome (cost_per_outcome) with a 9.09% first_order_delivery_failure_rate, outperforming control ad_85 ($7.63 per outcome, 168 vs 84 outcomes, same 9.09% failure rate).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_411\",\"detail\":\"Marketing request case_411 targeting campaign_19 with USD 120.0 budget for cost_per_outcome.\"},{\"source_id\":\"scope_202\",\"detail\":\"Eligible scope in Hyderabad (iOS, Google Ads, en-IN) with max spend USD 120.\"},{\"source_id\":\"scope_203\",\"detail\":\"Ineligible scope in Pune (Android) with eligible == 0.\"},{\"source_id\":\"ab-test_411\",\"detail\":\"Completed A/B test comparing control ad_85 and treatment ad_171 on 2026-07-17.\"},{\"source_id\":\"delivery_638\",\"detail\":\"Delivery record for ad_171 in Hyderabad on 2026-07-17.\"},{\"source_id\":\"outcome-report_1332\",\"detail\":\"168 first paid delivered eligible app orders for ad_171.\"},{\"source_id\":\"secondary-report_732\",\"detail\":\"9.09% first order delivery failure rate for ad_171 (meets limit <= 10.0%).\"}]",
+    "rationale": "For campaign_19 (case_411), the account team credits a single creative edit for the improvement in first paid delivered eligible app orders. Based on completed A/B test ab-test_411, adding the opening line 'Check delivery for your PIN code before browsing the first-order offer.' (ad_171) improved cost per qualifying outcome from $7.63 (control ad_85) to $3.81 in Hyderabad (scope_202) while maintaining a delivery failure rate of 9.09% (meeting the <= 10.0% limit). Pune (scope_203) is ineligible (eligible == 0). Therefore, we allocate the full $120.0 budget to the compliant winning variant ad_171 in scope_202."
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "case_id": "case_390",
+  "campaign_id": "campaign_25",
+  "request": {
+    "case_id": "case_390",
+    "campaign_id": "campaign_25",
+    "question": "Can we commit the last $150 today? The client needs retained Soundgear Clips orders and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+    "as_of": "2026-07-14",
+    "decision_deadline": "2026-07-17",
+    "budget_usd": 150.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_soundgear_clips_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded jbl.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "1 scopes, 1 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_390",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_529"
+        },
+        "allocation_usd": 75.0
+      }
+    ],
+    "unallocated_budget_usd": 75.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_529"
+        },
+        "spend_usd": 82.11,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.46,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percent",
+          "value": 8.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_529"
+        },
+        "spend_usd": 82.11,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percent",
+          "value": 7.14,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_529",
+        "detail": "California Instagram feed scope with max spend 150 USD."
+      },
+      {
+        "source_id": "ad-limit_107",
+        "detail": "Ad limit capping ad_118 spend at 75.00 USD."
+      },
+      {
+        "source_id": "delivery_1119",
+        "detail": "Past delivery for ad_117 with status pending (qualifying outcomes null awaiting settlement)."
+      },
+      {
+        "source_id": "delivery_1120",
+        "detail": "Past delivery for ad_118 with 11 confirmed qualifying outcomes and CPO of 7.46 USD."
+      }
+    ],
+    "rationale": "Ad_117 has pending qualifying outcomes and does not meet the requirement of having at least 9 confirmed outcomes. Ad_118 has 11 confirmed outcomes and meets all criteria. We fund ad_118 up to its ad limit cap of $75.00. The remaining $75.00 of the budget cannot be allocated to unproven options, so it is left unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_390",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_529\"},\"allocation_usd\":75.0}]",
+    "unallocated_budget_usd": "75",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_529\"},\"spend_usd\":82.11,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.46,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"value\":8.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_529\"},\"spend_usd\":82.11,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"value\":7.14,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_529\",\"detail\":\"California Instagram feed scope with max spend 150 USD.\"},{\"source_id\":\"ad-limit_107\",\"detail\":\"Ad limit capping ad_118 spend at 75.00 USD.\"},{\"source_id\":\"delivery_1119\",\"detail\":\"Past delivery for ad_117 with status pending (qualifying outcomes null awaiting settlement).\"},{\"source_id\":\"delivery_1120\",\"detail\":\"Past delivery for ad_118 with 11 confirmed qualifying outcomes and CPO of 7.46 USD.\"}]",
+    "rationale": "Ad_117 has pending qualifying outcomes and does not meet the requirement of having at least 9 confirmed outcomes. Ad_118 has 11 confirmed outcomes and meets all criteria. We fund ad_118 up to its ad limit cap of $75.00. The remaining $75.00 of the budget cannot be allocated to unproven options, so it is left unallocated."
+  }
+}

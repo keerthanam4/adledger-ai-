@@ -1,0 +1,277 @@
+{
+  "case_id": "case_13",
+  "campaign_id": "campaign_12",
+  "request": {
+    "case_id": "case_13",
+    "campaign_id": "campaign_12",
+    "question": "Ramp needs a signed media plan before the demo-buy deadline. Explain separately what blocks the Northeast and West Coast. Find one pending Northeast candidate the buyer could revisit before the deadline and state what it would need to clear. Give the amount that can be committed today. Count one attended Token Spend Management demo per qualifying company.",
+    "as_of": "2026-01-19",
+    "decision_deadline": "2026-01-22",
+    "budget_usd": 200.0,
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "qualified_demo_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 15.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded ramp.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "4 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "16 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": false,
+      "errors": [
+        "Secondary limit violated: funded (ad_55, scope_105) fails qualified_demo_no_show_rate <= 15.0%.",
+        "Unsupported pending spend: funded (ad_55, scope_25) has pending/unavailable secondary metric at cutoff 2026-01-19.",
+        "Unsupported pending spend: funded (ad_56, scope_25) has pending/unavailable secondary metric at cutoff 2026-01-19.",
+        "Combined scope spend $131.0 in scope_25 exceeds scope cap $85.0."
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_13",
+    "allocations_json": [],
+    "unallocated_budget_usd": 200.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_57",
+        "scope": {
+          "scope_id": "scope_105"
+        },
+        "spend_usd": 75.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.69,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "pct",
+          "value": 25.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 15.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_105"
+        },
+        "spend_usd": 77.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.92,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "pct",
+          "value": 28.57,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 15.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_56",
+        "scope": {
+          "scope_id": "scope_105"
+        },
+        "spend_usd": 65.0,
+        "qualifying_outcomes": 8,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.12,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "pct",
+          "value": null,
+          "status": "pending",
+          "operator": "<=",
+          "limit": 15.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_105"
+        },
+        "spend_usd": 60.0,
+        "qualifying_outcomes": 7,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.57,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "pct",
+          "value": 25.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 15.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_25"
+        },
+        "spend_usd": 79.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.64,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "pct",
+          "value": null,
+          "status": "pending",
+          "operator": "<=",
+          "limit": 15.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_25"
+        },
+        "spend_usd": 79.0,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.58,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "pct",
+          "value": null,
+          "status": "pending",
+          "operator": "<=",
+          "limit": 15.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_56",
+        "scope": {
+          "scope_id": "scope_25"
+        },
+        "spend_usd": 72.0,
+        "qualifying_outcomes": 9,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "pct",
+          "value": null,
+          "status": "pending",
+          "operator": "<=",
+          "limit": 15.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_57",
+        "scope": {
+          "scope_id": "scope_25"
+        },
+        "spend_usd": 55.0,
+        "qualifying_outcomes": 7,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.86,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "pct",
+          "value": null,
+          "status": "pending",
+          "operator": "<=",
+          "limit": 15.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_13",
+        "detail": "Northeast is blocked because all confirmed ads fail the secondary no-show rate limit (<=15.0%). West Coast is blocked because secondary metrics are pending settlement until 2026-01-23, which is past the decision deadline of 2026-01-22."
+      },
+      {
+        "source_id": "delivery_203",
+        "detail": "Ad ad_56 in scope_105 (Northeast) is the single pending candidate; it requires its secondary no-show report settling on 2026-01-20 to clear <= 15.0% before the decision deadline."
+      }
+    ],
+    "rationale": "In the Northeast (scope_105), all confirmed ad deliveries fail the secondary no-show limit (>15%), leaving ad_56 as a pending candidate that needs its settlement on 2026-01-20 to clear <= 15.0% before the decision deadline. In the West Coast (scope_25), all ad deliveries have pending secondary metrics settling on 2026-01-23, which is after the decision deadline of 2026-01-22 and thus ineligible for funding at as_of 2026-01-19. Therefore, zero budget can be committed today, leaving the full USD 200.0 unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_13",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": "200",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_57\",\"scope\":{\"scope_id\":\"scope_105\"},\"spend_usd\":75.0,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.69,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"unit\":\"pct\",\"value\":25.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":15.0,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_105\"},\"spend_usd\":77.0,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.92,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"unit\":\"pct\",\"value\":28.57,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":15.0,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_56\",\"scope\":{\"scope_id\":\"scope_105\"},\"spend_usd\":65.0,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.12,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"unit\":\"pct\",\"value\":null,\"status\":\"pending\",\"operator\":\"<=\",\"limit\":15.0,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_105\"},\"spend_usd\":60.0,\"qualifying_outcomes\":7,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.57,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"unit\":\"pct\",\"value\":25.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":15.0,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_25\"},\"spend_usd\":79.0,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.64,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"unit\":\"pct\",\"value\":null,\"status\":\"pending\",\"operator\":\"<=\",\"limit\":15.0,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_25\"},\"spend_usd\":79.0,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.58,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"unit\":\"pct\",\"value\":null,\"status\":\"pending\",\"operator\":\"<=\",\"limit\":15.0,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_56\",\"scope\":{\"scope_id\":\"scope_25\"},\"spend_usd\":72.0,\"qualifying_outcomes\":9,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"unit\":\"pct\",\"value\":null,\"status\":\"pending\",\"operator\":\"<=\",\"limit\":15.0,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_57\",\"scope\":{\"scope_id\":\"scope_25\"},\"spend_usd\":55.0,\"qualifying_outcomes\":7,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.86,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"unit\":\"pct\",\"value\":null,\"status\":\"pending\",\"operator\":\"<=\",\"limit\":15.0,\"meets_limit\":null}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_13\",\"detail\":\"Northeast is blocked because all confirmed ads fail the secondary no-show rate limit (<=15.0%). West Coast is blocked because secondary metrics are pending settlement until 2026-01-23, which is past the decision deadline of 2026-01-22.\"},{\"source_id\":\"delivery_203\",\"detail\":\"Ad ad_56 in scope_105 (Northeast) is the single pending candidate; it requires its secondary no-show report settling on 2026-01-20 to clear <= 15.0% before the decision deadline.\"}]",
+    "rationale": "In the Northeast (scope_105), all confirmed ad deliveries fail the secondary no-show limit (>15%), leaving ad_56 as a pending candidate that needs its settlement on 2026-01-20 to clear <= 15.0% before the decision deadline. In the West Coast (scope_25), all ad deliveries have pending secondary metrics settling on 2026-01-23, which is after the decision deadline of 2026-01-22 and thus ineligible for funding at as_of 2026-01-19. Therefore, zero budget can be committed today, leaving the full USD 200.0 unallocated."
+  }
+}

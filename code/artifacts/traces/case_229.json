@@ -1,0 +1,154 @@
+{
+  "case_id": "case_229",
+  "campaign_id": "campaign_04",
+  "request": {
+    "case_id": "case_229",
+    "campaign_id": "campaign_04",
+    "question": "Can we use Lindt to set an engagement target for the next creative test? Which client spend still makes sense for confirmed free-gift claims? Use delivery_2096 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+    "as_of": "2026-12-13",
+    "decision_deadline": "2026-12-15",
+    "budget_usd": 135.0,
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "rejected_eligible_area_claim_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded cadbury.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": true
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_229",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1177"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1177"
+        },
+        "spend_usd": 1011.24,
+        "qualifying_outcomes": 126,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.03,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "pct",
+          "value": 4.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit_pct": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1177"
+        },
+        "spend_usd": 1011.24,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 11.24,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "pct",
+          "value": 5.77,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit_pct": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_20",
+        "element": "visual_elements",
+        "proposed_change": "Incorporate rich, festive seasonal imagery like decorated trees and prominent ribbon styling from peer creative",
+        "reference": "media/lindt/christmas-gifts-delivered-1155160400293009.jpg",
+        "reason": "Peer brand Lindt successfully drove high order volume using festive imagery in delivery_2096.",
+        "source_id": "delivery_2096"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_2093",
+        "detail": "ad_21 achieved 126 outcomes at $8.03 cost per outcome in scope_1177."
+      },
+      {
+        "source_id": "delivery_2096",
+        "detail": "Reference extract delivery_2096 for peer brand Lindt showing 1710 interactions and 80 fulfilled orders."
+      },
+      {
+        "source_id": "scope_1177",
+        "detail": "Eligible scope in Greater London with max spend $135.0."
+      }
+    ],
+    "rationale": "Scope scope_1177 is eligible and compliant. Ad_21 delivers a superior cost per outcome ($8.03) compared to ad_23 ($11.24). Allocating the full $135.0 budget to ad_21 optimizes performance within budget limits."
+  },
+  "csv_row": {
+    "case_id": "case_229",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1177\"},\"allocation_usd\":135.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1177\"},\"spend_usd\":1011.24,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.03,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"pct\",\"value\":4.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit_pct\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_1177\"},\"spend_usd\":1011.24,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":11.24,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"pct\",\"value\":5.77,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit_pct\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_20\",\"element\":\"visual_elements\",\"proposed_change\":\"Incorporate rich, festive seasonal imagery like decorated trees and prominent ribbon styling from peer creative\",\"reference\":\"media/lindt/christmas-gifts-delivered-1155160400293009.jpg\",\"reason\":\"Peer brand Lindt successfully drove high order volume using festive imagery in delivery_2096.\",\"source_id\":\"delivery_2096\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2093\",\"detail\":\"ad_21 achieved 126 outcomes at $8.03 cost per outcome in scope_1177.\"},{\"source_id\":\"delivery_2096\",\"detail\":\"Reference extract delivery_2096 for peer brand Lindt showing 1710 interactions and 80 fulfilled orders.\"},{\"source_id\":\"scope_1177\",\"detail\":\"Eligible scope in Greater London with max spend $135.0.\"}]",
+    "rationale": "Scope scope_1177 is eligible and compliant. Ad_21 delivers a superior cost per outcome ($8.03) compared to ad_23 ($11.24). Allocating the full $135.0 budget to ad_21 optimizes performance within budget limits."
+  }
+}

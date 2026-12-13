@@ -1,0 +1,151 @@
+{
+  "case_id": "case_09",
+  "campaign_id": "campaign_08",
+  "request": {
+    "case_id": "case_09",
+    "campaign_id": "campaign_08",
+    "question": "The Apple team wants to reuse one trade-in message across California and New York. Price the bookings independently, then pull the actual copy and cost per eligible estimate for the variant you would run in each market. The client wants to see what the two selected messages emphasize. Count the first completed trade-in estimate for a supported device and condition.",
+    "as_of": "2026-11-07",
+    "decision_deadline": "2026-11-11",
+    "budget_usd": 200.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "trade_in_estimate_disqualification_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 12.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded apple.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "4 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "16 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_09",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_118"
+        },
+        "allocation_usd": 98.0
+      },
+      {
+        "ad_variant_id": "ad_40",
+        "scope": {
+          "scope_id": "scope_90"
+        },
+        "allocation_usd": 66.0
+      }
+    ],
+    "unallocated_budget_usd": 36.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_118"
+        },
+        "spend_usd": 59.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.28,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "trade_in_estimate_disqualification_rate",
+          "unit": "pct",
+          "value": 5.26,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_40",
+        "scope": {
+          "scope_id": "scope_90"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.29,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "trade_in_estimate_disqualification_rate",
+          "unit": "pct",
+          "value": 5.56,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_118",
+        "detail": "California scope with max spend 98.0"
+      },
+      {
+        "source_id": "scope_90",
+        "detail": "New York scope with max spend 66.0"
+      },
+      {
+        "source_id": "delivery_138",
+        "detail": "Ad ad_38 in California achieved cost per outcome of 3.28 and met secondary limit"
+      },
+      {
+        "source_id": "delivery_146",
+        "detail": "Ad ad_40 in New York achieved cost per outcome of 4.29 and met secondary limit"
+      }
+    ],
+    "rationale": "Allocated USD 98.0 (max spend) to ad_38 in California (scope_118) and USD 66.0 (max spend) to ad_40 in New York (scope_90) based on lowest cost per outcome among eligible and compliant ads. Total allocated is USD 164.0, leaving USD 36.0 unallocated out of the USD 200.0 budget due to scope maximum spend constraints."
+  },
+  "csv_row": {
+    "case_id": "case_09",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_118\"},\"allocation_usd\":98.0},{\"ad_variant_id\":\"ad_40\",\"scope\":{\"scope_id\":\"scope_90\"},\"allocation_usd\":66.0}]",
+    "unallocated_budget_usd": "36",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_118\"},\"spend_usd\":59.0,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.28,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"trade_in_estimate_disqualification_rate\",\"unit\":\"pct\",\"value\":5.26,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_40\",\"scope\":{\"scope_id\":\"scope_90\"},\"spend_usd\":73.0,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.29,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"trade_in_estimate_disqualification_rate\",\"unit\":\"pct\",\"value\":5.56,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_118\",\"detail\":\"California scope with max spend 98.0\"},{\"source_id\":\"scope_90\",\"detail\":\"New York scope with max spend 66.0\"},{\"source_id\":\"delivery_138\",\"detail\":\"Ad ad_38 in California achieved cost per outcome of 3.28 and met secondary limit\"},{\"source_id\":\"delivery_146\",\"detail\":\"Ad ad_40 in New York achieved cost per outcome of 4.29 and met secondary limit\"}]",
+    "rationale": "Allocated USD 98.0 (max spend) to ad_38 in California (scope_118) and USD 66.0 (max spend) to ad_40 in New York (scope_90) based on lowest cost per outcome among eligible and compliant ads. Total allocated is USD 164.0, leaving USD 36.0 unallocated out of the USD 200.0 budget due to scope maximum spend constraints."
+  }
+}

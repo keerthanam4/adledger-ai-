@@ -1,0 +1,117 @@
+{
+  "case_id": "case_538",
+  "campaign_id": "campaign_04",
+  "request": {
+    "case_id": "case_538",
+    "campaign_id": "campaign_04",
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for confirmed free-gift claims? Explain which breakdown matters. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+    "as_of": "2026-12-12",
+    "decision_deadline": "2026-12-14",
+    "budget_usd": 135.0,
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "rejected_eligible_area_claim_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded cadbury.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "3 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "6 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_538",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_999"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_999"
+        },
+        "spend_usd": 533.84,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.18,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "pct",
+          "value": 3.51,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_999",
+        "detail": "Scope 999 is eligible with max spend USD 135.0."
+      },
+      {
+        "source_id": "scope_998",
+        "detail": "Scope 998 has max spend USD 0.0."
+      },
+      {
+        "source_id": "delivery_1835",
+        "detail": "Ad ad_23 on scope 999 achieved confirmed cost per outcome of USD 3.18 and 3.51% rejection rate."
+      }
+    ],
+    "rationale": "In case_538, scope_998 has a max spend of USD 0.0, while scope_999 is eligible with a max spend of USD 135.0. On scope_999, ad_23 is the most efficient compliant ad with a cost per confirmed outcome of USD 3.18 and a secondary rejection rate of 3.51% (meeting the <=8.0% limit). Allocate the full USD 135.0 budget to ad_23 on scope_999."
+  },
+  "csv_row": {
+    "case_id": "case_538",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_999\"},\"allocation_usd\":135.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_999\"},\"spend_usd\":533.84,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.18,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"pct\",\"value\":3.51,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_999\",\"detail\":\"Scope 999 is eligible with max spend USD 135.0.\"},{\"source_id\":\"scope_998\",\"detail\":\"Scope 998 has max spend USD 0.0.\"},{\"source_id\":\"delivery_1835\",\"detail\":\"Ad ad_23 on scope 999 achieved confirmed cost per outcome of USD 3.18 and 3.51% rejection rate.\"}]",
+    "rationale": "In case_538, scope_998 has a max spend of USD 0.0, while scope_999 is eligible with a max spend of USD 135.0. On scope_999, ad_23 is the most efficient compliant ad with a cost per confirmed outcome of USD 3.18 and a secondary rejection rate of 3.51% (meeting the <=8.0% limit). Allocate the full USD 135.0 budget to ad_23 on scope_999."
+  }
+}

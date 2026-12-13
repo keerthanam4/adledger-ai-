@@ -1,0 +1,140 @@
+{
+  "case_id": "case_568",
+  "campaign_id": "campaign_02",
+  "request": {
+    "case_id": "case_568",
+    "campaign_id": "campaign_02",
+    "question": "Can we commit the last $125 today? The client needs net fulfilled featured Apple units and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+    "as_of": "2026-12-16",
+    "decision_deadline": "2026-12-19",
+    "budget_usd": 125.0,
+    "objective": "max_confirmed_outcomes",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "late_gift_fulfillment_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 6.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded target.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "1 scopes, 1 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_568",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_627"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_627"
+        },
+        "spend_usd": 95.06,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 21,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "percent",
+          "value": 2.96,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_627"
+        },
+        "spend_usd": 95.06,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 12,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "percent",
+          "value": 3.54,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_627",
+        "detail": "Twin Cities scope with $125.0 max spend."
+      },
+      {
+        "source_id": "delivery_1270",
+        "detail": "Ad ad_09 has 21 confirmed outcomes (>10 required minimum) and 2.96% late gift fulfillment rate."
+      },
+      {
+        "source_id": "delivery_1271",
+        "detail": "Ad ad_11 has 12 confirmed outcomes and ad limit cap of $62.0."
+      }
+    ],
+    "rationale": "The client requires at least 10 confirmed outcomes before funding an option. Both ad_09 (21 confirmed outcomes) and ad_11 (12 confirmed outcomes) satisfy this threshold. However, ad_09 has superior outcomes per dollar (0.2209 vs 0.1262) and no ad limit capping it below the scope max, whereas ad_11 is capped at $62.0 by ad-limit_122. Funding ad_09 for the full $125.0 maximizes confirmed outcomes."
+  },
+  "csv_row": {
+    "case_id": "case_568",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_627\"},\"allocation_usd\":125.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_627\"},\"spend_usd\":95.06,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":21,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":2.96,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_627\"},\"spend_usd\":95.06,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":12,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":3.54,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_627\",\"detail\":\"Twin Cities scope with $125.0 max spend.\"},{\"source_id\":\"delivery_1270\",\"detail\":\"Ad ad_09 has 21 confirmed outcomes (>10 required minimum) and 2.96% late gift fulfillment rate.\"},{\"source_id\":\"delivery_1271\",\"detail\":\"Ad ad_11 has 12 confirmed outcomes and ad limit cap of $62.0.\"}]",
+    "rationale": "The client requires at least 10 confirmed outcomes before funding an option. Both ad_09 (21 confirmed outcomes) and ad_11 (12 confirmed outcomes) satisfy this threshold. However, ad_09 has superior outcomes per dollar (0.2209 vs 0.1262) and no ad limit capping it below the scope max, whereas ad_11 is capped at $62.0 by ad-limit_122. Funding ad_09 for the full $125.0 maximizes confirmed outcomes."
+  }
+}

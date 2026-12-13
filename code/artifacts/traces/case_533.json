@@ -1,0 +1,201 @@
+{
+  "case_id": "case_533",
+  "campaign_id": "campaign_09",
+  "request": {
+    "case_id": "case_533",
+    "campaign_id": "campaign_09",
+    "question": "How should we split $160 across the two approved markets for retained Fold8 switcher orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘would showing the exact workflow earlier change qualified orders?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+    "as_of": "2026-03-24",
+    "decision_deadline": "2026-03-27",
+    "budget_usd": 160.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_fold8_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded samsung.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 3 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_533",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1443"
+        },
+        "allocation_usd": 90.0
+      },
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1442"
+        },
+        "allocation_usd": 60.0
+      }
+    ],
+    "unallocated_budget_usd": 10.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1442"
+        },
+        "spend_usd": 1121.01,
+        "qualifying_outcomes": 242,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.63,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "pct",
+          "value": 5.56,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1443"
+        },
+        "spend_usd": 1121.01,
+        "qualifying_outcomes": 165,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.79,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "pct",
+          "value": 6.67,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_45",
+        "scope": {
+          "scope_id": "scope_1442"
+        },
+        "spend_usd": 1121.01,
+        "qualifying_outcomes": 330,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.4,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "pct",
+          "value": 15.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "element": "video_timeline",
+        "proposed_change": "Show exact migration workflow earlier in the timeline.",
+        "reference": "00:02–00:11",
+        "reason": "Test whether early workflow demonstration improves conversion efficiency without increasing return rates.",
+        "source_id": "scope_1442"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": null,
+        "arms": [
+          "Standard timeline",
+          "Earlier workflow display"
+        ],
+        "varied": "Timing of workflow demonstration in video creative",
+        "held_fixed": "Audience, placement, offer, and destination",
+        "decision_rule": "Awaiting test approval; do not let pending test proposal alter current rollout allocations today.",
+        "finding": null,
+        "status": "proposed",
+        "estimated_cost_usd": 40.0,
+        "available_for_test_usd": 310.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1442",
+        "detail": "California Stories scope allocation capped at USD 60 by ad-limit_606."
+      },
+      {
+        "source_id": "scope_1443",
+        "detail": "Texas Stories scope allocation capped at USD 90 by ad-limit_607."
+      },
+      {
+        "source_id": "secondary-report_2464",
+        "detail": "ad_45 failed the secondary return rate limit with 15.0% (> 10.0%)."
+      }
+    ],
+    "rationale": "Allocated $60 to ad_41 in California (scope_1442) and $90 to ad_42 in Texas (scope_1443) based on active ad spending limits ($60 and $90 respectively). Ad_45 was disqualified due to failing secondary return rate limits (15.0%). $10 remains unallocated due to strict scope/ad limits."
+  },
+  "csv_row": {
+    "case_id": "case_533",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1443\"},\"allocation_usd\":90.0},{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1442\"},\"allocation_usd\":60.0}]",
+    "unallocated_budget_usd": "10",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1442\"},\"spend_usd\":1121.01,\"qualifying_outcomes\":242,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.63,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"pct\",\"value\":5.56,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1443\"},\"spend_usd\":1121.01,\"qualifying_outcomes\":165,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.79,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"pct\",\"value\":6.67,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_45\",\"scope\":{\"scope_id\":\"scope_1442\"},\"spend_usd\":1121.01,\"qualifying_outcomes\":330,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.4,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"pct\",\"value\":15.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_41\",\"element\":\"video_timeline\",\"proposed_change\":\"Show exact migration workflow earlier in the timeline.\",\"reference\":\"00:02–00:11\",\"reason\":\"Test whether early workflow demonstration improves conversion efficiency without increasing return rates.\",\"source_id\":\"scope_1442\"}]",
+    "comparisons_json": "[{\"comparison_id\":null,\"arms\":[\"Standard timeline\",\"Earlier workflow display\"],\"varied\":\"Timing of workflow demonstration in video creative\",\"held_fixed\":\"Audience, placement, offer, and destination\",\"decision_rule\":\"Awaiting test approval; do not let pending test proposal alter current rollout allocations today.\",\"finding\":null,\"status\":\"proposed\",\"estimated_cost_usd\":40.0,\"available_for_test_usd\":310.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1442\",\"detail\":\"California Stories scope allocation capped at USD 60 by ad-limit_606.\"},{\"source_id\":\"scope_1443\",\"detail\":\"Texas Stories scope allocation capped at USD 90 by ad-limit_607.\"},{\"source_id\":\"secondary-report_2464\",\"detail\":\"ad_45 failed the secondary return rate limit with 15.0% (> 10.0%).\"}]",
+    "rationale": "Allocated $60 to ad_41 in California (scope_1442) and $90 to ad_42 in Texas (scope_1443) based on active ad spending limits ($60 and $90 respectively). Ad_45 was disqualified due to failing secondary return rate limits (15.0%). $10 remains unallocated due to strict scope/ad limits."
+  }
+}

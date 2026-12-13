@@ -1,0 +1,144 @@
+{
+  "case_id": "case_484",
+  "campaign_id": "campaign_14",
+  "request": {
+    "case_id": "case_484",
+    "campaign_id": "campaign_14",
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for eligible attributed first app opens? Explain which breakdown matters. Count one eligible first app open following a new install attributed to the ad.",
+    "as_of": "2026-09-18",
+    "decision_deadline": "2026-09-20",
+    "budget_usd": 140.0,
+    "objective": "cost_per_outcome",
+    "success_event": "eligible_attributed_first_app_open",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "install_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 5.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded draftkings.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "4 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "4 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_484",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_957"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_957"
+        },
+        "spend_usd": 796.86,
+        "qualifying_outcomes": 153,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.21,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "pct",
+          "value": 2.67,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_959"
+        },
+        "spend_usd": 796.86,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.38,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "pct",
+          "value": 3.07,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_957",
+        "detail": "Scope 957 is eligible with max spend 140.0 USD, ad_63 cost per outcome 5.21 USD."
+      },
+      {
+        "source_id": "scope_959",
+        "detail": "Scope 959 is eligible with max spend 140.0 USD, ad_64 cost per outcome 7.38 USD."
+      },
+      {
+        "source_id": "scope_958",
+        "detail": "Scope 958 is ineligible (eligible == 0)."
+      },
+      {
+        "source_id": "scope_960",
+        "detail": "Scope 960 is ineligible (eligible == 0)."
+      }
+    ],
+    "rationale": "Scopes 958 and 960 are ineligible (`eligible == 0`). Between the eligible mobile scopes, Scope 957 (ad_63) achieves a better cost per outcome ($5.21) than Scope 959 (ad_64 at $7.38). We allocate the full $140.0 budget to Scope 957."
+  },
+  "csv_row": {
+    "case_id": "case_484",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_957\"},\"allocation_usd\":140.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_957\"},\"spend_usd\":796.86,\"qualifying_outcomes\":153,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.21,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"pct\",\"value\":2.67,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_959\"},\"spend_usd\":796.86,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.38,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"pct\",\"value\":3.07,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_957\",\"detail\":\"Scope 957 is eligible with max spend 140.0 USD, ad_63 cost per outcome 5.21 USD.\"},{\"source_id\":\"scope_959\",\"detail\":\"Scope 959 is eligible with max spend 140.0 USD, ad_64 cost per outcome 7.38 USD.\"},{\"source_id\":\"scope_958\",\"detail\":\"Scope 958 is ineligible (eligible == 0).\"},{\"source_id\":\"scope_960\",\"detail\":\"Scope 960 is ineligible (eligible == 0).\"}]",
+    "rationale": "Scopes 958 and 960 are ineligible (`eligible == 0`). Between the eligible mobile scopes, Scope 957 (ad_63) achieves a better cost per outcome ($5.21) than Scope 959 (ad_64 at $7.38). We allocate the full $140.0 budget to Scope 957."
+  }
+}

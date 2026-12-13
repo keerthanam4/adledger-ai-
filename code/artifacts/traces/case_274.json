@@ -1,0 +1,140 @@
+{
+  "case_id": "case_274",
+  "campaign_id": "campaign_01",
+  "request": {
+    "case_id": "case_274",
+    "campaign_id": "campaign_01",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for verified eligible kit requests? Use delivery_2132 as the reference extract for this review. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+    "as_of": "2026-01-31",
+    "decision_deadline": "2026-02-03",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "kit_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 12.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded ikea.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "3 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "4 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "9 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_274",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_1202"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_1202"
+        },
+        "spend_usd": 504.15,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.3,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 9.09,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_1202"
+        },
+        "spend_usd": 504.15,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.4,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 9.23,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1202",
+        "detail": "New York City scope is eligible with max spend USD 120.0."
+      },
+      {
+        "source_id": "scope_1201",
+        "detail": "Scope ineligible (eligible == 0)."
+      },
+      {
+        "source_id": "delivery_2129",
+        "detail": "ad_01 achieves USD 6.30 cost per outcome, superior to ad_05's USD 8.40."
+      }
+    ],
+    "rationale": "Only scope_1202 is eligible. Within scope_1202, ad_01 achieves a cost per outcome of $6.30 compared to ad_05's $8.40, while satisfying the secondary rejection rate limit. Allocate the full budget of $120.0 to ad_01 in scope_1202."
+  },
+  "csv_row": {
+    "case_id": "case_274",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_1202\"},\"allocation_usd\":120.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_1202\"},\"spend_usd\":504.15,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.3,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":9.09,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_1202\"},\"spend_usd\":504.15,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.4,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":9.23,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1202\",\"detail\":\"New York City scope is eligible with max spend USD 120.0.\"},{\"source_id\":\"scope_1201\",\"detail\":\"Scope ineligible (eligible == 0).\"},{\"source_id\":\"delivery_2129\",\"detail\":\"ad_01 achieves USD 6.30 cost per outcome, superior to ad_05's USD 8.40.\"}]",
+    "rationale": "Only scope_1202 is eligible. Within scope_1202, ad_01 achieves a cost per outcome of $6.30 compared to ad_05's $8.40, while satisfying the secondary rejection rate limit. Allocate the full budget of $120.0 to ad_01 in scope_1202."
+  }
+}

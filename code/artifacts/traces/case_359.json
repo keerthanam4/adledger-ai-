@@ -1,0 +1,162 @@
+{
+  "case_id": "case_359",
+  "campaign_id": "campaign_25",
+  "request": {
+    "case_id": "case_359",
+    "campaign_id": "campaign_25",
+    "question": "Can we use Anker soundcore to set an engagement target for the next creative test? Which client spend still makes sense for retained Soundgear Clips orders? Use delivery_2203 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+    "as_of": "2026-07-18",
+    "decision_deadline": "2026-07-21",
+    "budget_usd": 150.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_soundgear_clips_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded jbl.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": true
+      },
+      "summary": "9 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_359",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1255"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1255"
+        },
+        "spend_usd": 779.13,
+        "qualifying_outcomes": 165,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.72,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percent",
+          "value": 8.33,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1255"
+        },
+        "spend_usd": 779.13,
+        "qualifying_outcomes": 121,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.44,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percent",
+          "value": 7.14,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "visual",
+        "proposed_change": "Incorporate a clean, extreme macro close-up shot highlighting the premium jewelry-inspired finish and ear placement of the earbuds",
+        "reference": "delivery_2203 / peer ad_122 extreme macro focus on the earbud",
+        "reason": "Leverages proven peer engagement and clear visual presentation of the product form factor",
+        "source_id": "delivery_2203"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1255",
+        "detail": "California Facebook feed scope, eligible with max spend 150 USD."
+      },
+      {
+        "source_id": "scope_1256",
+        "detail": "Florida Facebook feed scope, ineligible (eligible == 0)."
+      },
+      {
+        "source_id": "delivery_2200",
+        "detail": "Confirmed past performance for ad_117 in scope_1255 showing CPO of 4.72 USD and return rate of 8.33%."
+      },
+      {
+        "source_id": "delivery_2201",
+        "detail": "Confirmed past performance for ad_118 in scope_1255 showing CPO of 6.44 USD and return rate of 7.14%."
+      },
+      {
+        "source_id": "delivery_2203",
+        "detail": "Reference peer extract demonstrating strong engagement and order volume."
+      }
+    ],
+    "rationale": "Scope_1256 is ineligible, so all spend is directed to scope_1255. Between the compliant options in scope_1255, ad_117 is more efficient (CPO $4.72 vs $6.44) and meets the secondary return rate limit. We allocate the full $150 budget to ad_117. Anker soundcore peer data (delivery_2203) can inform engagement benchmarks, and macro product close-ups inspired by peer creative are recommended."
+  },
+  "csv_row": {
+    "case_id": "case_359",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1255\"},\"allocation_usd\":150.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1255\"},\"spend_usd\":779.13,\"qualifying_outcomes\":165,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.72,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"value\":8.33,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1255\"},\"spend_usd\":779.13,\"qualifying_outcomes\":121,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.44,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"value\":7.14,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"visual\",\"proposed_change\":\"Incorporate a clean, extreme macro close-up shot highlighting the premium jewelry-inspired finish and ear placement of the earbuds\",\"reference\":\"delivery_2203 / peer ad_122 extreme macro focus on the earbud\",\"reason\":\"Leverages proven peer engagement and clear visual presentation of the product form factor\",\"source_id\":\"delivery_2203\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1255\",\"detail\":\"California Facebook feed scope, eligible with max spend 150 USD.\"},{\"source_id\":\"scope_1256\",\"detail\":\"Florida Facebook feed scope, ineligible (eligible == 0).\"},{\"source_id\":\"delivery_2200\",\"detail\":\"Confirmed past performance for ad_117 in scope_1255 showing CPO of 4.72 USD and return rate of 8.33%.\"},{\"source_id\":\"delivery_2201\",\"detail\":\"Confirmed past performance for ad_118 in scope_1255 showing CPO of 6.44 USD and return rate of 7.14%.\"},{\"source_id\":\"delivery_2203\",\"detail\":\"Reference peer extract demonstrating strong engagement and order volume.\"}]",
+    "rationale": "Scope_1256 is ineligible, so all spend is directed to scope_1255. Between the compliant options in scope_1255, ad_117 is more efficient (CPO $4.72 vs $6.44) and meets the secondary return rate limit. We allocate the full $150 budget to ad_117. Anker soundcore peer data (delivery_2203) can inform engagement benchmarks, and macro product close-ups inspired by peer creative are recommended."
+  }
+}

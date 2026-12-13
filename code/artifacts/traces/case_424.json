@@ -1,0 +1,139 @@
+{
+  "case_id": "case_424",
+  "campaign_id": "campaign_10",
+  "request": {
+    "case_id": "case_424",
+    "campaign_id": "campaign_10",
+    "question": "The account team credits a single creative edit for the improvement in unique confirmed AI factory guide downloads. What can we claim and where could we repeat it? Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+    "as_of": "2026-08-22",
+    "decision_deadline": "2026-08-25",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "failed_guide_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded nvidia.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_424",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_157",
+        "scope": {
+          "scope_id": "scope_165"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_157",
+        "scope": {
+          "scope_id": "scope_165"
+        },
+        "spend_usd": 544.24,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.04,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "%",
+          "value": 7.07,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_157",
+        "element": "ad_copy",
+        "proposed_change": "Keep the opening line 'Start here if you are planning AI factory infrastructure.'",
+        "reference": "ad_157 copy",
+        "reason": "Demonstrated superior performance in cost per outcome compared to control ad_46.",
+        "source_id": "ab-test_424"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_424",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": "Added opening line to existing ad copy",
+        "held_fixed": "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend",
+        "finding": "Arm B (ad_157) achieved 108 qualifying outcomes at $5.04 per outcome versus Arm A (ad_46) at $10.47 per outcome, both meeting the secondary limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_424",
+        "detail": "A/B test comparing ad_46 (control) and ad_157 (treatment) in scope_165."
+      },
+      {
+        "source_id": "delivery_582",
+        "detail": "ad_157 achieved superior cost per outcome of $5.04."
+      }
+    ],
+    "rationale": "Allocated the full $120.00 budget to ad_157 in scope_165 based on its winning performance in the analyzed A/B test (ab-test_424)."
+  },
+  "csv_row": {
+    "case_id": "case_424",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_157\",\"scope\":{\"scope_id\":\"scope_165\"},\"allocation_usd\":120.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_157\",\"scope\":{\"scope_id\":\"scope_165\"},\"spend_usd\":544.24,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.04,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"%\",\"value\":7.07,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_157\",\"element\":\"ad_copy\",\"proposed_change\":\"Keep the opening line 'Start here if you are planning AI factory infrastructure.'\",\"reference\":\"ad_157 copy\",\"reason\":\"Demonstrated superior performance in cost per outcome compared to control ad_46.\",\"source_id\":\"ab-test_424\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_424\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":\"Added opening line to existing ad copy\",\"held_fixed\":\"Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend\",\"finding\":\"Arm B (ad_157) achieved 108 qualifying outcomes at $5.04 per outcome versus Arm A (ad_46) at $10.47 per outcome, both meeting the secondary limit.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_424\",\"detail\":\"A/B test comparing ad_46 (control) and ad_157 (treatment) in scope_165.\"},{\"source_id\":\"delivery_582\",\"detail\":\"ad_157 achieved superior cost per outcome of $5.04.\"}]",
+    "rationale": "Allocated the full $120.00 budget to ad_157 in scope_165 based on its winning performance in the analyzed A/B test (ab-test_424)."
+  }
+}

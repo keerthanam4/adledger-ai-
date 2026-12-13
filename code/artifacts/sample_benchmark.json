@@ -1,0 +1,1200 @@
+{
+  "total_samples_evaluated": 37,
+  "exact_alloc_matches": 35,
+  "funded_pair_matches": 37,
+  "unallocated_matches": 37,
+  "per_case": [
+    {
+      "case_id": "case_01",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_12",
+          "scope": {
+            "scope_id": "scope_110"
+          },
+          "allocation_usd": 55
+        },
+        {
+          "ad_variant_id": "ad_13",
+          "scope": {
+            "scope_id": "scope_29"
+          },
+          "allocation_usd": 110
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_12",
+          "scope": {
+            "scope_id": "scope_110"
+          },
+          "allocation_usd": 55.0
+        },
+        {
+          "ad_variant_id": "ad_13",
+          "scope": {
+            "scope_id": "scope_29"
+          },
+          "allocation_usd": 110.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_02",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_05",
+          "scope": {
+            "scope_id": "scope_54"
+          },
+          "allocation_usd": 77
+        },
+        {
+          "ad_variant_id": "ad_04",
+          "scope": {
+            "scope_id": "scope_40"
+          },
+          "allocation_usd": 77
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_05",
+          "scope": {
+            "scope_id": "scope_54"
+          },
+          "allocation_usd": 77.0
+        },
+        {
+          "ad_variant_id": "ad_04",
+          "scope": {
+            "scope_id": "scope_40"
+          },
+          "allocation_usd": 77.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_03",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_06",
+          "scope": {
+            "scope_id": "scope_76"
+          },
+          "allocation_usd": 73
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_06",
+          "scope": {
+            "scope_id": "scope_76"
+          },
+          "allocation_usd": 73.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_04",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_16",
+          "scope": {
+            "scope_id": "scope_69"
+          },
+          "allocation_usd": 81
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_16",
+          "scope": {
+            "scope_id": "scope_69"
+          },
+          "allocation_usd": 81.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_05",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_21",
+          "scope": {
+            "scope_id": "scope_117"
+          },
+          "allocation_usd": 87
+        },
+        {
+          "ad_variant_id": "ad_23",
+          "scope": {
+            "scope_id": "scope_88"
+          },
+          "allocation_usd": 74
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_21",
+          "scope": {
+            "scope_id": "scope_117"
+          },
+          "allocation_usd": 87.0
+        },
+        {
+          "ad_variant_id": "ad_23",
+          "scope": {
+            "scope_id": "scope_88"
+          },
+          "allocation_usd": 74.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_06",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_27",
+          "scope": {
+            "scope_id": "scope_02"
+          },
+          "allocation_usd": 74
+        },
+        {
+          "ad_variant_id": "ad_27",
+          "scope": {
+            "scope_id": "scope_104"
+          },
+          "allocation_usd": 86
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_27",
+          "scope": {
+            "scope_id": "scope_02"
+          },
+          "allocation_usd": 74.0
+        },
+        {
+          "ad_variant_id": "ad_27",
+          "scope": {
+            "scope_id": "scope_104"
+          },
+          "allocation_usd": 86.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_07",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_31",
+          "scope": {
+            "scope_id": "scope_92"
+          },
+          "allocation_usd": 65
+        },
+        {
+          "ad_variant_id": "ad_28",
+          "scope": {
+            "scope_id": "scope_48"
+          },
+          "allocation_usd": 78
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_28",
+          "scope": {
+            "scope_id": "scope_48"
+          },
+          "allocation_usd": 78.0
+        },
+        {
+          "ad_variant_id": "ad_31",
+          "scope": {
+            "scope_id": "scope_92"
+          },
+          "allocation_usd": 65.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_08",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_36",
+          "scope": {
+            "scope_id": "scope_119"
+          },
+          "allocation_usd": 82
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_36",
+          "scope": {
+            "scope_id": "scope_119"
+          },
+          "allocation_usd": 82.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_09",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_38",
+          "scope": {
+            "scope_id": "scope_118"
+          },
+          "allocation_usd": 98
+        },
+        {
+          "ad_variant_id": "ad_40",
+          "scope": {
+            "scope_id": "scope_90"
+          },
+          "allocation_usd": 66
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_38",
+          "scope": {
+            "scope_id": "scope_118"
+          },
+          "allocation_usd": 98.0
+        },
+        {
+          "ad_variant_id": "ad_40",
+          "scope": {
+            "scope_id": "scope_90"
+          },
+          "allocation_usd": 66.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_10",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_41",
+          "scope": {
+            "scope_id": "scope_42"
+          },
+          "allocation_usd": 103
+        },
+        {
+          "ad_variant_id": "ad_41",
+          "scope": {
+            "scope_id": "scope_36"
+          },
+          "allocation_usd": 74
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_41",
+          "scope": {
+            "scope_id": "scope_42"
+          },
+          "allocation_usd": 103.0
+        },
+        {
+          "ad_variant_id": "ad_41",
+          "scope": {
+            "scope_id": "scope_36"
+          },
+          "allocation_usd": 74.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_11",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_47",
+          "scope": {
+            "scope_id": "scope_17"
+          },
+          "allocation_usd": 78
+        },
+        {
+          "ad_variant_id": "ad_48",
+          "scope": {
+            "scope_id": "scope_96"
+          },
+          "allocation_usd": 66
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_47",
+          "scope": {
+            "scope_id": "scope_17"
+          },
+          "allocation_usd": 78.0
+        },
+        {
+          "ad_variant_id": "ad_48",
+          "scope": {
+            "scope_id": "scope_96"
+          },
+          "allocation_usd": 66.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_12",
+      "exact_alloc_match": false,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_53",
+          "scope": {
+            "scope_id": "scope_101"
+          },
+          "allocation_usd": 75
+        },
+        {
+          "ad_variant_id": "ad_53",
+          "scope": {
+            "scope_id": "scope_46"
+          },
+          "allocation_usd": 50
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_53",
+          "scope": {
+            "scope_id": "scope_46"
+          },
+          "allocation_usd": 89.0
+        },
+        {
+          "ad_variant_id": "ad_53",
+          "scope": {
+            "scope_id": "scope_101"
+          },
+          "allocation_usd": 36.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_13",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [],
+      "got_alloc": []
+    },
+    {
+      "case_id": "case_14",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_59",
+          "scope": {
+            "scope_id": "scope_57"
+          },
+          "allocation_usd": 69
+        },
+        {
+          "ad_variant_id": "ad_60",
+          "scope": {
+            "scope_id": "scope_14"
+          },
+          "allocation_usd": 88
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_60",
+          "scope": {
+            "scope_id": "scope_14"
+          },
+          "allocation_usd": 88.0
+        },
+        {
+          "ad_variant_id": "ad_59",
+          "scope": {
+            "scope_id": "scope_57"
+          },
+          "allocation_usd": 69.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_15",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_63",
+          "scope": {
+            "scope_id": "scope_99"
+          },
+          "allocation_usd": 70
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_63",
+          "scope": {
+            "scope_id": "scope_99"
+          },
+          "allocation_usd": 70.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_16",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_69",
+          "scope": {
+            "scope_id": "scope_93"
+          },
+          "allocation_usd": 30
+        },
+        {
+          "ad_variant_id": "ad_70",
+          "scope": {
+            "scope_id": "scope_121"
+          },
+          "allocation_usd": 89
+        },
+        {
+          "ad_variant_id": "ad_70",
+          "scope": {
+            "scope_id": "scope_93"
+          },
+          "allocation_usd": 45
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_69",
+          "scope": {
+            "scope_id": "scope_93"
+          },
+          "allocation_usd": 30.0
+        },
+        {
+          "ad_variant_id": "ad_70",
+          "scope": {
+            "scope_id": "scope_93"
+          },
+          "allocation_usd": 45.0
+        },
+        {
+          "ad_variant_id": "ad_70",
+          "scope": {
+            "scope_id": "scope_121"
+          },
+          "allocation_usd": 89.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_17",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_73",
+          "scope": {
+            "scope_id": "scope_114"
+          },
+          "allocation_usd": 69
+        },
+        {
+          "ad_variant_id": "ad_71",
+          "scope": {
+            "scope_id": "scope_63"
+          },
+          "allocation_usd": 59
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_73",
+          "scope": {
+            "scope_id": "scope_114"
+          },
+          "allocation_usd": 69.0
+        },
+        {
+          "ad_variant_id": "ad_71",
+          "scope": {
+            "scope_id": "scope_63"
+          },
+          "allocation_usd": 59.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_18",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_76",
+          "scope": {
+            "scope_id": "scope_12"
+          },
+          "allocation_usd": 78
+        },
+        {
+          "ad_variant_id": "ad_75",
+          "scope": {
+            "scope_id": "scope_122"
+          },
+          "allocation_usd": 68
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_75",
+          "scope": {
+            "scope_id": "scope_122"
+          },
+          "allocation_usd": 68.0
+        },
+        {
+          "ad_variant_id": "ad_76",
+          "scope": {
+            "scope_id": "scope_12"
+          },
+          "allocation_usd": 78.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_19",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_82",
+          "scope": {
+            "scope_id": "scope_74"
+          },
+          "allocation_usd": 81
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_82",
+          "scope": {
+            "scope_id": "scope_74"
+          },
+          "allocation_usd": 81.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_20",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_87",
+          "scope": {
+            "scope_id": "scope_34"
+          },
+          "allocation_usd": 94
+        },
+        {
+          "ad_variant_id": "ad_87",
+          "scope": {
+            "scope_id": "scope_09"
+          },
+          "allocation_usd": 74
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_87",
+          "scope": {
+            "scope_id": "scope_34"
+          },
+          "allocation_usd": 94.0
+        },
+        {
+          "ad_variant_id": "ad_87",
+          "scope": {
+            "scope_id": "scope_09"
+          },
+          "allocation_usd": 74.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_21",
+      "exact_alloc_match": false,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_92",
+          "scope": {
+            "scope_id": "scope_68"
+          },
+          "allocation_usd": 99
+        },
+        {
+          "ad_variant_id": "ad_94",
+          "scope": {
+            "scope_id": "scope_08"
+          },
+          "allocation_usd": 55
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_94",
+          "scope": {
+            "scope_id": "scope_08"
+          },
+          "allocation_usd": 71.0
+        },
+        {
+          "ad_variant_id": "ad_92",
+          "scope": {
+            "scope_id": "scope_68"
+          },
+          "allocation_usd": 83.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_22",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_99",
+          "scope": {
+            "scope_id": "scope_23"
+          },
+          "allocation_usd": 78
+        },
+        {
+          "ad_variant_id": "ad_100",
+          "scope": {
+            "scope_id": "scope_109"
+          },
+          "allocation_usd": 78
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_100",
+          "scope": {
+            "scope_id": "scope_109"
+          },
+          "allocation_usd": 78.0
+        },
+        {
+          "ad_variant_id": "ad_99",
+          "scope": {
+            "scope_id": "scope_23"
+          },
+          "allocation_usd": 78.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_23",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_103",
+          "scope": {
+            "scope_id": "scope_59"
+          },
+          "allocation_usd": 77
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_103",
+          "scope": {
+            "scope_id": "scope_59"
+          },
+          "allocation_usd": 77.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_24",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_107",
+          "scope": {
+            "scope_id": "scope_38"
+          },
+          "allocation_usd": 84
+        },
+        {
+          "ad_variant_id": "ad_108",
+          "scope": {
+            "scope_id": "scope_66"
+          },
+          "allocation_usd": 93
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_107",
+          "scope": {
+            "scope_id": "scope_38"
+          },
+          "allocation_usd": 84.0
+        },
+        {
+          "ad_variant_id": "ad_108",
+          "scope": {
+            "scope_id": "scope_66"
+          },
+          "allocation_usd": 93.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_25",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_113",
+          "scope": {
+            "scope_id": "scope_94"
+          },
+          "allocation_usd": 65
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_113",
+          "scope": {
+            "scope_id": "scope_94"
+          },
+          "allocation_usd": 65.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_26",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_120",
+          "scope": {
+            "scope_id": "scope_70"
+          },
+          "allocation_usd": 25
+        },
+        {
+          "ad_variant_id": "ad_120",
+          "scope": {
+            "scope_id": "scope_113"
+          },
+          "allocation_usd": 87
+        },
+        {
+          "ad_variant_id": "ad_117",
+          "scope": {
+            "scope_id": "scope_70"
+          },
+          "allocation_usd": 50
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_120",
+          "scope": {
+            "scope_id": "scope_70"
+          },
+          "allocation_usd": 25.0
+        },
+        {
+          "ad_variant_id": "ad_120",
+          "scope": {
+            "scope_id": "scope_113"
+          },
+          "allocation_usd": 87.0
+        },
+        {
+          "ad_variant_id": "ad_117",
+          "scope": {
+            "scope_id": "scope_70"
+          },
+          "allocation_usd": 50.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_27",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_124",
+          "scope": {
+            "scope_id": "scope_26"
+          },
+          "allocation_usd": 84
+        },
+        {
+          "ad_variant_id": "ad_123",
+          "scope": {
+            "scope_id": "scope_07"
+          },
+          "allocation_usd": 86
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_124",
+          "scope": {
+            "scope_id": "scope_26"
+          },
+          "allocation_usd": 84.0
+        },
+        {
+          "ad_variant_id": "ad_123",
+          "scope": {
+            "scope_id": "scope_07"
+          },
+          "allocation_usd": 86.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_28",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_127",
+          "scope": {
+            "scope_id": "scope_81"
+          },
+          "allocation_usd": 76
+        },
+        {
+          "ad_variant_id": "ad_128",
+          "scope": {
+            "scope_id": "scope_22"
+          },
+          "allocation_usd": 78
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_127",
+          "scope": {
+            "scope_id": "scope_81"
+          },
+          "allocation_usd": 76.0
+        },
+        {
+          "ad_variant_id": "ad_128",
+          "scope": {
+            "scope_id": "scope_22"
+          },
+          "allocation_usd": 78.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_29",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_132",
+          "scope": {
+            "scope_id": "scope_55"
+          },
+          "allocation_usd": 96
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_132",
+          "scope": {
+            "scope_id": "scope_55"
+          },
+          "allocation_usd": 96.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_30",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_135",
+          "scope": {
+            "scope_id": "scope_71"
+          },
+          "allocation_usd": 71
+        },
+        {
+          "ad_variant_id": "ad_137",
+          "scope": {
+            "scope_id": "scope_27"
+          },
+          "allocation_usd": 81
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_135",
+          "scope": {
+            "scope_id": "scope_71"
+          },
+          "allocation_usd": 71.0
+        },
+        {
+          "ad_variant_id": "ad_137",
+          "scope": {
+            "scope_id": "scope_27"
+          },
+          "allocation_usd": 81.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_31",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_139",
+          "scope": {
+            "scope_id": "scope_82"
+          },
+          "allocation_usd": 79
+        },
+        {
+          "ad_variant_id": "ad_139",
+          "scope": {
+            "scope_id": "scope_61"
+          },
+          "allocation_usd": 72
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_139",
+          "scope": {
+            "scope_id": "scope_82"
+          },
+          "allocation_usd": 79.0
+        },
+        {
+          "ad_variant_id": "ad_139",
+          "scope": {
+            "scope_id": "scope_61"
+          },
+          "allocation_usd": 72.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_32",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_102",
+          "scope": {
+            "scope_id": "scope_123"
+          },
+          "allocation_usd": 40
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_102",
+          "scope": {
+            "scope_id": "scope_123"
+          },
+          "allocation_usd": 40.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_33",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_85",
+          "scope": {
+            "scope_id": "scope_124"
+          },
+          "allocation_usd": 50
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_85",
+          "scope": {
+            "scope_id": "scope_124"
+          },
+          "allocation_usd": 50.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_34",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [],
+      "got_alloc": []
+    },
+    {
+      "case_id": "case_35",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_76",
+          "scope": {
+            "scope_id": "scope_126"
+          },
+          "allocation_usd": 50
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_76",
+          "scope": {
+            "scope_id": "scope_126"
+          },
+          "allocation_usd": 50.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_636",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_139",
+          "scope": {
+            "scope_id": "scope_327"
+          },
+          "allocation_usd": 90
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_139",
+          "scope": {
+            "scope_id": "scope_327"
+          },
+          "allocation_usd": 90.0
+        }
+      ]
+    },
+    {
+      "case_id": "case_637",
+      "exact_alloc_match": true,
+      "funded_pair_match": true,
+      "unallocated_match": true,
+      "expected_alloc": [
+        {
+          "ad_variant_id": "ad_139",
+          "scope": {
+            "scope_id": "scope_328"
+          },
+          "allocation_usd": 120
+        }
+      ],
+      "got_alloc": [
+        {
+          "ad_variant_id": "ad_139",
+          "scope": {
+            "scope_id": "scope_328"
+          },
+          "allocation_usd": 120.0
+        }
+      ]
+    }
+  ]
+}

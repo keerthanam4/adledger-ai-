@@ -1,0 +1,176 @@
+{
+  "case_id": "case_618",
+  "campaign_id": "campaign_09",
+  "request": {
+    "case_id": "case_618",
+    "campaign_id": "campaign_09",
+    "question": "How should we split $160 across the two approved markets for retained Fold8 switcher orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘would showing the exact workflow earlier change qualified orders?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+    "as_of": "2026-03-24",
+    "decision_deadline": "2026-03-27",
+    "budget_usd": 160.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_fold8_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded samsung.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 3 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_618",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1448"
+        },
+        "allocation_usd": 90.0
+      },
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1447"
+        },
+        "allocation_usd": 70.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1447"
+        },
+        "spend_usd": 1671.74,
+        "qualifying_outcomes": 308,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.43,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "percent",
+          "value": 5.56,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1448"
+        },
+        "spend_usd": 1671.74,
+        "qualifying_outcomes": 210,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.96,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "percent",
+          "value": 6.67,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "comparison_id": null,
+        "status": "proposed",
+        "arms": [
+          "Control: Standard workflow presentation",
+          "Treatment: Showing exact workflow earlier in creative"
+        ],
+        "varied": "Timing of workflow demonstration in video creative",
+        "held_fixed": "Targeting, platform, placement, and offer",
+        "decision_rule": "Test awaiting approval; do not alter current spend allocation until test results are verified.",
+        "estimated_cost_usd": 30.0,
+        "available_for_test_usd": 160.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1447",
+        "detail": "California scope with ad_41 achieving USD 5.43 CPO"
+      },
+      {
+        "source_id": "scope_1448",
+        "detail": "Texas scope with ad_42 achieving USD 7.96 CPO and ad-limit_615 max spend USD 90.0"
+      },
+      {
+        "source_id": "ad-limit_614",
+        "detail": "California current signed spend clearance max spend USD 95.0 for ad_41"
+      },
+      {
+        "source_id": "delivery_2459",
+        "detail": "Delivery record for ad_41 in California showing compliant 5.56% return rate"
+      },
+      {
+        "source_id": "delivery_2460",
+        "detail": "Delivery record for ad_42 in Texas showing compliant 6.67% return rate"
+      }
+    ],
+    "rationale": "Split the USD 160 budget across both approved markets. Funded Texas (scope_1448) up to its ad limit of USD 90.0 for ad_42 (USD 7.96 CPO, 6.67% return rate), and allocated the remaining USD 70.0 to California (scope_1447) for ad_41 (USD 5.43 CPO, 5.56% return rate), which stays within its USD 95.0 limit. The proposed creative test is awaiting approval and does not affect today's spend."
+  },
+  "csv_row": {
+    "case_id": "case_618",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1448\"},\"allocation_usd\":90.0},{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1447\"},\"allocation_usd\":70.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1447\"},\"spend_usd\":1671.74,\"qualifying_outcomes\":308,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.43,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":5.56,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1448\"},\"spend_usd\":1671.74,\"qualifying_outcomes\":210,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.96,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":6.67,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"comparison_id\":null,\"status\":\"proposed\",\"arms\":[\"Control: Standard workflow presentation\",\"Treatment: Showing exact workflow earlier in creative\"],\"varied\":\"Timing of workflow demonstration in video creative\",\"held_fixed\":\"Targeting, platform, placement, and offer\",\"decision_rule\":\"Test awaiting approval; do not alter current spend allocation until test results are verified.\",\"estimated_cost_usd\":30.0,\"available_for_test_usd\":160.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1447\",\"detail\":\"California scope with ad_41 achieving USD 5.43 CPO\"},{\"source_id\":\"scope_1448\",\"detail\":\"Texas scope with ad_42 achieving USD 7.96 CPO and ad-limit_615 max spend USD 90.0\"},{\"source_id\":\"ad-limit_614\",\"detail\":\"California current signed spend clearance max spend USD 95.0 for ad_41\"},{\"source_id\":\"delivery_2459\",\"detail\":\"Delivery record for ad_41 in California showing compliant 5.56% return rate\"},{\"source_id\":\"delivery_2460\",\"detail\":\"Delivery record for ad_42 in Texas showing compliant 6.67% return rate\"}]",
+    "rationale": "Split the USD 160 budget across both approved markets. Funded Texas (scope_1448) up to its ad limit of USD 90.0 for ad_42 (USD 7.96 CPO, 6.67% return rate), and allocated the remaining USD 70.0 to California (scope_1447) for ad_41 (USD 5.43 CPO, 5.56% return rate), which stays within its USD 95.0 limit. The proposed creative test is awaiting approval and does not affect today's spend."
+  }
+}

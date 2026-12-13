@@ -1,0 +1,140 @@
+{
+  "case_id": "case_554",
+  "campaign_id": "campaign_24",
+  "request": {
+    "case_id": "case_554",
+    "campaign_id": "campaign_24",
+    "question": "The client asks why starter projects created and the final result disagree. Where should the next $145 go? Count one first published project per builder after its URL and prescribed workflow are verified.",
+    "as_of": "2026-02-06",
+    "decision_deadline": "2026-02-09",
+    "budget_usd": 145.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "post_publish_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded lovable.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_554",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_617"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_617"
+        },
+        "spend_usd": 689.76,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.79,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "unit": "pct",
+          "value": 7.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_617"
+        },
+        "spend_usd": 689.76,
+        "qualifying_outcomes": 96,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.18,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "unit": "pct",
+          "value": 7.29,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_617",
+        "detail": "Eligible scope in US / Northeast on Instagram feed."
+      },
+      {
+        "source_id": "delivery_1255",
+        "detail": "Ad ad_114 achieved cost per verified outcome of $4.79 with 7.0% verification failure rate."
+      },
+      {
+        "source_id": "delivery_1254",
+        "detail": "Ad ad_113 achieved cost per verified outcome of $7.18 with 7.29% verification failure rate."
+      }
+    ],
+    "rationale": "For case_554, scope_617 is eligible. Ad ad_114 offers the superior cost per outcome ($4.79 vs $7.18) and meets the secondary threshold of <= 10.0%. Allocate the full $145.0 budget to ad_114."
+  },
+  "csv_row": {
+    "case_id": "case_554",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_617\"},\"allocation_usd\":145.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_617\"},\"spend_usd\":689.76,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.79,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"pct\",\"value\":7.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_617\"},\"spend_usd\":689.76,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.18,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"pct\",\"value\":7.29,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_617\",\"detail\":\"Eligible scope in US / Northeast on Instagram feed.\"},{\"source_id\":\"delivery_1255\",\"detail\":\"Ad ad_114 achieved cost per verified outcome of $4.79 with 7.0% verification failure rate.\"},{\"source_id\":\"delivery_1254\",\"detail\":\"Ad ad_113 achieved cost per verified outcome of $7.18 with 7.29% verification failure rate.\"}]",
+    "rationale": "For case_554, scope_617 is eligible. Ad ad_114 offers the superior cost per outcome ($4.79 vs $7.18) and meets the secondary threshold of <= 10.0%. Allocate the full $145.0 budget to ad_114."
+  }
+}

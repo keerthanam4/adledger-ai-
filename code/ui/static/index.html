@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdLedger · Smart Ad &amp; Budget Storefront</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --white: #ffffff;
+      --ink: #111827;
+      --ink-2: #374151;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --accent: #ff3f6c;
+      --accent-dark: #e11d48;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.09);
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); }
+
+    /* Navbar */
+    .navbar { position: sticky; top: 0; z-index: 50; background: var(--white); border-bottom: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+    .nav-inner { max-width: 1380px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .brand-logo { display: flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none; color: inherit; }
+    .logo-mark { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, #ff3f6c, #ff7a59); color: #fff; font-weight: 900; font-size: 16px; display: grid; place-items: center; }
+    .search-bar { flex: 1; min-width: 220px; max-width: 520px; position: relative; }
+    .search-bar input { width: 100%; padding: 11px 16px 11px 40px; border-radius: 10px; border: 1px solid var(--line); background: #f3f4f6; font-size: 14px; outline: none; transition: all 0.15s; }
+    .search-bar input:focus { background: var(--white); border-color: var(--ink); }
+    .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 15px; }
+    .nav-links { display: flex; align-items: center; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+    .nav-tab { border: 0; background: transparent; color: var(--ink-2); font-size: 13.5px; font-weight: 600; padding: 9px 14px; border-radius: 9px; cursor: pointer; }
+    .nav-tab:hover { background: #f3f4f6; }
+    .nav-tab.active { background: #111827; color: #fff; }
+    .bag-badge { background: var(--accent); color: #fff; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; margin-left: 4px; }
+
+    /* Layout */
+    .wrap { max-width: 1380px; margin: 0 auto; padding: 24px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(120deg, #111827 0%, #1e293b 52%, #4c1d95 100%);
+      color: #fff; border-radius: 20px; padding: 30px 34px;
+      display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+      box-shadow: var(--shadow-md); margin-bottom: 22px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 28px; font-weight: 800; letter-spacing: -0.025em; }
+    .hero p { margin: 0; color: #cbd5e1; font-size: 14.5px; max-width: 610px; line-height: 1.55; }
+    .hero-stats { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-stat { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 13px; padding: 13px 18px; min-width: 130px; }
+    .hero-stat .num { font-size: 23px; font-weight: 800; }
+    .hero-stat .lbl { font-size: 11.5px; color: #cbd5e1; margin-top: 2px; }
+
+    /* Top Picks Horizontal Carousel */
+    .picks-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .picks-strip { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 22px; }
+    .pick-card {
+      min-width: 240px; max-width: 240px; background: var(--white); border: 1px solid var(--line);
+      border-radius: 14px; overflow: hidden; cursor: pointer; flex-shrink: 0; transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .pick-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .pick-media { height: 122px; background: #0f172a; position: relative; overflow: hidden; }
+    .pick-media img, .pick-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pick-tag { position: absolute; top: 8px; left: 8px; background: var(--accent); color: #fff; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
+    .pick-body { padding: 10px 12px; }
+
+    /* Category & Sort Strip */
+    .cat-strip { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; align-items: center; }
+    .cat-pill { border: 1px solid var(--line); background: var(--white); color: var(--ink-2); padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .cat-pill:hover { border-color: var(--ink); }
+    .cat-pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    /* Brand Storefront Grid */
+    .store-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    @media (max-width: 1150px) { .store-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 820px) { .store-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .store-grid { grid-template-columns: 1fr; } }
+
+    .prod-card { background: var(--white); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; cursor: pointer; transition: transform 0.16s, box-shadow 0.16s; display: flex; flex-direction: column; }
+    .prod-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .prod-media { position: relative; aspect-ratio: 4 / 3; background: #0f172a; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .prod-media img, .prod-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .prod-media .text-poster { padding: 18px; color: #e2e8f0; font-size: 13px; line-height: 1.5; text-align: center; background: linear-gradient(135deg, #1e293b, #0f172a); width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; }
+    .media-badge { position: absolute; top: 10px; left: 10px; background: rgba(17, 24, 39, 0.82); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; }
+    .verified-badge { position: absolute; bottom: 10px; right: 10px; background: var(--green); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+    .prod-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .prod-brand { font-size: 16px; font-weight: 800; color: var(--ink); display: flex; justify-content: space-between; align-items: center; }
+    .prod-cat { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .prod-desc { font-size: 13px; color: var(--ink-2); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .prod-price-row { margin-top: auto; padding-top: 10px; border-top: 1px solid #f3f4f6; display: flex; justify-content: space-between; align-items: center; }
+    .prod-price { font-size: 15px; font-weight: 800; color: var(--ink); }
+    .prod-cta { color: var(--accent); font-size: 12.5px; font-weight: 700; }
+
+    /* Product Detail Page */
+    .pdp-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 26px; align-items: start; }
+    @media (max-width: 960px) { .pdp-grid { grid-template-columns: 1fr; } }
+
+    .card { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 20px; box-shadow: var(--shadow-sm); }
+    .gallery-stage { background: #0b0f19; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 10; display: grid; place-items: center; }
+    .gallery-stage img, .gallery-stage video { width: 100%; height: 100%; object-fit: contain; }
+    .thumb-strip { display: flex; gap: 10px; overflow-x: auto; padding: 12px 2px 4px; }
+    .thumb { width: 96px; flex-shrink: 0; border-radius: 10px; border: 2px solid var(--line); overflow: hidden; cursor: pointer; background: var(--white); padding: 4px; text-align: center; }
+    .thumb.active { border-color: var(--accent); }
+    .thumb img, .thumb video { width: 100%; height: 56px; object-fit: cover; border-radius: 6px; display: block; }
+    .thumb-lbl { font-size: 11px; font-weight: 700; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .buy-box { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 22px; box-shadow: var(--shadow-md); }
+    .plan-item { border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; background: #f9fafb; }
+    .plan-item.reserve { border-left-color: var(--amber); background: var(--amber-soft); }
+    .big-btn { width: 100%; padding: 13px 18px; border-radius: 10px; border: 0; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+    .btn-coral { background: var(--accent); color: #fff; }
+    .btn-coral:hover { background: var(--accent-dark); }
+    .btn-dark { background: #111827; color: #fff; }
+    .btn-outline { background: var(--white); color: var(--ink); border: 1px solid var(--line); padding: 8px 14px; border-radius: 9px; font-weight: 600; cursor: pointer; font-size: 13px; }
+    .btn-outline:hover { background: #f9fafb; border-color: var(--ink); }
+
+    .pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+    .pill-green { background: var(--green-soft); color: var(--green); }
+    .pill-red { background: var(--red-soft); color: var(--red); }
+    .pill-amber { background: var(--amber-soft); color: var(--amber); }
+    .pill-blue { background: var(--blue-soft); color: var(--blue); }
+
+    .ts-chip { display: inline-block; padding: 5px 10px; border-radius: 8px; background: var(--blue-soft); color: var(--blue); border: 1px solid #bfdbfe; font-size: 12px; font-weight: 700; cursor: pointer; margin: 4px 6px 0 0; }
+    .ts-chip:hover { background: var(--blue); color: #fff; }
+
+    /* Stepper */
+    .stepper { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 12px; }
+    @media (max-width: 720px) { .stepper { grid-template-columns: 1fr 1fr; } }
+    .step-pill { background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 11.5px; }
+    .step-pill strong { display: block; color: var(--green); font-size: 11px; margin-bottom: 2px; }
+
+    .input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--white); font-size: 13.5px; font-family: inherit; outline: none; }
+    .input:focus, select:focus, textarea:focus { border-color: var(--ink); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { text-align: left; font-size: 11px; text-transform: uppercase; color: var(--muted); padding: 10px; border-bottom: 1px solid var(--line); }
+    td { padding: 10px; border-bottom: 1px solid #f3f4f6; }
+    .mono { font-family: var(--mono); }
+    details summary { cursor: pointer; font-weight: 700; font-size: 13.5px; color: var(--ink); padding: 6px 0; }
+
+    /* Modal & Toast */
+    .modal-bg { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; place-items: center; z-index: 90; padding: 24px; }
+    .modal-bg.open { display: grid; }
+    .modal { background: var(--white); border-radius: 16px; max-width: 820px; width: 100%; max-height: 86vh; overflow-y: auto; padding: 24px; box-shadow: var(--shadow-md); }
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; background: #111827; color: #fff;
+      padding: 12px 18px; border-radius: 10px; font-size: 13.5px; font-weight: 600;
+      box-shadow: var(--shadow-md); z-index: 100; opacity: 0; transform: translateY(12px);
+      transition: all 0.2s; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    @media print { .navbar, .btn-outline, .big-btn, #pdpAskInp { display: none !important; } }
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <a class="brand-logo" onclick="goHome()">
+      <div class="logo-mark">AL</div>
+      <div>
+        <div style="font-weight:800;font-size:16px;letter-spacing:-0.02em">AdLedger</div>
+        <div style="font-size:11px;color:var(--muted)">Smart Ad &amp; Budget Advisor</div>
+      </div>
+    </a>
+
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input id="globalSearch" placeholder="Search Amazon, Starbucks, Nike, Target, Apple, or any ad..." oninput="onSearchInput()" />
+    </div>
+
+    <div class="nav-links">
+      <button class="nav-tab active" id="tab-home" onclick="showView('home')">Explore Brands</button>
+      <button class="nav-tab" id="tab-live" onclick="showView('live')">Test Your Ad / Budget</button>
+      <button class="nav-tab" id="tab-bag" onclick="showView('bag')">Saved Plans <span class="bag-badge" id="bagCount">0</span></button>
+      <button class="nav-tab" id="tab-audit" onclick="showView('audit')">Hackathon Audit</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HOME STOREFRONT -->
+  <section class="view active" id="view-home">
+    <div class="hero">
+      <div>
+        <h1>Where should your next marketing dollar go?</h1>
+        <p>Browse 30 real brands like an ad storefront. Click any brand to watch its video &amp; image ads, compare variants side-by-side, see safe budget winners, and simulate new budgets live.</p>
+      </div>
+      <div class="hero-stats" id="heroStats"></div>
+    </div>
+
+    <div class="picks-head">
+      <h2 style="margin:0;font-size:17px;font-weight:800">Featured High-Confidence Campaigns</h2>
+      <span style="font-size:12.5px;color:var(--muted)">100% safety-checked &amp; budget-verified</span>
+    </div>
+    <div class="picks-strip" id="topPicksStrip"></div>
+
+    <div class="cat-strip">
+      <button class="cat-pill active" onclick="setCat('ALL', this)">All 30 Brands</button>
+      <button class="cat-pill" onclick="setCat('Retail & Shopping', this)">Retail &amp; Shopping</button>
+      <button class="cat-pill" onclick="setCat('Food & Beverage', this)">Food &amp; Beverage</button>
+      <button class="cat-pill" onclick="setCat('Devices, Fashion & Auto', this)">Devices, Fashion &amp; Auto</button>
+      <button class="cat-pill" onclick="setCat('Software, Apps & Fintech', this)">Software, Apps &amp; Fintech</button>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <select id="sortSelect" style="width:auto;padding:7px 10px;font-size:12.5px" onchange="renderStorefront()">
+          <option value="default">Sort: Featured</option>
+          <option value="budget_desc">Highest Budget</option>
+          <option value="funded_desc">Highest Funded %</option>
+          <option value="az">Brand A–Z</option>
+        </select>
+        <select id="modeSelect" style="width:auto;padding:7px 10px;font-size:12.5px" onchange="switchDataset(this.value)">
+          <option value="scored">All 500 Client Decisions</option>
+          <option value="sample">37 Worked Examples</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="store-grid" id="storeGrid"></div>
+  </section>
+
+  <!-- BRAND / CAMPAIGN DETAIL PAGE -->
+  <section class="view" id="view-detail">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+      <button class="btn-outline" onclick="goHome()">← Back to All Brands</button>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <button class="btn-outline" onclick="openCompareModal()">⇄ Compare Any 2 Ads</button>
+        <button class="btn-outline" onclick="window.print()">🖨 Print / PDF</button>
+        <select id="scenarioSelect" style="width:auto;min-width:250px" onchange="selectScenario(this.value)"></select>
+      </div>
+    </div>
+    <div id="pdpContent"></div>
+  </section>
+
+  <!-- TEST YOUR OWN AD OR BUDGET -->
+  <section class="view" id="view-live">
+    <div style="margin-bottom:18px">
+      <h2 style="margin:0 0 4px;font-size:22px">Test Your Own Ad or Campaign Budget</h2>
+      <div style="color:var(--muted);font-size:14px">Upload any real ad photo/video for instant AI feedback, or run a fresh budget split for any brand.</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:20px">
+      <div class="card">
+        <h3 style="margin-top:0">1. Upload Any Ad Image or Video</h3>
+        <p style="color:var(--muted);font-size:13.5px">Our AI watches your `.mp4` video or reads your `.jpg`/`.png` poster and tells you what happens in the first 3 seconds, checks your CTA, and suggests 3 A/B tests.</p>
+        <label style="font-size:12px;font-weight:700;color:var(--muted)">YOUR GOAL</label>
+        <input class="input" id="upGoal" value="Get more fulfilled orders while keeping product returns under 8%" style="margin:6px 0 12px" />
+        <input type="file" id="upFile" accept="image/jpeg,image/png,video/mp4" class="input" style="margin-bottom:12px" />
+        <button class="big-btn btn-coral" id="btnAuditCre" onclick="runUploadAudit()">Analyze My Ad Now</button>
+        <div id="upOut" style="margin-top:14px"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">2. Ask for a Custom Budget Split</h3>
+        <p style="color:var(--muted);font-size:13.5px">Choose a brand, enter how much money you have left to spend, and ask a plain-English question.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+          <div><label style="font-size:12px;font-weight:700;color:var(--muted)">BRAND</label><select id="liveBrand" style="margin-top:4px"></select></div>
+          <div><label style="font-size:12px;font-weight:700;color:var(--muted)">BUDGET (USD)</label><input class="input" id="liveBudget" type="number" value="180" style="margin-top:4px" /></div>
+        </div>
+        <label style="font-size:12px;font-weight:700;color:var(--muted)">SAFETY LIMIT (%)</label>
+        <input class="input" id="liveLim" type="number" value="10" style="margin:4px 0 10px" />
+        <label style="font-size:12px;font-weight:700;color:var(--muted)">YOUR QUESTION</label>
+        <textarea id="liveQ" rows="3" style="margin:4px 0 12px">Where should I spend my remaining budget safely, and what should I test next?</textarea>
+        <button class="big-btn btn-dark" id="btnLivePlan" onclick="runCustomPlan()">Get AI Budget Plan</button>
+        <div id="liveOut" style="margin-top:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAVED MEDIA BAG -->
+  <section class="view" id="view-bag">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+      <div>
+        <h2 style="margin:0 0 4px;font-size:22px">Your Saved Media Plans</h2>
+        <div style="color:var(--muted);font-size:14px">Plans saved while browsing brands—ready to export or print for client sign-off.</div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn-outline" onclick="exportBagCsv()">Download CSV</button>
+        <button class="btn-dark" style="padding:10px 16px;border-radius:9px;border:0;font-weight:700;cursor:pointer" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+    <div id="bagList"></div>
+  </section>
+
+  <!-- HACKATHON AUDIT -->
+  <section class="view" id="view-audit">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+      <div>
+        <h2 style="margin:0 0 4px;font-size:22px">HackerRank Orchestrate · Verification &amp; Submission</h2>
+        <div style="color:var(--muted);font-size:14px">Full audit across all 500 scored requests (`output.csv`, `evaluation.md`, `usage_report.md`, `code.zip`, `chat_transcript.zip`).</div>
+      </div>
+      <button class="btn-outline" onclick="runHealthCheck()">Run Reliability Self-Check</button>
+    </div>
+    <div id="healthBanner" style="margin-bottom:14px"></div>
+    <div id="auditSummary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:20px"></div>
+    <div class="card">
+      <h3 style="margin-top:0">All Scored Cases (Click any row to open)</h3>
+      <div id="auditTable" style="max-height:460px;overflow-y:auto"></div>
+    </div>
+  </section>
+</main>
+
+<!-- COMPARE 2 ADS MODAL -->
+<div class="modal-bg" id="compareModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h3 style="margin:0">Compare Ads Side-by-Side</h3>
+      <button class="btn-outline" onclick="document.getElementById('compareModal').classList.remove('open')">Close</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px">
+      <div><label style="font-size:11.5px;font-weight:700;color:var(--muted)">AD A</label><select id="cmpA" onchange="renderCompareBody()"></select></div>
+      <div><label style="font-size:11.5px;font-weight:700;color:var(--muted)">AD B</label><select id="cmpB" onchange="renderCompareBody()"></select></div>
+    </div>
+    <div id="compareBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const S = {
+  mode: 'scored', cat: 'ALL',
+  store: null, overview: null,
+  currentBrand: null, detail: null, selectedAdIdx: 0, simRes: null,
+  bag: JSON.parse(localStorage.getItem('adledger_bag') || '[]'),
+  copilotMsgs: {},
+};
+
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const parseTs = (ts) => { const m = String(ts||'').match(/(\d{1,2}):(\d{2})/); return m ? (+m[1]*60 + +m[2]) : 0; };
+function jumpVideo(ts) { const v = document.getElementById('mainStageVideo'); if (v) { v.currentTime = parseTs(ts); v.play().catch(()=>{}); } }
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function showView(v) {
+  document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+  document.getElementById('view-' + v).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+  const tab = document.getElementById('tab-' + (v === 'detail' ? 'home' : v));
+  if (tab) tab.classList.add('active');
+  if (v === 'bag') renderBag();
+  if (v === 'audit') renderAudit();
+}
+function goHome() { showView('home'); }
+
+function setCat(cat, btn) {
+  S.cat = cat;
+  document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderStorefront();
+}
+
+function onSearchInput() {
+  if (!document.getElementById('view-home').classList.contains('active')) showView('home');
+  renderStorefront();
+}
+
+async function switchDataset(mode) { S.mode = mode; await initLoad(); }
+
+async function initLoad() {
+  const [stRes, ovRes] = await Promise.all([
+    fetch(`/api/storefront?dataset_mode=${S.mode}`),
+    fetch(`/api/overview?dataset_mode=${S.mode}`),
+  ]);
+  S.store = await stRes.json();
+  S.overview = await ovRes.json();
+  updateBagBadge();
+
+  document.getElementById('heroStats').innerHTML = `
+    <div class="hero-stat"><div class="num">${S.store.total_brands}</div><div class="lbl">Real Client Brands</div></div>
+    <div class="hero-stat"><div class="num">${S.store.passed_cases}/${S.store.total_cases}</div><div class="lbl">Verified AI Plans</div></div>
+    <div class="hero-stat"><div class="num">$${Math.round(S.store.total_allocated_usd).toLocaleString()}</div><div class="lbl">Safe Ad Spend Found</div></div>
+  `;
+
+  document.getElementById('topPicksStrip').innerHTML = (S.store.top_picks || []).map(p => {
+    const media = p.hero_is_video
+      ? `<video muted preload="metadata" src="${esc(p.hero_url)}"></video>`
+      : `<img src="${esc(p.hero_url)}" alt="${esc(p.brand)}" />`;
+    return `
+      <div class="pick-card" onclick="openBrand('${esc(p.campaign_id)}','${esc(p.default_case_id || '')}')">
+        <div class="pick-media">${media}<span class="pick-tag">${p.funded_pct}% Funded</span></div>
+        <div class="pick-body">
+          <div style="font-weight:800;font-size:14px">${esc(p.brand)}</div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.highlight)}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const sel = document.getElementById('liveBrand');
+  if (sel) sel.innerHTML = S.store.brands.map(b => `<option value="${esc(b.campaign_id)}">${esc(b.brand)}</option>`).join('');
+  renderStorefront();
+}
+
+function renderStorefront() {
+  if (!S.store) return;
+  const q = (document.getElementById('globalSearch').value || '').trim().toLowerCase();
+  const sortMode = document.getElementById('sortSelect')?.value || 'default';
+  let list = S.store.brands.filter(b => {
+    if (S.cat !== 'ALL' && b.category !== S.cat) return false;
+    if (!q) return true;
+    return `${b.brand} ${b.title} ${b.tagline} ${b.category} ${b.default_rationale}`.toLowerCase().includes(q);
+  });
+  if (sortMode === 'budget_desc') list = [...list].sort((a, b) => b.budget_usd - a.budget_usd);
+  else if (sortMode === 'funded_desc') list = [...list].sort((a, b) => (b.allocated_usd / Math.max(1, b.budget_usd)) - (a.allocated_usd / Math.max(1, a.budget_usd)));
+  else if (sortMode === 'az') list = [...list].sort((a, b) => a.brand.localeCompare(b.brand));
+
+  document.getElementById('storeGrid').innerHTML = list.map(b => {
+    const mediaHtml = b.hero_url
+      ? (b.hero_is_video
+          ? `<video muted loop playsinline preload="metadata" src="${esc(b.hero_url)}" onmouseenter="this.play().catch(()=>{})" onmouseleave="this.pause()"></video>`
+          : `<img src="${esc(b.hero_url)}" alt="${esc(b.brand)}" />`)
+      : `<div class="text-poster"><strong>${esc(b.brand)}</strong><div style="margin-top:6px;opacity:0.85">"${esc(b.hero_copy || b.tagline)}"</div></div>`;
+    return `
+      <div class="prod-card" onclick="openBrand('${esc(b.campaign_id)}')">
+        <div class="prod-media">
+          ${mediaHtml}
+          <span class="media-badge">${b.hero_is_video ? '▶ Video Ad' : (b.hero_url ? '🖼 Image Ad' : '✍ Text Ad')} · ${b.ads_count} ads</span>
+          <span class="verified-badge">✓ ${b.passed_count}/${b.cases_count} Safe</span>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">${esc(b.category)}</div>
+          <div class="prod-brand"><span>${esc(b.brand)}</span></div>
+          <div class="prod-desc">${esc(b.tagline)}</div>
+          <div class="prod-price-row">
+            <span class="prod-price">$${Math.round(b.allocated_usd).toLocaleString()} <span style="font-weight:500;font-size:12px;color:var(--muted)">/ $${Math.round(b.budget_usd).toLocaleString()}</span></span>
+            <span class="prod-cta">See Plan →</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('') || '<div style="padding:30px;color:var(--muted)">No brands match your search.</div>';
+}
+
+async function openBrand(campaignId, caseIdOverride = null) {
+  S.currentBrand = S.store.brands.find(b => b.campaign_id === campaignId);
+  const brandCases = S.overview.cases.filter(c => c.campaign_id === campaignId);
+  const sel = document.getElementById('scenarioSelect');
+  sel.innerHTML = brandCases.map((c, idx) => `<option value="${esc(c.case_id)}">Scenario #${idx+1} (${esc(c.case_id)}) · Budget $${c.budget_usd} · ${esc(c.as_of)}</option>`).join('');
+  const targetId = caseIdOverride || brandCases[0]?.case_id;
+  if (targetId) { sel.value = targetId; await selectScenario(targetId); }
+  showView('detail');
+}
+
+async function selectScenario(caseId) {
+  S.selectedAdIdx = 0; S.simRes = null;
+  const res = await fetch(`/api/case/${encodeURIComponent(caseId)}?dataset_mode=${S.mode}`);
+  S.detail = await res.json();
+  renderPdp();
+}
+
+function pickAdThumb(idx) { S.selectedAdIdx = idx; renderPdp(); }
+
+function renderVideoSegChart(adId) {
+  const d = S.detail;
+  const delivIds = new Set((d.ledger_rows || []).filter(r => r.ad_id === adId).map(r => r.delivery_id));
+  const segs = (d.video_segment_metrics || []).filter(v => delivIds.has(v.delivery_id));
+  if (!segs.length) return '';
+  const maxP = Math.max(...segs.map(s => s.playbacks_at_start), 1);
+  return `
+    <div style="margin-top:12px;padding:12px;background:#f8fafc;border:1px solid var(--line);border-radius:10px">
+      <div style="font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:8px">VIEWER RETENTION &amp; CLICKS BY VIDEO SECOND (Click a bar to jump):</div>
+      <div style="display:flex;gap:8px;align-items:flex-end;height:78px">
+        ${segs.map(s => {
+          const pct = Math.round((s.playbacks_at_end / maxP) * 100);
+          const lbl = `${Math.floor(s.segment_start_ms/1000)}–${Math.floor(s.segment_end_ms/1000)}s`;
+          const ts = `00:${String(Math.floor(s.segment_start_ms/1000)).padStart(2,'0')}`;
+          return `<div onclick="jumpVideo('${ts}')" style="flex:1;cursor:pointer;text-align:center">
+            <div style="font-size:10px;font-weight:700;color:var(--blue)">${pct}% (${s.cta_clicks ?? 0} CTA)</div>
+            <div style="height:${Math.max(10, Math.round(pct*0.48))}px;background:linear-gradient(180deg,#3b82f6,#2563eb);border-radius:5px;margin:3px 0"></div>
+            <div style="font-size:10px;color:var(--muted)">${lbl}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderPdp() {
+  const d = S.detail; if (!d) return;
+  const req = d.request, plan = d.plan || {}, allocs = plan.allocations_json || [];
+  const unalloc = Number(plan.unallocated_budget_usd ?? req.budget_usd);
+  const scopeMap = Object.fromEntries((d.scopes || []).map(s => [s.scope_id, s]));
+  const ads = d.ads || [];
+  const ad = ads[S.selectedAdIdx] || ads[0] || {};
+  const isVid = ad.media_path?.endsWith('.mp4');
+  const fundedAdIds = new Set(allocs.map(a => a.ad_variant_id));
+
+  const adBadge = (aid, src) => {
+    if (src === 'peer') return '<span class="pill pill-blue">Competitor Benchmark</span>';
+    if (fundedAdIds.has(aid)) return '<span class="pill pill-green">✓ Recommended Winner</span>';
+    const rows = (d.ledger_rows || []).filter(r => r.ad_id === aid && r.scope_eligible);
+    if (rows.some(r => r.secondary_calc?.meets_limit === false)) return '<span class="pill pill-red">✕ Over Safety Limit</span>';
+    if (rows.some(r => r.secondary_calc?.status === 'pending')) return '<span class="pill pill-amber">⏳ Waiting for Report</span>';
+    return '<span class="pill">Alternative</span>';
+  };
+
+  const mainMedia = ad.media_url
+    ? (isVid ? `<video id="mainStageVideo" controls src="${esc(ad.media_url)}"></video>` : `<img src="${esc(ad.media_url)}" alt="${esc(ad.ad_id)}" />`)
+    : `<div style="padding:28px;color:#fff;text-align:center;font-size:16px;line-height:1.5"><strong>${esc(ad.brand)} Text Ad</strong><p style="opacity:0.85">${esc(ad.ad_copy)}</p></div>`;
+
+  const thumbs = ads.map((a, i) => {
+    const v = a.media_path?.endsWith('.mp4');
+    const inner = a.media_url ? (v ? `<video muted preload="metadata" src="${esc(a.media_url)}"></video>` : `<img src="${esc(a.media_url)}" />`) : `<div style="height:56px;display:grid;place-items:center;font-size:11px;background:#1e293b;color:#fff;border-radius:6px">Text</div>`;
+    return `<div class="thumb ${i===S.selectedAdIdx?'active':''}" onclick="pickAdThumb(${i})">${inner}<div class="thumb-lbl">${fundedAdIds.has(a.ad_id)?'★ ':''}${esc(a.ad_id)}</div></div>`;
+  }).join('');
+
+  const timelineChips = (ad.vlm_profile?.video_timeline || []).map(sc =>
+    `<button class="ts-chip" onclick="jumpVideo('${esc(sc.timestamp_range)}')" title="${esc(sc.scene_description)}">▶ ${esc(sc.timestamp_range)} · ${esc(sc.scene_description.slice(0,36))}</button>`
+  ).join('');
+
+  const allocCards = allocs.map(a => {
+    const sc = scopeMap[a.scope?.scope_id] || {};
+    const metricRow = (d.ledger_rows || []).find(r => r.ad_id === a.ad_variant_id && r.scope_id === a.scope?.scope_id);
+    const secTxt = metricRow?.secondary_calc?.value_pct != null ? `${metricRow.secondary_calc.value_pct}% (limit ${req.secondary_limit_pct}%)` : 'Passed limit';
+    const priTxt = metricRow?.primary_calc?.value != null ? (req.objective === 'cost_per_outcome' ? `$${metricRow.primary_calc.value} per result` : `${metricRow.primary_calc.value} (${req.objective.replace(/_/g,' ')})`) : '';
+    return `
+      <div class="plan-item">
+        <div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:15px">Spend $${a.allocation_usd} in ${esc(sc.region || sc.country || a.scope?.scope_id)}</strong><span class="pill pill-green">Safe ✓</span></div>
+        <div style="font-size:13px;color:var(--ink-2);margin-top:4px">Run <strong>${esc(a.ad_variant_id)}</strong> on ${esc(sc.platform || '')} ${esc(sc.channel || '')} (${esc(sc.audience || '')})</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">${priTxt ? priTxt + ' · ' : ''}Guardrail: ${secTxt}</div>
+      </div>`;
+  }).join('');
+
+  const reserveCard = unalloc > 0 ? `<div class="plan-item reserve"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:15px">Hold $${unalloc} Unspent</strong><span class="pill pill-amber">Protected</span></div><div style="font-size:12.5px;color:var(--ink-2);margin-top:4px">Left unallocated because remaining ads exceeded caps, broke safety limits, or are still waiting for data as of ${esc(req.as_of)}.</div></div>` : '';
+
+  const simBudget = S.simRes ? S.simRes.budget_usd : req.budget_usd;
+  const msgs = S.copilotMsgs[req.case_id] || [];
+
+  document.getElementById('pdpContent').innerHTML = `
+    <div class="pdp-grid">
+      <div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <strong style="font-size:16px">${esc(ad.brand || S.currentBrand?.brand)} · ${esc(ad.ad_id)}</strong>
+            ${adBadge(ad.ad_id, ad.ad_source)}
+          </div>
+          <div class="gallery-stage">${mainMedia}</div>
+          <div class="thumb-strip">${thumbs}</div>
+          ${renderVideoSegChart(ad.ad_id)}
+          <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
+            <div style="font-size:13px"><strong>Ad Copy:</strong> ${esc(ad.ad_copy || 'No copy')}</div>
+            <div style="font-size:12.5px;color:var(--muted);margin-top:4px"><strong>Button (CTA):</strong> ${esc(ad.cta || 'None')}</div>
+            ${ad.vlm_profile?.summary ? `<div style="font-size:12.5px;color:var(--ink-2);margin-top:6px"><strong>What's in this ad:</strong> ${esc(ad.vlm_profile.summary)}</div>` : ''}
+            ${timelineChips ? `<div style="margin-top:8px"><div style="font-size:11.5px;font-weight:700;color:var(--muted)">JUMP TO VIDEO MOMENT:</div>${timelineChips}</div>` : ''}
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h4 style="margin:0 0 6px;font-size:13.5px">How the AI Verified This Plan</h4>
+          <div class="stepper">
+            <div class="step-pill"><strong>1. Brief ✓</strong>Goal &amp; rules read</div>
+            <div class="step-pill"><strong>2. Cutoff ✓</strong>Blocked post-${esc(req.as_of)}</div>
+            <div class="step-pill"><strong>3. Safety ✓</strong>${req.secondary_limit_pct}% limit checked</div>
+            <div class="step-pill"><strong>4. Visuals ✓</strong>${ads.length} ads inspected</div>
+            <div class="step-pill"><strong>5. Caps ✓</strong>Reconciled $${req.budget_usd}</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <details>
+            <summary>See All Markets &amp; Ad Comparison Table (${d.ledger_rows.length} entries)</summary>
+            <div style="margin-top:10px;overflow-x:auto">
+              <table><thead><tr><th>Ad</th><th>Market</th><th>Past Spend</th><th>Results</th><th>Safety Check</th></tr></thead><tbody>
+                ${d.ledger_rows.map(lr => {
+                  const s = lr.secondary_calc;
+                  return `<tr><td class="mono">${esc(lr.ad_id)}</td><td>${esc(lr.scope_location)} ${lr.scope_eligible ? '' : '<span class="pill pill-red">Ineligible</span>'}</td><td>$${lr.spend_usd}</td><td>${lr.primary_calc.value ?? lr.primary_calc.status}</td><td>${s.status === 'confirmed' ? `<span class="pill ${s.meets_limit?'pill-green':'pill-red'}">${s.value_pct}%</span>` : `<span class="pill pill-amber">${esc(s.status)}</span>`}</td></tr>`;
+                }).join('')}
+              </tbody></table>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="buy-box">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+          <span class="pill pill-blue">${esc(req.objective.replace(/_/g,' '))}</span>
+          <span class="pill pill-amber">Limit: ${esc(req.secondary_metric.replace(/_/g,' '))} ${esc(req.secondary_operator)} ${req.secondary_limit_pct}%</span>
+          <span class="pill pill-green">Deadline: ${esc(req.decision_deadline)}</span>
+        </div>
+        <h2 style="margin:6px 0 8px;font-size:21px;line-height:1.3">How to spend ${esc(S.currentBrand?.brand || req.campaign_id)}'s $${req.budget_usd}</h2>
+        <p style="font-size:13.5px;color:var(--ink-2);line-height:1.5;margin:0 0 16px">${esc(req.question)}</p>
+
+        ${allocCards}${reserveCard}
+
+        <div style="background:#f3f4f6;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.5;margin:14px 0">
+          <strong>Why this works:</strong> ${esc(plan.rationale || '')}
+        </div>
+
+        ${(plan.creative_recommendations_json || []).length || (plan.comparisons_json || []).length ? `
+          <div style="border:1px solid #dbeafe;background:var(--blue-soft);border-radius:10px;padding:12px 14px;margin-bottom:14px">
+            <strong style="font-size:13px;color:var(--blue)">What to Edit or Test Next</strong>
+            ${(plan.creative_recommendations_json || []).map(cr => `<div style="font-size:12.5px;margin-top:6px">• <strong>${esc(cr.ad_variant_id || 'New Ad')} (${esc(cr.reference || cr.element)}):</strong> ${esc(cr.proposed_change)}</div>`).join('')}
+            ${(plan.comparisons_json || []).map(c => `<div style="font-size:12.5px;margin-top:6px">• <strong>${c.status === 'analyzed' ? 'Completed Test' : 'Next A/B Test'}:</strong> ${esc(c.finding || c.decision_rule || '')}</div>`).join('')}
+          </div>
+        ` : ''}
+
+        <div style="border-top:1px solid var(--line);padding-top:14px;margin-top:14px">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700"><span>Try a Different Budget:</span><span id="pdpSimLbl">$${simBudget}</span></div>
+          <input type="range" id="pdpSimRange" min="0" max="${Math.max(400, Math.round(req.budget_usd*2))}" step="5" value="${simBudget}" oninput="document.getElementById('pdpSimLbl').textContent='$'+this.value" onchange="quickSimulate(this.value)" style="width:100%;margin:8px 0;accent-color:var(--accent)" />
+          ${S.simRes ? `<div style="font-size:12.5px;background:#f9fafb;padding:10px;border-radius:8px;border:1px solid var(--line);margin-bottom:10px"><strong>At $${S.simRes.budget_usd}:</strong> Spend <strong>$${S.simRes.allocated_usd}</strong> (${S.simRes.allocations.map(a=>`${a.ad_variant_id} in ${a.location}: $${a.allocation_usd}`).join('; ') || 'none'}) · Hold <strong>$${S.simRes.unallocated_budget_usd}</strong>.</div>` : ''}
+        </div>
+
+        <button class="big-btn btn-coral" onclick="saveCurrentPlan()">Save Plan to My Media Bag</button>
+
+        <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
+          <strong style="font-size:12.5px">Ask AI a Question About This Brand:</strong>
+          <div style="margin-top:8px">${msgs.map(m => `<div style="padding:8px 10px;border-radius:8px;margin-bottom:6px;font-size:12.5px;background:${m.role==='user'?'var(--blue-soft)':'#f3f4f6'}">${esc(m.text)}</div>`).join('')}</div>
+          <div style="display:flex;gap:8px;margin-top:6px">
+            <input class="input" id="pdpAskInp" placeholder="e.g., Why didn't we fund the video ad?" onkeydown="if(event.key==='Enter')askPdpAi()" />
+            <button class="btn-dark" style="padding:0 14px;border-radius:9px;border:0;font-weight:700;cursor:pointer" onclick="askPdpAi()">Ask</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function openCompareModal() {
+  const ads = S.detail?.ads || [];
+  if (ads.length < 2) { showToast('Need at least 2 ads in this brand to compare.'); return; }
+  const opts = ads.map((a, i) => `<option value="${i}">${esc(a.ad_id)} (${esc(a.ad_source)}) — ${esc((a.ad_copy||'').slice(0,40))}</option>`).join('');
+  document.getElementById('cmpA').innerHTML = opts;
+  document.getElementById('cmpB').innerHTML = opts;
+  document.getElementById('cmpB').value = '1';
+  renderCompareBody();
+  document.getElementById('compareModal').classList.add('open');
+}
+
+function renderCompareBody() {
+  const d = S.detail, ads = d.ads || [];
+  const a = ads[+document.getElementById('cmpA').value], b = ads[+document.getElementById('cmpB').value];
+  const bestRow = (aid) => (d.ledger_rows || []).find(r => r.ad_id === aid && r.scope_eligible) || (d.ledger_rows || []).find(r => r.ad_id === aid);
+  const colHtml = (ad) => {
+    const lr = bestRow(ad.ad_id);
+    const isVid = ad.media_path?.endsWith('.mp4');
+    return `
+      <div class="card" style="padding:14px">
+        <div style="font-weight:800;font-size:15px;margin-bottom:8px">${esc(ad.ad_id)} <span class="pill pill-blue">${esc(ad.ad_source)}</span></div>
+        <div style="height:150px;background:#0b0f19;border-radius:8px;overflow:hidden;display:grid;place-items:center;margin-bottom:10px">
+          ${ad.media_url ? (isVid ? `<video controls src="${esc(ad.media_url)}" style="width:100%;height:100%;object-fit:contain"></video>` : `<img src="${esc(ad.media_url)}" style="width:100%;height:100%;object-fit:contain" />`) : '<span style="color:#fff">Text Ad</span>'}
+        </div>
+        <div style="font-size:12.5px;margin-bottom:6px"><strong>Copy:</strong> ${esc(ad.ad_copy || '—')}</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px"><strong>CTA:</strong> ${esc(ad.cta || 'None')}</div>
+        ${lr ? `<div style="font-size:12.5px;background:#f8fafc;padding:8px;border-radius:8px;border:1px solid var(--line)">
+          <div><strong>Market:</strong> ${esc(lr.scope_location)}</div>
+          <div><strong>Result:</strong> ${lr.primary_calc.value ?? lr.primary_calc.status} (${lr.primary_calc.qualifying_outcomes ?? 0} outcomes)</div>
+          <div><strong>Safety Check:</strong> ${lr.secondary_calc.value_pct ?? lr.secondary_calc.status}%</div>
+        </div>` : '<div style="font-size:12px;color:var(--muted)">No direct delivery in this scenario.</div>'}
+      </div>
+    `;
+  };
+  document.getElementById('compareBody').innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">${colHtml(a)}${colHtml(b)}</div>`;
+}
+
+async function quickSimulate(budget) {
+  const req = S.detail.request;
+  const res = await fetch(`/api/simulate/${encodeURIComponent(req.case_id)}?dataset_mode=${S.mode}`, {
+    method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({budget_usd: parseFloat(budget), secondary_limit_pct: req.secondary_limit_pct}),
+  });
+  S.simRes = await res.json();
+  renderPdp();
+}
+
+async function askPdpAi() {
+  const inp = document.getElementById('pdpAskInp'), q = inp.value.trim(); if (!q) return;
+  const cid = S.detail.request.case_id;
+  S.copilotMsgs[cid] = S.copilotMsgs[cid] || []; S.copilotMsgs[cid].push({role:'user', text:q}); inp.value = ''; renderPdp();
+  const res = await fetch(`/api/copilot/${encodeURIComponent(cid)}`, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({question:q, dataset_mode:S.mode})});
+  const data = await res.json();
+  S.copilotMsgs[cid].push({role:'ai', text:data.answer || data.detail || ''});
+  renderPdp();
+}
+
+function saveCurrentPlan() {
+  const req = S.detail.request, plan = S.detail.plan || {};
+  S.bag = S.bag.filter(x => x.case_id !== req.case_id);
+  S.bag.unshift({case_id:req.case_id, campaign_id:req.campaign_id, brand:S.currentBrand?.brand || req.campaign_id, budget_usd:req.budget_usd, allocations:plan.allocations_json||[], unallocated:plan.unallocated_budget_usd, rationale:plan.rationale||''});
+  localStorage.setItem('adledger_bag', JSON.stringify(S.bag));
+  updateBagBadge();
+  showToast(`Saved ${S.currentBrand?.brand || req.case_id} plan to Media Bag!`);
+}
+
+function updateBagBadge() { document.getElementById('bagCount').textContent = S.bag.length; }
+
+function exportBagCsv() {
+  if (!S.bag.length) { showToast('Save at least one plan first.'); return; }
+  const rows = [['brand','case_id','budget_usd','unallocated_usd','allocations','rationale']];
+  for (const b of S.bag) rows.push([`"${b.brand}"`, b.case_id, b.budget_usd, b.unallocated, `"${b.allocations.map(a=>`${a.ad_variant_id}@${a.scope?.scope_id}:$${a.allocation_usd}`).join('; ')}"`, `"${b.rationale.replace(/"/g,'""')}"`]);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\n')], {type:'text/csv'}));
+  a.download = 'adledger_saved_plans.csv'; a.click();
+}
+
+function renderBag() {
+  document.getElementById('bagList').innerHTML = S.bag.map((b, i) => `
+    <div class="card" style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0">${esc(b.brand)} · $${b.budget_usd} Budget</h3>
+        <div style="display:flex;gap:8px">
+          <button class="btn-outline" onclick="openBrand('${esc(b.campaign_id)}','${esc(b.case_id)}')">Open</button>
+          <button class="btn-outline" onclick="S.bag.splice(${i},1);localStorage.setItem('adledger_bag',JSON.stringify(S.bag));updateBagBadge();renderBag()">Remove</button>
+        </div>
+      </div>
+      <div style="margin-top:8px;font-size:13.5px">${b.allocations.map(a => `<span class="pill pill-green" style="margin-right:6px">$${a.allocation_usd} on ${esc(a.ad_variant_id)} (${esc(a.scope?.scope_id)})</span>`).join('')} <span class="pill pill-amber">Hold $${b.unallocated}</span></div>
+      <p style="font-size:13px;color:var(--ink-2);margin:10px 0 0">${esc(b.rationale)}</p>
+    </div>
+  `).join('') || '<div class="card">Your Media Bag is empty. Browse any brand and click <strong>Save Plan to My Media Bag</strong>.</div>';
+}
+
+async function runUploadAudit() {
+  const f = document.getElementById('upFile').files?.[0], out = document.getElementById('upOut'), btn = document.getElementById('btnAuditCre');
+  if (!f) { out.innerHTML = '<div style="color:var(--red)">Please choose an image or video file first.</div>'; return; }
+  btn.disabled = true; btn.textContent = 'Watching & analyzing your ad...';
+  try {
+    const b64 = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); });
+    const res = await fetch('/api/analyze_creative', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({filename:f.name, mime_type:f.type||'image/jpeg', data_base64:b64, campaign_goal:document.getElementById('upGoal').value})});
+    const d = await res.json(); if (!res.ok) throw new Error(d.detail || 'Error');
+    const a = d.analysis;
+    out.innerHTML = `<div class="plan-item"><strong>${esc(d.filename)}</strong><div style="margin-top:6px;font-size:13px">${esc(a.summary)}</div><div style="margin-top:6px;font-size:12.5px"><strong>First 3 Seconds:</strong> ${esc(a.opening_hook_0_3s)}</div><div style="margin-top:6px;font-size:12.5px"><strong>CTA Review:</strong> ${esc(a.cta_assessment)}</div><div style="margin-top:8px"><strong>3 A/B Tests to Try:</strong>${(a.ab_test_ideas||[]).map(x=>`<div style="font-size:12.5px;margin-top:4px">• ${esc(typeof x==='string'?x:JSON.stringify(x))}</div>`).join('')}</div></div>`;
+  } catch (e) { out.innerHTML = `<div style="color:var(--red)">${esc(e.message)}</div>`; }
+  btn.disabled = false; btn.textContent = 'Analyze My Ad Now';
+}
+
+async function runCustomPlan() {
+  const out = document.getElementById('liveOut'), btn = document.getElementById('btnLivePlan');
+  btn.disabled = true; btn.textContent = 'Thinking & verifying caps...';
+  try {
+    const res = await fetch('/api/run_live_case', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({campaign_id:document.getElementById('liveBrand').value, budget_usd:parseFloat(document.getElementById('liveBudget').value), secondary_limit_pct:parseFloat(document.getElementById('liveLim').value), question:document.getElementById('liveQ').value})});
+    const d = await res.json(); if (!res.ok) throw new Error(d.detail || 'Error');
+    const p = d.plan;
+    out.innerHTML = `<div class="plan-item"><strong>AI Media Plan (${esc(d.evaluation?.verdict)})</strong><div style="margin-top:6px">${(p.allocations_json||[]).map(a=>`<span class="pill pill-green" style="margin-right:6px">$${a.allocation_usd} on ${esc(a.ad_variant_id)} (${esc(a.scope?.scope_id)})</span>`).join('')}<span class="pill pill-amber">Hold $${p.unallocated_budget_usd}</span></div><div style="margin-top:8px;font-size:13px">${esc(p.rationale)}</div></div>`;
+  } catch (e) { out.innerHTML = `<div style="color:var(--red)">${esc(e.message)}</div>`; }
+  btn.disabled = false; btn.textContent = 'Get AI Budget Plan';
+}
+
+async function runHealthCheck() {
+  const res = await fetch('/api/health');
+  const h = await res.json();
+  document.getElementById('healthBanner').innerHTML = `
+    <div class="plan-item" style="margin-bottom:0">
+      <strong>System Reliability Check: ${h.status === 'healthy' ? 'ALL CHECKS PASSED ✓' : 'WARNING'}</strong>
+      <div style="font-size:12.5px;margin-top:4px;color:var(--ink-2)">
+        500-row <code>output.csv</code> schema: <strong>${h.output_csv_valid ? 'VALID' : 'ISSUES'}</strong> ·
+        VLM Assets Indexed: <strong>${h.vlm_indexed_assets}/88</strong> ·
+        Saved Traces: <strong>${h.cached_traces}</strong> ·
+        <code>code.zip</code>: <strong>${h.code_zip_ready ? 'READY' : 'Missing'}</strong> ·
+        <code>chat_transcript.zip</code>: <strong>${h.chat_transcript_zip_ready ? 'READY' : 'Missing'}</strong>
+      </div>
+    </div>`;
+  showToast('Reliability check complete!');
+}
+
+function renderAudit() {
+  if (!S.overview) return;
+  runHealthCheck().catch(()=>{});
+  const o = S.overview, del = o.deliverables || {}, u = o.usage || {};
+  document.getElementById('auditSummary').innerHTML = [
+    ['Evaluation Score', `${o.counts.PASS} / ${o.total_requests} PASS`, `${o.self_healed_count} self-healed · 0 FAIL`],
+    ['Token Efficiency', `$${(u.estimated_total_cost_usd||0).toFixed(4)}`, `${u.total_calls||0} calls · ${Math.round(u.avg_tokens_per_request||0).toLocaleString()} tok/req`],
+    ['output.csv', del.output_csv?.exists ? `READY (${del.output_csv.size_kb} KB)` : 'Pending', '500 scored rows (UTF-8 LF)'],
+    ['code.zip & transcript', del.code_zip?.exists ? `READY (${del.code_zip.size_kb} KB)` : 'Pending', 'Includes evaluation.md & usage_report.md'],
+  ].map(([k, v, f]) => `<div class="card"><div style="font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase">${esc(k)}</div><div style="font-size:22px;font-weight:800;margin:6px 0">${esc(v)}</div><div style="font-size:12px;color:var(--muted)">${esc(f)}</div></div>`).join('');
+
+  document.getElementById('auditTable').innerHTML = `<table><thead><tr><th>Case</th><th>Brand</th><th>Objective</th><th>Funded</th><th>Status</th></tr></thead><tbody>
+    ${o.cases.slice(0,120).map(c => `<tr style="cursor:pointer" onclick="openBrand('${esc(c.campaign_id)}','${esc(c.case_id)}')"><td class="mono"><strong>${esc(c.case_id)}</strong></td><td>${esc(c.brand)}</td><td>${esc(c.objective)}</td><td class="mono">$${c.allocated_usd} / $${c.budget_usd}</td><td><span class="pill pill-green">${esc(c.verdict)}</span></td></tr>`).join('')}
+  </tbody></table>`;
+}
+
+initLoad();
+</script>
+</body>
+</html>

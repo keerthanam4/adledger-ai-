@@ -1,0 +1,166 @@
+{
+  "case_id": "case_479",
+  "campaign_id": "campaign_25",
+  "request": {
+    "case_id": "case_479",
+    "campaign_id": "campaign_25",
+    "question": "Review the A/B report for retained Soundgear Clips orders. Can the team apply the proposed creative edit in California before the next flight? Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+    "as_of": "2026-07-17",
+    "decision_deadline": "2026-07-20",
+    "budget_usd": 150.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_soundgear_clips_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded jbl.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_479",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_181",
+        "scope": {
+          "scope_id": "scope_227"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_181",
+        "scope": {
+          "scope_id": "scope_227"
+        },
+        "spend_usd": 1109.88,
+        "qualifying_outcomes": 189,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.87,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percentage",
+          "value": 8.74,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_227"
+        },
+        "spend_usd": 1109.88,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.28,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percentage",
+          "value": 9.32,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_181",
+        "element": "ad_copy",
+        "proposed_change": "Apply the proposed caption update opening with 'See how the clip sits around your ear before choosing a pair.'",
+        "reference": "Arm B treatment copy",
+        "reason": "Demonstrates superior cost per retained Soundgear Clips order ($5.87 vs $10.28 for control ad_117) while keeping return rate well within the 10% limit.",
+        "source_id": "ab-test_479"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_479",
+        "status": "analyzed",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": "Opening line of ad copy ('Curious what open-ear clips look like on?' vs 'See how the clip sits around your ear before choosing a pair.')",
+        "held_fixed": "Audience eligibility, placement, delivery dates, media asset, offer, CTA label, and total arm spend.",
+        "finding": "Arm B (ad_181) achieved 189 retained orders at $5.87 CPO with an 8.74% return rate, outperforming Arm A (ad_117) which achieved 108 retained orders at $10.28 CPO with a 9.32% return rate."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_227",
+        "detail": "Scope 227 in California is eligible with a max spend of $150.00."
+      },
+      {
+        "source_id": "delivery_676",
+        "detail": "Ad 181 historical performance in California yielded 189 qualifying outcomes at $5.87 CPO and 8.74% return rate."
+      },
+      {
+        "source_id": "ab-test_479",
+        "detail": "A/B test results confirm Arm B (ad_181) outperformed control."
+      }
+    ],
+    "rationale": "Scope_228 in Florida is ineligible (eligible == 0). In scope_227 (California), ad_181 is the clear winner with a lower cost per retained order ($5.87) compared to ad_117 ($10.28), while meeting the secondary return rate limit of <= 10%. We allocate the full $150 budget to ad_181."
+  },
+  "csv_row": {
+    "case_id": "case_479",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_181\",\"scope\":{\"scope_id\":\"scope_227\"},\"allocation_usd\":150.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_181\",\"scope\":{\"scope_id\":\"scope_227\"},\"spend_usd\":1109.88,\"qualifying_outcomes\":189,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.87,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percentage\",\"value\":8.74,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_227\"},\"spend_usd\":1109.88,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.28,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percentage\",\"value\":9.32,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_181\",\"element\":\"ad_copy\",\"proposed_change\":\"Apply the proposed caption update opening with 'See how the clip sits around your ear before choosing a pair.'\",\"reference\":\"Arm B treatment copy\",\"reason\":\"Demonstrates superior cost per retained Soundgear Clips order ($5.87 vs $10.28 for control ad_117) while keeping return rate well within the 10% limit.\",\"source_id\":\"ab-test_479\"}]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_479\",\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":\"Opening line of ad copy ('Curious what open-ear clips look like on?' vs 'See how the clip sits around your ear before choosing a pair.')\",\"held_fixed\":\"Audience eligibility, placement, delivery dates, media asset, offer, CTA label, and total arm spend.\",\"finding\":\"Arm B (ad_181) achieved 189 retained orders at $5.87 CPO with an 8.74% return rate, outperforming Arm A (ad_117) which achieved 108 retained orders at $10.28 CPO with a 9.32% return rate.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_227\",\"detail\":\"Scope 227 in California is eligible with a max spend of $150.00.\"},{\"source_id\":\"delivery_676\",\"detail\":\"Ad 181 historical performance in California yielded 189 qualifying outcomes at $5.87 CPO and 8.74% return rate.\"},{\"source_id\":\"ab-test_479\",\"detail\":\"A/B test results confirm Arm B (ad_181) outperformed control.\"}]",
+    "rationale": "Scope_228 in Florida is ineligible (eligible == 0). In scope_227 (California), ad_181 is the clear winner with a lower cost per retained order ($5.87) compared to ad_117 ($10.28), while meeting the secondary return rate limit of <= 10%. We allocate the full $150 budget to ad_181."
+  }
+}

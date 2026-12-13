@@ -1,0 +1,166 @@
+{
+  "case_id": "case_47",
+  "campaign_id": "campaign_13",
+  "request": {
+    "case_id": "case_47",
+    "campaign_id": "campaign_13",
+    "question": "The account team credits a single creative edit for the improvement in first verified two-channel cross-posts. What can we claim and where could we repeat it? A workspace counts once its first announcement is confirmed live on both assigned channels.",
+    "as_of": "2026-04-10",
+    "decision_deadline": "2026-04-13",
+    "budget_usd": 135.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "two_channel_publication_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 12.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded fanout.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_47",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_162",
+        "scope": {
+          "scope_id": "scope_177"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_162",
+        "scope": {
+          "scope_id": "scope_177"
+        },
+        "spend_usd": 453.12,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.36,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "unit": "pct",
+          "value": 10.75,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_177"
+        },
+        "spend_usd": 453.12,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.44,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "unit": "pct",
+          "value": 11.24,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_162",
+        "element": "ad_copy",
+        "proposed_change": "Repeat the creative edit adding the opening line 'Open the preview and check both publishing destinations.'",
+        "reference": "Open the preview and check both publishing destinations.\nSchedule a test post\nOpen on the calendar",
+        "reason": "Arm B (ad_162) significantly outperformed control ad_58 in cost per outcome ($4.36 vs $9.44) under A/B test ab-test_47.",
+        "source_id": "ab-test_47"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_47",
+        "status": "analyzed",
+        "arms": [
+          "arm_01 (ad_58 control)",
+          "arm_02 (ad_162 treatment)"
+        ],
+        "varied": "Added opening line 'Open the preview and check both publishing destinations.' to existing ad copy.",
+        "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.",
+        "finding": "Arm B (ad_162) achieved 104 qualifying outcomes at $4.36 cost per outcome and 10.75% failure rate, outperforming control arm_01 (ad_58) which achieved 48 outcomes at $9.44 and 11.24% failure rate."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_177",
+        "detail": "Scope scope_177 is eligible with max spend $135.0."
+      },
+      {
+        "source_id": "ab-test_47",
+        "detail": "A/B test ab-test_47 compared ad_58 and ad_162 on US Eastern."
+      },
+      {
+        "source_id": "delivery_600",
+        "detail": "Ad_162 achieved cost per outcome of $4.36 meeting secondary failure rate limit."
+      }
+    ],
+    "rationale": "For case_47, scope_177 is eligible with max spend $135.0. Ad_162 is the superior compliant ad based on historical performance from A/B test ab-test_47 (cost per outcome $4.36 vs $9.44 for ad_58). We allocate the full $135.0 budget to ad_162 and document the successful creative edit."
+  },
+  "csv_row": {
+    "case_id": "case_47",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_162\",\"scope\":{\"scope_id\":\"scope_177\"},\"allocation_usd\":135.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_162\",\"scope\":{\"scope_id\":\"scope_177\"},\"spend_usd\":453.12,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.36,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"unit\":\"pct\",\"value\":10.75,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_177\"},\"spend_usd\":453.12,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.44,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"unit\":\"pct\",\"value\":11.24,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_162\",\"element\":\"ad_copy\",\"proposed_change\":\"Repeat the creative edit adding the opening line 'Open the preview and check both publishing destinations.'\",\"reference\":\"Open the preview and check both publishing destinations.\\nSchedule a test post\\nOpen on the calendar\",\"reason\":\"Arm B (ad_162) significantly outperformed control ad_58 in cost per outcome ($4.36 vs $9.44) under A/B test ab-test_47.\",\"source_id\":\"ab-test_47\"}]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_47\",\"status\":\"analyzed\",\"arms\":[\"arm_01 (ad_58 control)\",\"arm_02 (ad_162 treatment)\"],\"varied\":\"Added opening line 'Open the preview and check both publishing destinations.' to existing ad copy.\",\"held_fixed\":\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\",\"finding\":\"Arm B (ad_162) achieved 104 qualifying outcomes at $4.36 cost per outcome and 10.75% failure rate, outperforming control arm_01 (ad_58) which achieved 48 outcomes at $9.44 and 11.24% failure rate.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_177\",\"detail\":\"Scope scope_177 is eligible with max spend $135.0.\"},{\"source_id\":\"ab-test_47\",\"detail\":\"A/B test ab-test_47 compared ad_58 and ad_162 on US Eastern.\"},{\"source_id\":\"delivery_600\",\"detail\":\"Ad_162 achieved cost per outcome of $4.36 meeting secondary failure rate limit.\"}]",
+    "rationale": "For case_47, scope_177 is eligible with max spend $135.0. Ad_162 is the superior compliant ad based on historical performance from A/B test ab-test_47 (cost per outcome $4.36 vs $9.44 for ad_58). We allocate the full $135.0 budget to ad_162 and document the successful creative edit."
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "case_id": "case_93",
+  "campaign_id": "campaign_08",
+  "request": {
+    "case_id": "case_93",
+    "campaign_id": "campaign_08",
+    "question": "The California trade-in placement needs one existing iPhone render. Check the actual product image against the active inventory requirement, summarize the past readout, and suggest a controlled next test. Count one verified trade-in estimate for an eligible model and condition according to the request. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-11-06",
+    "decision_deadline": "2026-11-10",
+    "budget_usd": 155.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "invalid_estimate_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded apple.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 4 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_93",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_215",
+        "scope": {
+          "scope_id": "scope_1108"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_215",
+        "scope": {
+          "scope_id": "scope_1108"
+        },
+        "spend_usd": 703.52,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.04,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "unit": "%",
+          "value": 5.97,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_214",
+        "scope": {
+          "scope_id": "scope_1108"
+        },
+        "spend_usd": 703.52,
+        "qualifying_outcomes": 74,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.51,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "unit": "%",
+          "value": 4.76,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_215",
+        "element": "ad_copy",
+        "proposed_change": "Introduce a variation testing explicit trade-in step guidance while keeping the silver device hero asset and layout fixed.",
+        "reference": "media/apple/iphone-trade-in-1446205074020714.jpg",
+        "reason": "ad_215 outperformed ad_214 in cost per outcome ($7.04 vs $9.51) while maintaining a compliant secondary invalid estimate rate (5.97%).",
+        "source_id": "delivery_1999"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_93",
+        "arms": [
+          "arm_01 (ad_214)",
+          "arm_02 (ad_215)"
+        ],
+        "varied": "Presentation / ad variant (ad_214 vs ad_215)",
+        "held_fixed": "Same eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination.",
+        "finding": "ad_215 achieved 100 qualifying outcomes at $7.04 per outcome with 5.97% invalid estimate rate, outperforming ad_214 (74 outcomes at $9.51 per outcome, 4.76% invalid estimate rate)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control: ad_215 original caption",
+          "Treatment: ad_215 with streamlined eligibility CTA instruction"
+        ],
+        "varied": "Call-to-action subtext",
+        "held_fixed": "Silver device hero asset (ad_215), audience, placement, and destination.",
+        "decision_rule": "Select variant with lower cost per completed trade-in estimate given invalid estimate rate <= 8.0%.",
+        "estimated_cost_usd": 155.0,
+        "available_for_test_usd": 155.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1108",
+        "detail": "Scope 1108 in California is eligible with max spend 155.0 USD."
+      },
+      {
+        "source_id": "delivery_1999",
+        "detail": "Ad 215 delivered 100 qualifying outcomes at $7.04 per outcome."
+      },
+      {
+        "source_id": "delivery_1998",
+        "detail": "Ad 214 delivered 74 qualifying outcomes at $9.51 per outcome."
+      },
+      {
+        "source_id": "ab-test_93",
+        "detail": "A/B test comparing ad_214 and ad_215."
+      }
+    ],
+    "rationale": "Ad 215 is the winner with a lower cost per outcome ($7.04 vs $9.51) and a compliant invalid estimate rate (5.97% <= 8.0%). We allocate the entire $155 budget to ad_215 in scope_1108."
+  },
+  "csv_row": {
+    "case_id": "case_93",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_215\",\"scope\":{\"scope_id\":\"scope_1108\"},\"allocation_usd\":155.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_215\",\"scope\":{\"scope_id\":\"scope_1108\"},\"spend_usd\":703.52,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.04,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"unit\":\"%\",\"value\":5.97,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_214\",\"scope\":{\"scope_id\":\"scope_1108\"},\"spend_usd\":703.52,\"qualifying_outcomes\":74,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.51,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"unit\":\"%\",\"value\":4.76,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_215\",\"element\":\"ad_copy\",\"proposed_change\":\"Introduce a variation testing explicit trade-in step guidance while keeping the silver device hero asset and layout fixed.\",\"reference\":\"media/apple/iphone-trade-in-1446205074020714.jpg\",\"reason\":\"ad_215 outperformed ad_214 in cost per outcome ($7.04 vs $9.51) while maintaining a compliant secondary invalid estimate rate (5.97%).\",\"source_id\":\"delivery_1999\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_93\",\"arms\":[\"arm_01 (ad_214)\",\"arm_02 (ad_215)\"],\"varied\":\"Presentation / ad variant (ad_214 vs ad_215)\",\"held_fixed\":\"Same eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination.\",\"finding\":\"ad_215 achieved 100 qualifying outcomes at $7.04 per outcome with 5.97% invalid estimate rate, outperforming ad_214 (74 outcomes at $9.51 per outcome, 4.76% invalid estimate rate).\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Control: ad_215 original caption\",\"Treatment: ad_215 with streamlined eligibility CTA instruction\"],\"varied\":\"Call-to-action subtext\",\"held_fixed\":\"Silver device hero asset (ad_215), audience, placement, and destination.\",\"decision_rule\":\"Select variant with lower cost per completed trade-in estimate given invalid estimate rate <= 8.0%.\",\"estimated_cost_usd\":155.0,\"available_for_test_usd\":155.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1108\",\"detail\":\"Scope 1108 in California is eligible with max spend 155.0 USD.\"},{\"source_id\":\"delivery_1999\",\"detail\":\"Ad 215 delivered 100 qualifying outcomes at $7.04 per outcome.\"},{\"source_id\":\"delivery_1998\",\"detail\":\"Ad 214 delivered 74 qualifying outcomes at $9.51 per outcome.\"},{\"source_id\":\"ab-test_93\",\"detail\":\"A/B test comparing ad_214 and ad_215.\"}]",
+    "rationale": "Ad 215 is the winner with a lower cost per outcome ($7.04 vs $9.51) and a compliant invalid estimate rate (5.97% <= 8.0%). We allocate the entire $155 budget to ad_215 in scope_1108."
+  }
+}

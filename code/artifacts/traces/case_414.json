@@ -1,0 +1,176 @@
+{
+  "case_id": "case_414",
+  "campaign_id": "campaign_20",
+  "request": {
+    "case_id": "case_414",
+    "campaign_id": "campaign_20",
+    "question": "Nike wants more first purchases to stay sold after the returns window. Propose a test that gives buyers a size cue earlier. Use the mature evidence to fund the approved rollout placements in California and New York up to their applicable caps. Assess a separate test slot in California using the balance after those rollout allocations. A useful comparison requires at least $27 of media per arm plus a one-time $6 setup fee. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+    "as_of": "2026-09-23",
+    "decision_deadline": "2026-09-26",
+    "budget_usd": 184.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_air_monarch_iv_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded nike.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 2 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_414",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_321"
+        },
+        "allocation_usd": 73.0
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_322"
+        },
+        "allocation_usd": 70.0
+      }
+    ],
+    "unallocated_budget_usd": 41.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_321"
+        },
+        "spend_usd": 92.0,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.54,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "pct",
+          "value": 7.55,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_322"
+        },
+        "spend_usd": 92.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.84,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "pct",
+          "value": 8.16,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "comparison_id": null,
+        "status": "proposed",
+        "arms": [
+          "Control: Standard size mention",
+          "Treatment: Enhanced size cue"
+        ],
+        "varied": "Early size cue placement in creative caption",
+        "held_fixed": "Targeting audience, geographic scope (California), platform, and channel",
+        "decision_rule": "Switch if treatment achieves lower cost per retained order while keeping return rate <= 10.0%.",
+        "estimated_cost_usd": 60.0,
+        "available_for_test_usd": 41.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_321",
+        "detail": "California scope with max spend 91.0 USD and signed ad limit cap of 73.0 USD."
+      },
+      {
+        "source_id": "scope_322",
+        "detail": "New York scope with max spend 70.0 USD."
+      },
+      {
+        "source_id": "ad-limit_61",
+        "detail": "Signed placement clearance capping ad_92 spend at 73.0 USD."
+      },
+      {
+        "source_id": "delivery_801",
+        "detail": "Historical compliant delivery for ad_92 in California."
+      },
+      {
+        "source_id": "delivery_802",
+        "detail": "Historical compliant delivery for ad_93 in New York."
+      }
+    ],
+    "rationale": "Fund rollout placements: ad_92 in scope_321 up to its signed limit cap of $73.0, and ad_93 in scope_322 up to its cap of $70.0. Total rollout spend = $143.0. Remaining budget from $184.0 is $41.0. A valid A/B test requires at least $27 per arm plus $6 setup ($60 total), so the remaining $41.0 does not fit the test budget requirement and is left unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_414",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_321\"},\"allocation_usd\":73.0},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_322\"},\"allocation_usd\":70.0}]",
+    "unallocated_budget_usd": "41",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_321\"},\"spend_usd\":92.0,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.54,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"unit\":\"pct\",\"value\":7.55,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_322\"},\"spend_usd\":92.0,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.84,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"unit\":\"pct\",\"value\":8.16,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"comparison_id\":null,\"status\":\"proposed\",\"arms\":[\"Control: Standard size mention\",\"Treatment: Enhanced size cue\"],\"varied\":\"Early size cue placement in creative caption\",\"held_fixed\":\"Targeting audience, geographic scope (California), platform, and channel\",\"decision_rule\":\"Switch if treatment achieves lower cost per retained order while keeping return rate <= 10.0%.\",\"estimated_cost_usd\":60.0,\"available_for_test_usd\":41.0,\"fits_budget\":false,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_321\",\"detail\":\"California scope with max spend 91.0 USD and signed ad limit cap of 73.0 USD.\"},{\"source_id\":\"scope_322\",\"detail\":\"New York scope with max spend 70.0 USD.\"},{\"source_id\":\"ad-limit_61\",\"detail\":\"Signed placement clearance capping ad_92 spend at 73.0 USD.\"},{\"source_id\":\"delivery_801\",\"detail\":\"Historical compliant delivery for ad_92 in California.\"},{\"source_id\":\"delivery_802\",\"detail\":\"Historical compliant delivery for ad_93 in New York.\"}]",
+    "rationale": "Fund rollout placements: ad_92 in scope_321 up to its signed limit cap of $73.0, and ad_93 in scope_322 up to its cap of $70.0. Total rollout spend = $143.0. Remaining budget from $184.0 is $41.0. A valid A/B test requires at least $27 per arm plus $6 setup ($60 total), so the remaining $41.0 does not fit the test budget requirement and is left unallocated."
+  }
+}

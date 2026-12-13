@@ -1,0 +1,154 @@
+{
+  "case_id": "case_371",
+  "campaign_id": "campaign_17",
+  "request": {
+    "case_id": "case_371",
+    "campaign_id": "campaign_17",
+    "question": "Can we use Ford Pro UK to set an engagement target for the next creative test? Which client spend still makes sense for attended eligible Kangoo E-Tech test drives? Use delivery_2211 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+    "as_of": "2026-04-26",
+    "decision_deadline": "2026-04-30",
+    "budget_usd": 155.0,
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "dealer_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 18.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded renault.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": true
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_371",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_1261"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_1261"
+        },
+        "spend_usd": 600.88,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.01,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percentage",
+          "value": 14.29,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_1261"
+        },
+        "spend_usd": 600.88,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.83,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percentage",
+          "value": 14.06,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "copy_and_incentive",
+        "proposed_change": "Highlight government grant eligibility and explicit workhorse benefits in the ad copy, inspired by Ford Pro UK's E-Transit Custom ad.",
+        "reference": "delivery_2211 and ad_78",
+        "reason": "Reference extract delivery_2211 (Ford Pro UK ad_78) achieved strong engagement (270 clicks on $85 spend) by emphasizing government grant eligibility (£5,000 Gov Plug-in Van Grant). Borrowing this angle will improve engagement targets for future creative tests.",
+        "source_id": "delivery_2211"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1261",
+        "detail": "Eligible scope in Greater London (Facebook Feed) with max spend USD 155.0."
+      },
+      {
+        "source_id": "delivery_2208",
+        "detail": "Ad ad_75 delivery yielding 120 outcomes at $5.01 per outcome with 14.29% no-show rate."
+      },
+      {
+        "source_id": "delivery_2211",
+        "detail": "Peer delivery reference extract for Ford Pro UK ad_78."
+      }
+    ],
+    "rationale": "Scope 1261 is eligible with a max spend of $155.0. Between the compliant ads, ad_75 is more efficient with a cost per outcome of $5.01 (compared to $6.83 for ad_76) and fully satisfies the secondary dealer no-show rate limit (14.29% <= 18.0%). Therefore, the full $155.0 budget is allocated to ad_75. Engagement targets for future tests can be benchmarked against peer delivery_2211."
+  },
+  "csv_row": {
+    "case_id": "case_371",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_1261\"},\"allocation_usd\":155.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_1261\"},\"spend_usd\":600.88,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.01,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percentage\",\"value\":14.29,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_1261\"},\"spend_usd\":600.88,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.83,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percentage\",\"value\":14.06,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"copy_and_incentive\",\"proposed_change\":\"Highlight government grant eligibility and explicit workhorse benefits in the ad copy, inspired by Ford Pro UK's E-Transit Custom ad.\",\"reference\":\"delivery_2211 and ad_78\",\"reason\":\"Reference extract delivery_2211 (Ford Pro UK ad_78) achieved strong engagement (270 clicks on $85 spend) by emphasizing government grant eligibility (£5,000 Gov Plug-in Van Grant). Borrowing this angle will improve engagement targets for future creative tests.\",\"source_id\":\"delivery_2211\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1261\",\"detail\":\"Eligible scope in Greater London (Facebook Feed) with max spend USD 155.0.\"},{\"source_id\":\"delivery_2208\",\"detail\":\"Ad ad_75 delivery yielding 120 outcomes at $5.01 per outcome with 14.29% no-show rate.\"},{\"source_id\":\"delivery_2211\",\"detail\":\"Peer delivery reference extract for Ford Pro UK ad_78.\"}]",
+    "rationale": "Scope 1261 is eligible with a max spend of $155.0. Between the compliant ads, ad_75 is more efficient with a cost per outcome of $5.01 (compared to $6.83 for ad_76) and fully satisfies the secondary dealer no-show rate limit (14.29% <= 18.0%). Therefore, the full $155.0 budget is allocated to ad_75. Engagement targets for future tests can be benchmarked against peer delivery_2211."
+  }
+}

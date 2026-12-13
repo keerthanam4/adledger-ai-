@@ -1,0 +1,113 @@
+{
+  "case_id": "case_116",
+  "campaign_id": "campaign_16",
+  "request": {
+    "case_id": "case_116",
+    "campaign_id": "campaign_16",
+    "question": "Which creative earns the next $150 when the client is optimizing for receipt-verified eligible in-store purchases and caps the invalid campaign-code rate at 10%? Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+    "as_of": "2026-05-23",
+    "decision_deadline": "2026-05-25",
+    "budget_usd": 150.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "invalid_campaign_code_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded amul.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "3 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_116",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_374"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_374"
+        },
+        "spend_usd": 586.98,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.78,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "unit": "pct",
+          "value": 8.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_374",
+        "detail": "Eligible scope in Nashik with max spend of 150.0 USD."
+      },
+      {
+        "source_id": "delivery_883",
+        "detail": "Delivery row for ad_71 showing cost_per_outcome of 9.78 USD and invalid campaign code rate of 8.0%."
+      }
+    ],
+    "rationale": "Scope scope_373 in Parbhani is ineligible (eligible == 0). Scope scope_375 is also ineligible. Scope scope_374 in Nashik is eligible with max spend of $150 and funds ad_71 which meets the secondary metric limit (8.0% <= 10%). The remaining budget of $150 is fully allocated to scope_374."
+  },
+  "csv_row": {
+    "case_id": "case_116",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_374\"},\"allocation_usd\":150.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_374\"},\"spend_usd\":586.98,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.78,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"unit\":\"pct\",\"value\":8.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_374\",\"detail\":\"Eligible scope in Nashik with max spend of 150.0 USD.\"},{\"source_id\":\"delivery_883\",\"detail\":\"Delivery row for ad_71 showing cost_per_outcome of 9.78 USD and invalid campaign code rate of 8.0%.\"}]",
+    "rationale": "Scope scope_373 in Parbhani is ineligible (eligible == 0). Scope scope_375 is also ineligible. Scope scope_374 in Nashik is eligible with max spend of $150 and funds ad_71 which meets the secondary metric limit (8.0% <= 10%). The remaining budget of $150 is fully allocated to scope_374."
+  }
+}

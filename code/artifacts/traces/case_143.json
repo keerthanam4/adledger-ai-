@@ -1,0 +1,181 @@
+{
+  "case_id": "case_143",
+  "campaign_id": "campaign_24",
+  "request": {
+    "case_id": "case_143",
+    "campaign_id": "campaign_24",
+    "question": "The client has $145 left. How many dollars can go into next week’s budget to support verified first published working projects, and how would you test the second variant later? The shared cap covers ad_113 and ad_114 together. The shared cap published and effective on 2026-01-28 was $153. The shared cap published and effective on 2026-02-03 is $145. The draft creative question is ‘when should the workflow check appear in the ad?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one first published project per builder after its URL and prescribed workflow are verified.",
+    "as_of": "2026-02-04",
+    "decision_deadline": "2026-02-07",
+    "budget_usd": 145.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "post_publish_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded lovable.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 3 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_143",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1385"
+        },
+        "allocation_usd": 82.0
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_1386"
+        },
+        "allocation_usd": 63.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1385"
+        },
+        "spend_usd": 516.95,
+        "qualifying_outcomes": 85,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.08,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "unit": "%",
+          "value": 7.69,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_1386"
+        },
+        "spend_usd": 516.95,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.4,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "unit": "%",
+          "value": 7.45,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "element": "workflow_check_timing",
+        "proposed_change": "Test shifting the workflow check appearance timestamp in the ad creative.",
+        "reference": "00:01-00:06",
+        "reason": "Addresses draft creative question on when the workflow check should appear in the ad.",
+        "source_id": "ad-limit_498"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": null,
+        "status": "proposed",
+        "arms": [
+          "Arm 1: Standard workflow check appearance",
+          "Arm 2: Early workflow check appearance"
+        ],
+        "varied": "Workflow check timing in ad",
+        "held_fixed": "Audience, placement, offer, destination, and CTA",
+        "decision_rule": "Select timing variant yielding lower cost per outcome while keeping verification failure rate <=10.0%",
+        "estimated_cost_usd": 40.0,
+        "available_for_test_usd": 145.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1385",
+        "detail": "Eligible scope in US Northeast with max spend USD 110.0."
+      },
+      {
+        "source_id": "scope_1386",
+        "detail": "Eligible scope in US West Coast with max spend USD 90.0."
+      },
+      {
+        "source_id": "ad-limit_498",
+        "detail": "Current signed spend clearance of $82.0 for ad_113 in scope_1385."
+      },
+      {
+        "source_id": "ad-limit_499",
+        "detail": "Current signed spend clearance of $63.0 for ad_114 in scope_1386."
+      }
+    ],
+    "rationale": "For case_143, both scopes (scope_1385 and scope_1386) are eligible. Ad limits restrict ad_113 in scope_1385 to $82.0 and ad_114 in scope_1386 to $63.0. Allocating $82.0 to ad_113 and $63.0 to ad_114 totals exactly the $145.0 budget. Both comply with secondary failure rate limits (<=10.0%)."
+  },
+  "csv_row": {
+    "case_id": "case_143",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1385\"},\"allocation_usd\":82.0},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1386\"},\"allocation_usd\":63.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1385\"},\"spend_usd\":516.95,\"qualifying_outcomes\":85,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.08,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"%\",\"value\":7.69,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1386\"},\"spend_usd\":516.95,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.4,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"%\",\"value\":7.45,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_113\",\"element\":\"workflow_check_timing\",\"proposed_change\":\"Test shifting the workflow check appearance timestamp in the ad creative.\",\"reference\":\"00:01-00:06\",\"reason\":\"Addresses draft creative question on when the workflow check should appear in the ad.\",\"source_id\":\"ad-limit_498\"}]",
+    "comparisons_json": "[{\"comparison_id\":null,\"status\":\"proposed\",\"arms\":[\"Arm 1: Standard workflow check appearance\",\"Arm 2: Early workflow check appearance\"],\"varied\":\"Workflow check timing in ad\",\"held_fixed\":\"Audience, placement, offer, destination, and CTA\",\"decision_rule\":\"Select timing variant yielding lower cost per outcome while keeping verification failure rate <=10.0%\",\"estimated_cost_usd\":40.0,\"available_for_test_usd\":145.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1385\",\"detail\":\"Eligible scope in US Northeast with max spend USD 110.0.\"},{\"source_id\":\"scope_1386\",\"detail\":\"Eligible scope in US West Coast with max spend USD 90.0.\"},{\"source_id\":\"ad-limit_498\",\"detail\":\"Current signed spend clearance of $82.0 for ad_113 in scope_1385.\"},{\"source_id\":\"ad-limit_499\",\"detail\":\"Current signed spend clearance of $63.0 for ad_114 in scope_1386.\"}]",
+    "rationale": "For case_143, both scopes (scope_1385 and scope_1386) are eligible. Ad limits restrict ad_113 in scope_1385 to $82.0 and ad_114 in scope_1386 to $63.0. Allocating $82.0 to ad_113 and $63.0 to ad_114 totals exactly the $145.0 budget. Both comply with secondary failure rate limits (<=10.0%)."
+  }
+}

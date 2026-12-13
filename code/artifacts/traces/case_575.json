@@ -1,0 +1,186 @@
+{
+  "case_id": "case_575",
+  "campaign_id": "campaign_07",
+  "request": {
+    "case_id": "case_575",
+    "campaign_id": "campaign_07",
+    "question": "The latest performance deck credits one creative for retained eligible case orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+    "as_of": "2026-05-14",
+    "decision_deadline": "2026-05-16",
+    "budget_usd": 150.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_stack_case_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_case_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded dailyobjects.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 2 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": false,
+      "errors": [
+        "Combined scope spend $115.0 in scope_1029 exceeds scope cap $75.0."
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1029"
+        },
+        "allocation_usd": 75.0
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1030"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 40.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1029"
+        },
+        "spend_usd": 521.36,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.26,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "pct",
+          "value": 8.51,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1030"
+        },
+        "spend_usd": 553.92,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.29,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "pct",
+          "value": 7.76,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1029"
+        },
+        "spend_usd": 521.36,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.66,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "pct",
+          "value": 7.55,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1029",
+        "detail": "Mumbai scope eligible with max spend USD 75.0."
+      },
+      {
+        "source_id": "scope_1030",
+        "detail": "Delhi NCR scope eligible with max spend USD 35.0."
+      },
+      {
+        "source_id": "delivery_1877",
+        "detail": "Delivery record for ad_34 in Mumbai showing USD 3.26 cost per outcome."
+      },
+      {
+        "source_id": "delivery_1879",
+        "detail": "Delivery record for ad_34 in Delhi NCR showing USD 6.29 cost per outcome."
+      }
+    ],
+    "rationale": "Scopes 1029 (Mumbai, max USD 75.0) and 1030 (Delhi NCR, max USD 35.0) are both eligible. For each scope, we pick the single best eligible and compliant ad (ad_34 in both scopes) and fund it up to its maximum scope cap (USD 75.0 for scope_1029 and USD 35.0 for scope_1030). This totals USD 110.0 in allocated spend. The remaining USD 40.0 of the USD 150.0 budget cannot exceed the individual scope max spend caps (since scope_1029 is already fully funded at its USD 75.0 cap) and is therefore left unallocated to respect scope constraints."
+  },
+  "csv_row": {
+    "case_id": "case_575",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_1029\"},\"allocation_usd\":75.0},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_1030\"},\"allocation_usd\":35.0}]",
+    "unallocated_budget_usd": "40",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_1029\"},\"spend_usd\":521.36,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.26,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"unit\":\"pct\",\"value\":8.51,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_1030\"},\"spend_usd\":553.92,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.29,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"unit\":\"pct\",\"value\":7.76,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_1029\"},\"spend_usd\":521.36,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.66,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"unit\":\"pct\",\"value\":7.55,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1029\",\"detail\":\"Mumbai scope eligible with max spend USD 75.0.\"},{\"source_id\":\"scope_1030\",\"detail\":\"Delhi NCR scope eligible with max spend USD 35.0.\"},{\"source_id\":\"delivery_1877\",\"detail\":\"Delivery record for ad_34 in Mumbai showing USD 3.26 cost per outcome.\"},{\"source_id\":\"delivery_1879\",\"detail\":\"Delivery record for ad_34 in Delhi NCR showing USD 6.29 cost per outcome.\"}]",
+    "rationale": "Scopes 1029 (Mumbai, max USD 75.0) and 1030 (Delhi NCR, max USD 35.0) are both eligible. For each scope, we pick the single best eligible and compliant ad (ad_34 in both scopes) and fund it up to its maximum scope cap (USD 75.0 for scope_1029 and USD 35.0 for scope_1030). This totals USD 110.0 in allocated spend. The remaining USD 40.0 of the USD 150.0 budget cannot exceed the individual scope max spend caps (since scope_1029 is already fully funded at its USD 75.0 cap) and is therefore left unallocated to respect scope constraints."
+  }
+}

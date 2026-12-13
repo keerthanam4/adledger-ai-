@@ -1,0 +1,157 @@
+{
+  "case_id": "case_200",
+  "campaign_id": "campaign_18",
+  "request": {
+    "case_id": "case_200",
+    "campaign_id": "campaign_18",
+    "question": "Review the A/B report for fulfilled first grocery orders. Can the team apply the proposed creative edit in Atlanta before the next flight? Count one paid and fulfilled first grocery order per eligible customer.",
+    "as_of": "2026-07-04",
+    "decision_deadline": "2026-07-08",
+    "budget_usd": 160.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded amazon.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_200",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_200"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_200"
+        },
+        "spend_usd": 790.32,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.13,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "unit": "pct",
+          "value": 8.85,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_170",
+        "scope": {
+          "scope_id": "scope_200"
+        },
+        "spend_usd": 790.32,
+        "qualifying_outcomes": 132,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.99,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "unit": "pct",
+          "value": null,
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_200",
+        "status": "analyzed",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": "Added an opening line to existing ad copy.",
+        "held_fixed": "Audience eligibility, platform/placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.",
+        "finding": "Ad ad_170 showed lower cost per outcome but its secondary metric (substitution_rate) is pending and unconfirmed as of as_of (2026-07-04), violating compliance rules for allocation."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_200",
+        "detail": "Atlanta scope eligible with USD 160 max spend."
+      },
+      {
+        "source_id": "delivery_634",
+        "detail": "Ad ad_81 is fully confirmed with 10.13 CPO and 8.85% substitution rate meeting limits."
+      },
+      {
+        "source_id": "delivery_635",
+        "detail": "Ad ad_170 secondary metric status is pending with settles_on: 2026-07-09, making it ineligible for funding as of as_of."
+      }
+    ],
+    "rationale": "While ad_170 has a lower cost per outcome ($5.99), its secondary metric (substitution_rate) is `pending` with settlement on 2026-07-09 (after `as_of` 2026-07-04). Per critical rule #2, ads with pending secondary metrics cannot be funded. Therefore, ad_81 is the only eligible and compliant ad in scope scope_200, receiving the full $160 budget."
+  },
+  "csv_row": {
+    "case_id": "case_200",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_200\"},\"allocation_usd\":160.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_200\"},\"spend_usd\":790.32,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.13,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"pct\",\"value\":8.85,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_170\",\"scope\":{\"scope_id\":\"scope_200\"},\"spend_usd\":790.32,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.99,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"pct\",\"value\":null,\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":null}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_200\",\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":\"Added an opening line to existing ad copy.\",\"held_fixed\":\"Audience eligibility, platform/placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\",\"finding\":\"Ad ad_170 showed lower cost per outcome but its secondary metric (substitution_rate) is pending and unconfirmed as of as_of (2026-07-04), violating compliance rules for allocation.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_200\",\"detail\":\"Atlanta scope eligible with USD 160 max spend.\"},{\"source_id\":\"delivery_634\",\"detail\":\"Ad ad_81 is fully confirmed with 10.13 CPO and 8.85% substitution rate meeting limits.\"},{\"source_id\":\"delivery_635\",\"detail\":\"Ad ad_170 secondary metric status is pending with settles_on: 2026-07-09, making it ineligible for funding as of as_of.\"}]",
+    "rationale": "While ad_170 has a lower cost per outcome ($5.99), its secondary metric (substitution_rate) is `pending` with settlement on 2026-07-09 (after `as_of` 2026-07-04). Per critical rule #2, ads with pending secondary metrics cannot be funded. Therefore, ad_81 is the only eligible and compliant ad in scope scope_200, receiving the full $160 budget."
+  }
+}

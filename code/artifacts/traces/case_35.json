@@ -1,0 +1,148 @@
+{
+  "case_id": "case_35",
+  "campaign_id": "campaign_17",
+  "request": {
+    "case_id": "case_35",
+    "campaign_id": "campaign_17",
+    "question": "The cheaper West Midlands Renault dealer has stopped taking appointments. Use the two signed ad limits to place today's $70. Then tell the dealer which route you would ask to reopen to absorb the unused money and support that request with the historical cost per attended drive for both ads. Treat an attended drive in the featured trim as one result per eligible business.",
+    "as_of": "2026-04-15",
+    "decision_deadline": "2026-04-19",
+    "budget_usd": 70.0,
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "dealer_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 18.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded renault.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "1 scopes, 2 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_35",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_126"
+        },
+        "allocation_usd": 50.0
+      }
+    ],
+    "unallocated_budget_usd": 20.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_126"
+        },
+        "spend_usd": 45.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "pct",
+          "value": 10.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_126"
+        },
+        "spend_usd": 60.0,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "pct",
+          "value": 10.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_126",
+        "detail": "West Midlands scope max spend is $70.0."
+      },
+      {
+        "source_id": "ad-limit_07",
+        "detail": "ad_75 in scope_126 has max spend $0.0 because the dealer has no remaining eligible appointments."
+      },
+      {
+        "source_id": "ad-limit_08",
+        "detail": "ad_76 in scope_126 has max spend $50.0."
+      },
+      {
+        "source_id": "delivery_521",
+        "detail": "ad_75 historical CPO is $3.00."
+      },
+      {
+        "source_id": "delivery_522",
+        "detail": "ad_76 historical CPO is $5.00."
+      }
+    ],
+    "rationale": "In case_35, budget is $70.0 for scope_126. ad_75 is restricted to $0.0 by `ad-limit_07` (no remaining appointments). ad_76 is limited to $50.0 by `ad-limit_08`. We allocate $50.0 to ad_76. The remaining $20.0 cannot be spent due to ad limits and is left as unallocated_budget_usd ($20.0). To absorb the unused money in future, we would ask the dealer on ad_75's route to reopen appointments, supporting the request with historical CPO data ($3.00 for ad_75 vs $5.00 for ad_76)."
+  },
+  "csv_row": {
+    "case_id": "case_35",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_126\"},\"allocation_usd\":50.0}]",
+    "unallocated_budget_usd": "20",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_126\"},\"spend_usd\":45.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"pct\",\"value\":10.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_126\"},\"spend_usd\":60.0,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"pct\",\"value\":10.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_126\",\"detail\":\"West Midlands scope max spend is $70.0.\"},{\"source_id\":\"ad-limit_07\",\"detail\":\"ad_75 in scope_126 has max spend $0.0 because the dealer has no remaining eligible appointments.\"},{\"source_id\":\"ad-limit_08\",\"detail\":\"ad_76 in scope_126 has max spend $50.0.\"},{\"source_id\":\"delivery_521\",\"detail\":\"ad_75 historical CPO is $3.00.\"},{\"source_id\":\"delivery_522\",\"detail\":\"ad_76 historical CPO is $5.00.\"}]",
+    "rationale": "In case_35, budget is $70.0 for scope_126. ad_75 is restricted to $0.0 by `ad-limit_07` (no remaining appointments). ad_76 is limited to $50.0 by `ad-limit_08`. We allocate $50.0 to ad_76. The remaining $20.0 cannot be spent due to ad limits and is left as unallocated_budget_usd ($20.0). To absorb the unused money in future, we would ask the dealer on ad_75's route to reopen appointments, supporting the request with historical CPO data ($3.00 for ad_75 vs $5.00 for ad_76)."
+  }
+}

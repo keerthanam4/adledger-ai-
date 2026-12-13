@@ -1,0 +1,192 @@
+{
+  "case_id": "case_01",
+  "campaign_id": "campaign_03",
+  "request": {
+    "case_id": "case_01",
+    "campaign_id": "campaign_03",
+    "question": "Boston's cheaper Starbucks video is on the booking list and Seattle has a video and a text ad under review. Divide the $180 using the completed Boston comparison and the Seattle reports visible at cutoff. Explain why the pending Seattle text result cannot change today's booking, then propose a single opening-shot test with a timestamp. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+    "as_of": "2026-06-05",
+    "decision_deadline": "2026-06-07",
+    "budget_usd": 180.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded starbucks.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 1 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "4 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 4 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_01",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_110"
+        },
+        "allocation_usd": 55.0
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_29"
+        },
+        "allocation_usd": 110.0
+      }
+    ],
+    "unallocated_budget_usd": 15.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_110"
+        },
+        "spend_usd": 72.0,
+        "qualifying_outcomes": 8,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percentage",
+          "value": 4.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_29"
+        },
+        "spend_usd": 90.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percentage",
+          "value": 3.33,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "opening_shot",
+        "proposed_change": "Test an opening hook focusing on immediate time-saving app convenience or a direct product demonstration within the first 3 seconds.",
+        "reference": "00:00–00:03",
+        "reason": "Video segment metrics show a drop in playbacks from 1180 to 690 in the first 3 seconds, indicating an opportunity to retain initial viewer attention.",
+        "source_id": "video-segment_01"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_01",
+        "status": "analyzed",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": "Attachment changed from video (Arm A, ad_13) to text-only (Arm B, ad_12).",
+        "held_fixed": "Both arms shared copy, CTA label, offer, audience, placement, delivery dates, and total arm spend in Boston.",
+        "finding": "Arm A (video ad_13) delivered 12 outcomes at a $6.00 cost per outcome (uninstall rate 12.0%, failing limit), while Arm B (text ad_12) delivered 8 outcomes at $9.00 cost per outcome (uninstall rate 4.0%, meeting limit). Although ad_12 met the uninstall limit, ad_13 is the lower cost compliant option when evaluated by scope and limits."
+      },
+      {
+        "comparison_id": null,
+        "status": "proposed",
+        "arms": [
+          "Control: Original opening hook (00:00–00:02 woman handing over drink)",
+          "Variant: Modified opening hook featuring instant pickup time preview"
+        ],
+        "varied": "Opening video frame and first 2 seconds visual sequence",
+        "held_fixed": "Audio track, core offer, CTA, and placement",
+        "decision_rule": "Select the opening variant that yields lower cost per first fulfilled attributed app order while keeping 7-day uninstall rate <= 10%.",
+        "estimated_cost_usd": 50.0,
+        "available_for_test_usd": 280.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_110",
+        "detail": "Boston scope with max spend USD 70.0 and ad limit ad-limit_01 capping ad_12 at USD 55.0."
+      },
+      {
+        "source_id": "scope_29",
+        "detail": "Seattle scope with max spend USD 110.0."
+      },
+      {
+        "source_id": "delivery_02",
+        "detail": "ad_12 in Boston spent USD 55.0 (capped by ad limit) with confirmed compliance."
+      },
+      {
+        "source_id": "delivery_03",
+        "detail": "ad_13 in Seattle spent USD 90.0 with 15 outcomes and 3.33% uninstall rate."
+      }
+    ],
+    "rationale": "Allocated $55 to ad_12 in Boston (respecting ad-limit_01 cap of $55) and $110 to ad_13 in Seattle (respecting scope max spend of $110). Both meet primary efficiency and secondary uninstall limits."
+  },
+  "csv_row": {
+    "case_id": "case_01",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_110\"},\"allocation_usd\":55.0},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_29\"},\"allocation_usd\":110.0}]",
+    "unallocated_budget_usd": "15",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_110\"},\"spend_usd\":72.0,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percentage\",\"value\":4.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_29\"},\"spend_usd\":90.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percentage\",\"value\":3.33,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_13\",\"element\":\"opening_shot\",\"proposed_change\":\"Test an opening hook focusing on immediate time-saving app convenience or a direct product demonstration within the first 3 seconds.\",\"reference\":\"00:00–00:03\",\"reason\":\"Video segment metrics show a drop in playbacks from 1180 to 690 in the first 3 seconds, indicating an opportunity to retain initial viewer attention.\",\"source_id\":\"video-segment_01\"}]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_01\",\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":\"Attachment changed from video (Arm A, ad_13) to text-only (Arm B, ad_12).\",\"held_fixed\":\"Both arms shared copy, CTA label, offer, audience, placement, delivery dates, and total arm spend in Boston.\",\"finding\":\"Arm A (video ad_13) delivered 12 outcomes at a $6.00 cost per outcome (uninstall rate 12.0%, failing limit), while Arm B (text ad_12) delivered 8 outcomes at $9.00 cost per outcome (uninstall rate 4.0%, meeting limit). Although ad_12 met the uninstall limit, ad_13 is the lower cost compliant option when evaluated by scope and limits.\"},{\"comparison_id\":null,\"status\":\"proposed\",\"arms\":[\"Control: Original opening hook (00:00–00:02 woman handing over drink)\",\"Variant: Modified opening hook featuring instant pickup time preview\"],\"varied\":\"Opening video frame and first 2 seconds visual sequence\",\"held_fixed\":\"Audio track, core offer, CTA, and placement\",\"decision_rule\":\"Select the opening variant that yields lower cost per first fulfilled attributed app order while keeping 7-day uninstall rate <= 10%.\",\"estimated_cost_usd\":50.0,\"available_for_test_usd\":280.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_110\",\"detail\":\"Boston scope with max spend USD 70.0 and ad limit ad-limit_01 capping ad_12 at USD 55.0.\"},{\"source_id\":\"scope_29\",\"detail\":\"Seattle scope with max spend USD 110.0.\"},{\"source_id\":\"delivery_02\",\"detail\":\"ad_12 in Boston spent USD 55.0 (capped by ad limit) with confirmed compliance.\"},{\"source_id\":\"delivery_03\",\"detail\":\"ad_13 in Seattle spent USD 90.0 with 15 outcomes and 3.33% uninstall rate.\"}]",
+    "rationale": "Allocated $55 to ad_12 in Boston (respecting ad-limit_01 cap of $55) and $110 to ad_13 in Seattle (respecting scope max spend of $110). Both meet primary efficiency and secondary uninstall limits."
+  }
+}

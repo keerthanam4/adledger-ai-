@@ -1,0 +1,158 @@
+{
+  "case_id": "case_55",
+  "campaign_id": "campaign_10",
+  "request": {
+    "case_id": "case_55",
+    "campaign_id": "campaign_10",
+    "question": "The client asks whether to revise the next creative after a disappointing launch for unique confirmed AI factory guide downloads. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+    "as_of": "2026-08-19",
+    "decision_deadline": "2026-08-22",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "failed_guide_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded nvidia.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 1 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_55",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_338"
+        },
+        "allocation_usd": 60.0
+      }
+    ],
+    "unallocated_budget_usd": 60.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_338"
+        },
+        "spend_usd": 266.9,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percentage",
+          "value": 5.52,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_338"
+        },
+        "spend_usd": 316.95,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.28,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percentage",
+          "value": 5.31,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "element": "ad_copy / creative variant",
+        "proposed_change": "Recommend a follow-up creative test or revision for ad_46 since the current cohort has a settled count of zero qualifying outcomes.",
+        "reference": "delivery_828",
+        "reason": "Current cohort achieved zero qualifying outcomes after reconciliation.",
+        "source_id": "outcome-report_1661"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_338",
+        "detail": "Scope 338 is eligible with max spend USD 120.0."
+      },
+      {
+        "source_id": "ad-limit_72",
+        "detail": "Ad limit restricts ad_47 to USD 60.0 max spend."
+      },
+      {
+        "source_id": "delivery_828",
+        "detail": "Ad 46 achieved 0 qualifying outcomes."
+      },
+      {
+        "source_id": "delivery_829",
+        "detail": "Ad 47 achieved 60 qualifying outcomes at USD 5.28 per outcome."
+      }
+    ],
+    "rationale": "Ad_46 has a settled count of zero qualifying outcomes. Ad_47 is compliant and efficient with a cost per outcome of $5.28, capped at $60.00 by ad limit. Remaining $60.00 is left unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_55",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_338\"},\"allocation_usd\":60.0}]",
+    "unallocated_budget_usd": "60",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_338\"},\"spend_usd\":266.9,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"unavailable\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percentage\",\"value\":5.52,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_338\"},\"spend_usd\":316.95,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.28,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percentage\",\"value\":5.31,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_46\",\"element\":\"ad_copy / creative variant\",\"proposed_change\":\"Recommend a follow-up creative test or revision for ad_46 since the current cohort has a settled count of zero qualifying outcomes.\",\"reference\":\"delivery_828\",\"reason\":\"Current cohort achieved zero qualifying outcomes after reconciliation.\",\"source_id\":\"outcome-report_1661\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_338\",\"detail\":\"Scope 338 is eligible with max spend USD 120.0.\"},{\"source_id\":\"ad-limit_72\",\"detail\":\"Ad limit restricts ad_47 to USD 60.0 max spend.\"},{\"source_id\":\"delivery_828\",\"detail\":\"Ad 46 achieved 0 qualifying outcomes.\"},{\"source_id\":\"delivery_829\",\"detail\":\"Ad 47 achieved 60 qualifying outcomes at USD 5.28 per outcome.\"}]",
+    "rationale": "Ad_46 has a settled count of zero qualifying outcomes. Ad_47 is compliant and efficient with a cost per outcome of $5.28, capped at $60.00 by ad limit. Remaining $60.00 is left unallocated."
+  }
+}

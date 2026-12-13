@@ -1,0 +1,176 @@
+{
+  "case_id": "case_446",
+  "campaign_id": "campaign_22",
+  "request": {
+    "case_id": "case_446",
+    "campaign_id": "campaign_22",
+    "question": "CHAGEE wants to know whether a larger product crop helps people place and collect an oolong tiramisu drink order. Design a test for the next pickup flight. Use the mature evidence to fund the approved rollout placements in Los Angeles and Orange County up to their applicable caps. Assess a separate test slot in Los Angeles using the balance after those rollout allocations. A useful comparison requires at least $27 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+    "as_of": "2026-07-22",
+    "decision_deadline": "2026-07-24",
+    "budget_usd": 176.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "paid_pickup_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded chagee.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 2 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_446",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_323"
+        },
+        "allocation_usd": 51.0
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_324"
+        },
+        "allocation_usd": 71.0
+      }
+    ],
+    "unallocated_budget_usd": 54.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_323"
+        },
+        "spend_usd": 106.0,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.05,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "pct",
+          "value": 4.17,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit_pct": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_324"
+        },
+        "spend_usd": 106.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.07,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "pct",
+          "value": 6.67,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit_pct": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "comparison_id": null,
+        "status": "proposed",
+        "arms": [
+          "Arm A: standard product crop / presentation",
+          "Arm B: larger or varied product crop showing oolong tiramisu drink"
+        ],
+        "varied": "Product crop and featured drink emphasis",
+        "held_fixed": "Platform, region, audience, and total test budget",
+        "estimated_cost_usd": 54.0,
+        "available_for_test_usd": 54.0,
+        "fits_budget": true,
+        "fits_deadline": true,
+        "decision_rule": "Switch if Arm B achieves a lower cost per fulfilled oolong tiramisu order while maintaining cancellation rates <= 8.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_323",
+        "detail": "Los Angeles Facebook feed scope with max spend USD 86.0 and ad limit USD 51.0."
+      },
+      {
+        "source_id": "scope_324",
+        "detail": "Orange County Facebook feed scope with max spend USD 71.0."
+      },
+      {
+        "source_id": "ad-limit_64",
+        "detail": "Signed placement clearance caps ad_102 on scope_323 at USD 51.0."
+      },
+      {
+        "source_id": "delivery_804",
+        "detail": "ad_102 delivery in scope_323 compliant with $5.05 cost per outcome."
+      },
+      {
+        "source_id": "delivery_805",
+        "detail": "ad_101 delivery in scope_324 compliant with $7.07 cost per outcome."
+      }
+    ],
+    "rationale": "For case_446, rollout allocations are funded up to applicable caps: ad_102 on scope_323 is capped at USD 51.0 (ad-limit_64), and ad_101 on scope_324 is funded up to its scope max of USD 71.0. Total rollout allocation is USD 122.0. With a total budget of USD 176.0, the remaining balance of USD 54.0 is assessed for a separate test slot in Los Angeles comparing product crops, fully satisfying the USD 27 per arm minimum requirement."
+  },
+  "csv_row": {
+    "case_id": "case_446",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_323\"},\"allocation_usd\":51.0},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_324\"},\"allocation_usd\":71.0}]",
+    "unallocated_budget_usd": "54",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_323\"},\"spend_usd\":106.0,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.05,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"pct\",\"value\":4.17,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit_pct\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_324\"},\"spend_usd\":106.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.07,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"pct\",\"value\":6.67,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit_pct\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"comparison_id\":null,\"status\":\"proposed\",\"arms\":[\"Arm A: standard product crop / presentation\",\"Arm B: larger or varied product crop showing oolong tiramisu drink\"],\"varied\":\"Product crop and featured drink emphasis\",\"held_fixed\":\"Platform, region, audience, and total test budget\",\"estimated_cost_usd\":54.0,\"available_for_test_usd\":54.0,\"fits_budget\":true,\"fits_deadline\":true,\"decision_rule\":\"Switch if Arm B achieves a lower cost per fulfilled oolong tiramisu order while maintaining cancellation rates <= 8.0%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_323\",\"detail\":\"Los Angeles Facebook feed scope with max spend USD 86.0 and ad limit USD 51.0.\"},{\"source_id\":\"scope_324\",\"detail\":\"Orange County Facebook feed scope with max spend USD 71.0.\"},{\"source_id\":\"ad-limit_64\",\"detail\":\"Signed placement clearance caps ad_102 on scope_323 at USD 51.0.\"},{\"source_id\":\"delivery_804\",\"detail\":\"ad_102 delivery in scope_323 compliant with $5.05 cost per outcome.\"},{\"source_id\":\"delivery_805\",\"detail\":\"ad_101 delivery in scope_324 compliant with $7.07 cost per outcome.\"}]",
+    "rationale": "For case_446, rollout allocations are funded up to applicable caps: ad_102 on scope_323 is capped at USD 51.0 (ad-limit_64), and ad_101 on scope_324 is funded up to its scope max of USD 71.0. Total rollout allocation is USD 122.0. With a total budget of USD 176.0, the remaining balance of USD 54.0 is assessed for a separate test slot in Los Angeles comparing product crops, fully satisfying the USD 27 per arm minimum requirement."
+  }
+}

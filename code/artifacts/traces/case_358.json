@@ -1,0 +1,149 @@
+{
+  "case_id": "case_358",
+  "campaign_id": "campaign_30",
+  "request": {
+    "case_id": "case_358",
+    "campaign_id": "campaign_30",
+    "question": "Which GitHub creative can we extend for developers in the Northeast? The practice workspace quality floor governs eligibility. Then rank on cost per verified first assigned workflow after an attributed install. The audited rate must be at least 82%. Divide audited first workflow starts in the developer’s assigned practice organization by all audited first workflow starts after attributed installs. The audit includes starts that never reach verification.",
+    "as_of": "2026-11-13",
+    "decision_deadline": "2026-11-16",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "correct_practice_org_share_of_workflow_starts",
+    "secondary_operator": ">=",
+    "secondary_limit_pct": 82.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded github.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_358",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_509"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_509"
+        },
+        "spend_usd": 496.0,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.51,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "correct_practice_org_share_of_workflow_starts",
+          "unit": "pct",
+          "value": 84.44,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 82.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_509"
+        },
+        "spend_usd": 496.0,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.13,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "correct_practice_org_share_of_workflow_starts",
+          "unit": "pct",
+          "value": 78.16,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 82.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_140",
+        "element": "ad_copy",
+        "proposed_change": "Extend multi-repo scaling narrative and practice org verification instructions for Northeast developer audiences.",
+        "reference": "media/github/one-patch-every-repo-1029248403561261.mp4",
+        "reason": "ad_140 meets the quality floor requirement (84.44% >= 82.0%), whereas ad_139 fails secondary threshold (78.16%).",
+        "source_id": "delivery_1090"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_509",
+        "detail": "Eligible scope in US / Northeast with max spend USD 130.0."
+      },
+      {
+        "source_id": "delivery_1089",
+        "detail": "ad_139 failed secondary metric limit (78.16% < 82.0%)."
+      },
+      {
+        "source_id": "delivery_1090",
+        "detail": "ad_140 met secondary metric limit (84.44% >= 82.0%) with confirmed cost per outcome of $5.51."
+      }
+    ],
+    "rationale": "Ad ad_139 is disqualified because its secondary metric (correct practice org share of workflow starts) is 78.16%, failing the >= 82.0% limit. Ad ad_140 is eligible and compliant, achieving 84.44% on the secondary metric and $5.51 cost per outcome. We allocate the full USD 130.0 budget to ad_140."
+  },
+  "csv_row": {
+    "case_id": "case_358",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_509\"},\"allocation_usd\":130.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_509\"},\"spend_usd\":496.0,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.51,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"correct_practice_org_share_of_workflow_starts\",\"unit\":\"pct\",\"value\":84.44,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":82.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_509\"},\"spend_usd\":496.0,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.13,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"correct_practice_org_share_of_workflow_starts\",\"unit\":\"pct\",\"value\":78.16,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":82.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_140\",\"element\":\"ad_copy\",\"proposed_change\":\"Extend multi-repo scaling narrative and practice org verification instructions for Northeast developer audiences.\",\"reference\":\"media/github/one-patch-every-repo-1029248403561261.mp4\",\"reason\":\"ad_140 meets the quality floor requirement (84.44% >= 82.0%), whereas ad_139 fails secondary threshold (78.16%).\",\"source_id\":\"delivery_1090\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_509\",\"detail\":\"Eligible scope in US / Northeast with max spend USD 130.0.\"},{\"source_id\":\"delivery_1089\",\"detail\":\"ad_139 failed secondary metric limit (78.16% < 82.0%).\"},{\"source_id\":\"delivery_1090\",\"detail\":\"ad_140 met secondary metric limit (84.44% >= 82.0%) with confirmed cost per outcome of $5.51.\"}]",
+    "rationale": "Ad ad_139 is disqualified because its secondary metric (correct practice org share of workflow starts) is 78.16%, failing the >= 82.0% limit. Ad ad_140 is eligible and compliant, achieving 84.44% on the secondary metric and $5.51 cost per outcome. We allocate the full USD 130.0 budget to ad_140."
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "case_id": "case_433",
+  "campaign_id": "campaign_05",
+  "request": {
+    "case_id": "case_433",
+    "campaign_id": "campaign_05",
+    "question": "Postman needs its US general-guide rollout and an A/B design for a first line aimed at platform engineering leads. Keep the general PDF and current CTA. Use the signed test inventory, choose the largest feasible slot with a settled result by February 25, or explain what inventory or timing change would make a trial possible. Credit the first confirmed delivery of the advertised guide per eligible person.",
+    "as_of": "2026-02-22",
+    "decision_deadline": "2026-02-25",
+    "budget_usd": 140.0,
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "failed_guide_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded postman.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "4 scopes, 2 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "4 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_433",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_253"
+        },
+        "allocation_usd": 110.0
+      }
+    ],
+    "unallocated_budget_usd": 30.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_253"
+        },
+        "spend_usd": 110.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.29,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 5.56,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit_ms": null,
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_253",
+        "detail": "Eligible scope in US for platform engineering leads on Facebook feed desktop."
+      },
+      {
+        "source_id": "ad-limit_698",
+        "detail": "Ad limit and slot specification details for ad_24."
+      },
+      {
+        "source_id": "delivery_715",
+        "detail": "Historical delivery performance for ad_24 showing $5.29 cost per outcome and 5.56% failed delivery rate."
+      }
+    ],
+    "rationale": "For case_433, scope_253 is the only eligible scope. Ad ad_24 is compliant and meets secondary metric limits with a confirmed cost per outcome of $5.29. Funding ad_24 up to its max spend of $110.0 leaves $30.0 unallocated out of the $140.0 budget."
+  },
+  "csv_row": {
+    "case_id": "case_433",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_253\"},\"allocation_usd\":110.0}]",
+    "unallocated_budget_usd": "30",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_253\"},\"spend_usd\":110.0,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.29,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":5.56,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit_ms\":null,\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_253\",\"detail\":\"Eligible scope in US for platform engineering leads on Facebook feed desktop.\"},{\"source_id\":\"ad-limit_698\",\"detail\":\"Ad limit and slot specification details for ad_24.\"},{\"source_id\":\"delivery_715\",\"detail\":\"Historical delivery performance for ad_24 showing $5.29 cost per outcome and 5.56% failed delivery rate.\"}]",
+    "rationale": "For case_433, scope_253 is the only eligible scope. Ad ad_24 is compliant and meets secondary metric limits with a confirmed cost per outcome of $5.29. Funding ad_24 up to its max spend of $110.0 leaves $30.0 unallocated out of the $140.0 budget."
+  }
+}

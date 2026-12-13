@@ -1,0 +1,220 @@
+{
+  "case_id": "case_18",
+  "campaign_id": "campaign_17",
+  "request": {
+    "case_id": "case_18",
+    "campaign_id": "campaign_17",
+    "question": "Renault's dealer review wants to turn the next media reservation into attended Kangoo E-Tech drives. Use the approved Greater London and West Midlands reports. Translate the two funded dealers' reviewed no-show counts into attendance rates so the sales team can see the difference from raw booking volume. Credit the dealer for one eligible business per attended appointment in the featured Kangoo E-Tech trim.",
+    "as_of": "2026-04-13",
+    "decision_deadline": "2026-04-17",
+    "budget_usd": 200.0,
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "dealer_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 18.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded renault.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "4 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "16 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_18",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_122"
+        },
+        "allocation_usd": 68.0
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_12"
+        },
+        "allocation_usd": 78.0
+      }
+    ],
+    "unallocated_budget_usd": 54.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_122"
+        },
+        "spend_usd": 71.0,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.92,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percentage",
+          "value": 7.69,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_79",
+        "scope": {
+          "scope_id": "scope_122"
+        },
+        "spend_usd": 77.0,
+        "qualifying_outcomes": 7,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 11.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percentage",
+          "value": 12.5,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_12"
+        },
+        "spend_usd": 50.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.85,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percentage",
+          "value": 7.14,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_79",
+        "scope": {
+          "scope_id": "scope_12"
+        },
+        "spend_usd": 79.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.27,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percentage",
+          "value": 16.67,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_80",
+        "scope": {
+          "scope_id": "scope_12"
+        },
+        "spend_usd": 71.0,
+        "qualifying_outcomes": 6,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 11.83,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percentage",
+          "value": 14.29,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_122",
+        "detail": "Scope 122 in Greater London is eligible with max spend USD 68.0."
+      },
+      {
+        "source_id": "scope_12",
+        "detail": "Scope 12 in West Midlands is eligible with max spend USD 78.0."
+      },
+      {
+        "source_id": "delivery_286",
+        "detail": "ad_75 in scope_122 achieved cost_per_outcome USD 5.92 and confirmed no-show rate 7.69% (meets <= 18%)."
+      },
+      {
+        "source_id": "delivery_294",
+        "detail": "ad_76 in scope_12 achieved cost_per_outcome USD 3.85 and confirmed no-show rate 7.14% (meets <= 18%)."
+      }
+    ],
+    "rationale": "For Renault (case_18), we fund the eligible Greater London (scope_122) and West Midlands (scope_12) scopes. In scope_122, ad_75 is the best compliant ad (cost per outcome USD 5.92, no-show rate 7.69%), funded up to scope max USD 68.0. In scope_12, ad_76 is the best compliant ad (cost per outcome USD 3.85, no-show rate 7.14%), funded up to scope max USD 78.0. Total allocated spend is $146.0, leaving $54.0 unallocated from the $200 budget due to scope maximum spend caps."
+  },
+  "csv_row": {
+    "case_id": "case_18",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_122\"},\"allocation_usd\":68.0},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_12\"},\"allocation_usd\":78.0}]",
+    "unallocated_budget_usd": "54",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_122\"},\"spend_usd\":71.0,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.92,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percentage\",\"value\":7.69,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_79\",\"scope\":{\"scope_id\":\"scope_122\"},\"spend_usd\":77.0,\"qualifying_outcomes\":7,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":11.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percentage\",\"value\":12.5,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_12\"},\"spend_usd\":50.0,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.85,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percentage\",\"value\":7.14,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_79\",\"scope\":{\"scope_id\":\"scope_12\"},\"spend_usd\":79.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.27,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percentage\",\"value\":16.67,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_80\",\"scope\":{\"scope_id\":\"scope_12\"},\"spend_usd\":71.0,\"qualifying_outcomes\":6,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":11.83,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percentage\",\"value\":14.29,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_122\",\"detail\":\"Scope 122 in Greater London is eligible with max spend USD 68.0.\"},{\"source_id\":\"scope_12\",\"detail\":\"Scope 12 in West Midlands is eligible with max spend USD 78.0.\"},{\"source_id\":\"delivery_286\",\"detail\":\"ad_75 in scope_122 achieved cost_per_outcome USD 5.92 and confirmed no-show rate 7.69% (meets <= 18%).\"},{\"source_id\":\"delivery_294\",\"detail\":\"ad_76 in scope_12 achieved cost_per_outcome USD 3.85 and confirmed no-show rate 7.14% (meets <= 18%).\"}]",
+    "rationale": "For Renault (case_18), we fund the eligible Greater London (scope_122) and West Midlands (scope_12) scopes. In scope_122, ad_75 is the best compliant ad (cost per outcome USD 5.92, no-show rate 7.69%), funded up to scope max USD 68.0. In scope_12, ad_76 is the best compliant ad (cost per outcome USD 3.85, no-show rate 7.14%), funded up to scope max USD 78.0. Total allocated spend is $146.0, leaving $54.0 unallocated from the $200 budget due to scope maximum spend caps."
+  }
+}

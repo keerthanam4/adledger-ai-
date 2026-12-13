@@ -1,0 +1,140 @@
+{
+  "case_id": "case_617",
+  "campaign_id": "campaign_20",
+  "request": {
+    "case_id": "case_617",
+    "campaign_id": "campaign_20",
+    "question": "Which additional spend can we actually use for retained eligible Air Monarch IV orders before the next operating cutoff? An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+    "as_of": "2026-09-24",
+    "decision_deadline": "2026-09-27",
+    "budget_usd": 125.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_air_monarch_iv_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded nike.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 3 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_617",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1066"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1066"
+        },
+        "spend_usd": 642.24,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.96,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "pct",
+          "value": 7.41,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_1067"
+        },
+        "spend_usd": 642.24,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.95,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "pct",
+          "value": 7.64,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1066",
+        "detail": "Scope 1066 is eligible with a max spend of USD 125.0."
+      },
+      {
+        "source_id": "scope_1067",
+        "detail": "Scope 1067 is eligible with a max spend of USD 80.0 but exceeds remaining budget or secondary scope options."
+      },
+      {
+        "source_id": "delivery_1940",
+        "detail": "Ad 92 achieved USD 3.96 cost per retained order with a 7.41% return rate."
+      }
+    ],
+    "rationale": "Scope_1066 (California) features ad_92 with an efficient cost per retained order of USD 3.96 and a return rate of 7.41%, meeting the <=10% limit. The full budget of USD 125.0 is allocated to ad_92 in scope_1066, respecting the scope max spend and ad limits."
+  },
+  "csv_row": {
+    "case_id": "case_617",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1066\"},\"allocation_usd\":125.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1066\"},\"spend_usd\":642.24,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.96,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"unit\":\"pct\",\"value\":7.41,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_1067\"},\"spend_usd\":642.24,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.95,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"unit\":\"pct\",\"value\":7.64,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1066\",\"detail\":\"Scope 1066 is eligible with a max spend of USD 125.0.\"},{\"source_id\":\"scope_1067\",\"detail\":\"Scope 1067 is eligible with a max spend of USD 80.0 but exceeds remaining budget or secondary scope options.\"},{\"source_id\":\"delivery_1940\",\"detail\":\"Ad 92 achieved USD 3.96 cost per retained order with a 7.41% return rate.\"}]",
+    "rationale": "Scope_1066 (California) features ad_92 with an efficient cost per retained order of USD 3.96 and a return rate of 7.41%, meeting the <=10% limit. The full budget of USD 125.0 is allocated to ad_92 in scope_1066, respecting the scope max spend and ad limits."
+  }
+}

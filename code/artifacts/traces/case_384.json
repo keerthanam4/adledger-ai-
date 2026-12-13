@@ -1,0 +1,154 @@
+{
+  "case_id": "case_384",
+  "campaign_id": "campaign_20",
+  "request": {
+    "case_id": "case_384",
+    "campaign_id": "campaign_20",
+    "question": "Can we use New Balance to set an engagement target for the next creative test? Which client spend still makes sense for retained eligible Air Monarch IV orders? Use delivery_2225 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+    "as_of": "2026-09-27",
+    "decision_deadline": "2026-09-30",
+    "budget_usd": 125.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_air_monarch_iv_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded nike.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": true
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_384",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1271"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1271"
+        },
+        "spend_usd": 1061.7,
+        "qualifying_outcomes": 225,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.72,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "pct",
+          "value": 6.25,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_1271"
+        },
+        "spend_usd": 1061.7,
+        "qualifying_outcomes": 165,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.43,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "pct",
+          "value": 7.35,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "element": "ad_copy",
+        "proposed_change": "Adopt clear promotional hooks and prominent discount framing inspired by New Balance holiday creative.",
+        "reference": "New Balance ad_95 copy: 'Take up to 40% off select styles. Valid in participating stores now through December 28, 2026.'",
+        "reason": "Peer creative ad_95 demonstrated strong offline conversion engagement (verified_in_store_footwear_sale) driven by clear promotional terms.",
+        "source_id": "delivery_2225"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1271",
+        "detail": "California Facebook scope with max spend 125.0 USD."
+      },
+      {
+        "source_id": "delivery_2222",
+        "detail": "Historical delivery for ad_92 achieving $4.72 cost per outcome."
+      },
+      {
+        "source_id": "delivery_2225",
+        "detail": "Peer New Balance delivery reference extract."
+      }
+    ],
+    "rationale": "Ad_92 is the most efficient compliant ad in scope_1271 with a cost per outcome of $4.72 and return rate of 6.25%. Allocate the full $125.0 budget to ad_92."
+  },
+  "csv_row": {
+    "case_id": "case_384",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1271\"},\"allocation_usd\":125.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1271\"},\"spend_usd\":1061.7,\"qualifying_outcomes\":225,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.72,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"unit\":\"pct\",\"value\":6.25,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_1271\"},\"spend_usd\":1061.7,\"qualifying_outcomes\":165,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.43,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"unit\":\"pct\",\"value\":7.35,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_92\",\"element\":\"ad_copy\",\"proposed_change\":\"Adopt clear promotional hooks and prominent discount framing inspired by New Balance holiday creative.\",\"reference\":\"New Balance ad_95 copy: 'Take up to 40% off select styles. Valid in participating stores now through December 28, 2026.'\",\"reason\":\"Peer creative ad_95 demonstrated strong offline conversion engagement (verified_in_store_footwear_sale) driven by clear promotional terms.\",\"source_id\":\"delivery_2225\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1271\",\"detail\":\"California Facebook scope with max spend 125.0 USD.\"},{\"source_id\":\"delivery_2222\",\"detail\":\"Historical delivery for ad_92 achieving $4.72 cost per outcome.\"},{\"source_id\":\"delivery_2225\",\"detail\":\"Peer New Balance delivery reference extract.\"}]",
+    "rationale": "Ad_92 is the most efficient compliant ad in scope_1271 with a cost per outcome of $4.72 and return rate of 6.25%. Allocate the full $125.0 budget to ad_92."
+  }
+}

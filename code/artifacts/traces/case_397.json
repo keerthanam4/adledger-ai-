@@ -1,0 +1,189 @@
+{
+  "case_id": "case_397",
+  "campaign_id": "campaign_27",
+  "request": {
+    "case_id": "case_397",
+    "campaign_id": "campaign_27",
+    "question": "A Northeast retail partner wants one Hershey’s Creme Bar creative for the next placement. Match the delivered opening to the approved context, then tell the partner what the finished A/B result supports and what to test next. Count a paid fulfilled basket only while it retains an eligible featured Creme Bar after returns and substitutions. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-05-07",
+    "decision_deadline": "2026-05-11",
+    "budget_usd": 160.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "featured_bar_substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded hersheys.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 4 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 6 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_397",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1277"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1277"
+        },
+        "spend_usd": 160.0,
+        "qualifying_outcomes": 101,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.84,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "%",
+          "value": 6.52,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_209",
+        "scope": {
+          "scope_id": "scope_1277"
+        },
+        "spend_usd": 0.0,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.55,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "%",
+          "value": 7.41,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_208",
+        "element": "opening_hook",
+        "proposed_change": "Introduce the bar with the train rider visibly holding a legible Salted Caramel Creme wrapper in the opening second.",
+        "reference": "00:00–00:03",
+        "reason": "Meets signed trafficking handoff and retailer placement requirements for flavor visibility.",
+        "source_id": "ad-limit_873"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_397",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": "Presentation / ad variant (ad_208 vs ad_209)",
+        "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.",
+        "finding": "ad_208 achieved a lower cost per outcome ($7.84) compared to ad_209 ($10.55) while both met the substitution rate limit under 10%."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Rollout Control",
+          "Rollout Variant"
+        ],
+        "varied": "Opening frame packaging clarity",
+        "held_fixed": "Audience, platform, placement, offer, and CTA",
+        "decision_rule": "Select the variant yielding the lowest cost per retained order with featured Creme Bar while maintaining substitution rate <= 10%.",
+        "estimated_cost_usd": 150.0,
+        "available_for_test_usd": 310.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1277",
+        "detail": "Eligible Northeast YouTube in-feed scope with max spend USD 160.0."
+      },
+      {
+        "source_id": "delivery_2232",
+        "detail": "ad_208 delivered with cost per outcome of $7.84 and substitution rate of 6.52%."
+      },
+      {
+        "source_id": "delivery_2233",
+        "detail": "ad_209 delivered with cost per outcome of $10.55 and substitution rate of 7.41%."
+      },
+      {
+        "source_id": "ad-limit_873",
+        "detail": "Signed trafficking handoff requiring legible Salted Caramel Creme wrapper in the opening second for ad_208."
+      },
+      {
+        "source_id": "ab-test_397",
+        "detail": "Account experiment export covering delivery_2232 and delivery_2233."
+      }
+    ],
+    "rationale": "Scope scope_1277 is fully eligible with a USD 160.0 max spend. Ad ad_208 outperforms ad_209 with a lower cost per outcome ($7.84 vs $10.55) and both satisfy the secondary substitution rate limit (<10%). Allocating the full USD 160.0 to ad_208 maximizes efficiency."
+  },
+  "csv_row": {
+    "case_id": "case_397",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_208\",\"scope\":{\"scope_id\":\"scope_1277\"},\"allocation_usd\":160.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_208\",\"scope\":{\"scope_id\":\"scope_1277\"},\"spend_usd\":160.0,\"qualifying_outcomes\":101,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.84,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"%\",\"value\":6.52,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_209\",\"scope\":{\"scope_id\":\"scope_1277\"},\"spend_usd\":0.0,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.55,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"%\",\"value\":7.41,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_208\",\"element\":\"opening_hook\",\"proposed_change\":\"Introduce the bar with the train rider visibly holding a legible Salted Caramel Creme wrapper in the opening second.\",\"reference\":\"00:00–00:03\",\"reason\":\"Meets signed trafficking handoff and retailer placement requirements for flavor visibility.\",\"source_id\":\"ad-limit_873\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_397\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":\"Presentation / ad variant (ad_208 vs ad_209)\",\"held_fixed\":\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\",\"finding\":\"ad_208 achieved a lower cost per outcome ($7.84) compared to ad_209 ($10.55) while both met the substitution rate limit under 10%.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Rollout Control\",\"Rollout Variant\"],\"varied\":\"Opening frame packaging clarity\",\"held_fixed\":\"Audience, platform, placement, offer, and CTA\",\"decision_rule\":\"Select the variant yielding the lowest cost per retained order with featured Creme Bar while maintaining substitution rate <= 10%.\",\"estimated_cost_usd\":150.0,\"available_for_test_usd\":310.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1277\",\"detail\":\"Eligible Northeast YouTube in-feed scope with max spend USD 160.0.\"},{\"source_id\":\"delivery_2232\",\"detail\":\"ad_208 delivered with cost per outcome of $7.84 and substitution rate of 6.52%.\"},{\"source_id\":\"delivery_2233\",\"detail\":\"ad_209 delivered with cost per outcome of $10.55 and substitution rate of 7.41%.\"},{\"source_id\":\"ad-limit_873\",\"detail\":\"Signed trafficking handoff requiring legible Salted Caramel Creme wrapper in the opening second for ad_208.\"},{\"source_id\":\"ab-test_397\",\"detail\":\"Account experiment export covering delivery_2232 and delivery_2233.\"}]",
+    "rationale": "Scope scope_1277 is fully eligible with a USD 160.0 max spend. Ad ad_208 outperforms ad_209 with a lower cost per outcome ($7.84 vs $10.55) and both satisfy the secondary substitution rate limit (<10%). Allocating the full USD 160.0 to ad_208 maximizes efficiency."
+  }
+}

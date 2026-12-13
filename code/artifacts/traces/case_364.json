@@ -1,0 +1,140 @@
+{
+  "case_id": "case_364",
+  "campaign_id": "campaign_26",
+  "request": {
+    "case_id": "case_364",
+    "campaign_id": "campaign_26",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for net contribution from retained Coastal Collection orders? Use delivery_2207 as the reference extract for this review. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+    "as_of": "2026-06-21",
+    "decision_deadline": "2026-06-24",
+    "budget_usd": 155.0,
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "outcome_value_usd": 42.0,
+    "incentive_cost_usd": null,
+    "secondary_metric": "coastal_collection_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded bose.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "3 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "4 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "5 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_364",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1258"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1258"
+        },
+        "spend_usd": 1148.28,
+        "qualifying_outcomes": 266,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 10023.72,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "pct",
+          "value": 4.55,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1258"
+        },
+        "spend_usd": 1148.28,
+        "qualifying_outcomes": 210,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 7671.72,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "pct",
+          "value": 6.35,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1258",
+        "detail": "Eligible scope in New York with max spend USD 155.0."
+      },
+      {
+        "source_id": "delivery_2204",
+        "detail": "Ad ad_123 in New York achieved net value USD 10023.72 with return rate 4.55% meeting limit <= 8.0%."
+      },
+      {
+        "source_id": "delivery_2205",
+        "detail": "Ad ad_124 in New York achieved net value USD 7671.72 with return rate 6.35% meeting limit <= 8.0%."
+      }
+    ],
+    "rationale": "Scope scope_1258 is eligible with a max spend of USD 155.0. Ad ad_123 outperformed ad_124 with higher net value ($10,023.72 vs $7,671.72) and superior net value per dollar (8.7293 vs 6.6811), while meeting the secondary return rate limit (4.55% <= 8.0%). Fully allocating the USD 155.0 budget to ad_123 maximizes net contribution."
+  },
+  "csv_row": {
+    "case_id": "case_364",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1258\"},\"allocation_usd\":155.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1258\"},\"spend_usd\":1148.28,\"qualifying_outcomes\":266,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":10023.72,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"pct\",\"value\":4.55,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1258\"},\"spend_usd\":1148.28,\"qualifying_outcomes\":210,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":7671.72,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"pct\",\"value\":6.35,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1258\",\"detail\":\"Eligible scope in New York with max spend USD 155.0.\"},{\"source_id\":\"delivery_2204\",\"detail\":\"Ad ad_123 in New York achieved net value USD 10023.72 with return rate 4.55% meeting limit <= 8.0%.\"},{\"source_id\":\"delivery_2205\",\"detail\":\"Ad ad_124 in New York achieved net value USD 7671.72 with return rate 6.35% meeting limit <= 8.0%.\"}]",
+    "rationale": "Scope scope_1258 is eligible with a max spend of USD 155.0. Ad ad_123 outperformed ad_124 with higher net value ($10,023.72 vs $7,671.72) and superior net value per dollar (8.7293 vs 6.6811), while meeting the secondary return rate limit (4.55% <= 8.0%). Fully allocating the USD 155.0 budget to ad_123 maximizes net contribution."
+  }
+}

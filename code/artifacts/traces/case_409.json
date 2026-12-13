@@ -1,0 +1,168 @@
+{
+  "case_id": "case_409",
+  "campaign_id": "campaign_01",
+  "request": {
+    "case_id": "case_409",
+    "campaign_id": "campaign_01",
+    "question": "IKEA has a single New York wall-anchoring placement under review. Inspect the delivered safety artwork and apply the current trafficking note. State what the existing comparison supports and a next edit that can be tested inside the clearance. Count each eligible wall-anchoring kit request once after fulfillment confirms it. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-01-29",
+    "decision_deadline": "2026-02-01",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "kit_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 12.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded ikea.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 4 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "9 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_409",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_213",
+        "scope": {
+          "scope_id": "scope_1281"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_213",
+        "scope": {
+          "scope_id": "scope_1281"
+        },
+        "spend_usd": 689.43,
+        "qualifying_outcomes": 49,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 14.07,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 8.82,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_212",
+        "scope": {
+          "scope_id": "scope_1281"
+        },
+        "spend_usd": 689.43,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 19.15,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 9.8,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_409",
+        "status": "analyzed",
+        "arms": [
+          "arm_01 (ad_213)",
+          "arm_02 (ad_212)"
+        ],
+        "varied": "Presentation format and visual asset per signed trafficking handoffs.",
+        "held_fixed": "Eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination.",
+        "finding": "Ad_213 achieved 49 qualifying outcomes at a cost per outcome of $14.07 with an 8.82% rejection rate, outperforming ad_212 which achieved 36 outcomes at $19.15 with a 9.8% rejection rate."
+      },
+      {
+        "comparison_id": null,
+        "status": "proposed",
+        "arms": [
+          "ad_213 (Current Winner)",
+          "ad_213 with refined call-to-action or headline variant"
+        ],
+        "varied": "Subtle CTA modification while holding visual asset and audience fixed.",
+        "held_fixed": "Audience, placement, offer, and destination.",
+        "decision_rule": "If the new variant achieves a lower cost per outcome than $14.07 while maintaining rejection rate <= 12%, adopt it."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1281",
+        "detail": "Eligible NYC Google Display scope with max spend 120.0 USD."
+      },
+      {
+        "source_id": "delivery_2238",
+        "detail": "Ad ad_213 delivery metrics."
+      },
+      {
+        "source_id": "ad-limit_897",
+        "detail": "Signed trafficking handoff confirming ad_213 compliance."
+      }
+    ],
+    "rationale": "Scope_1281 is eligible and compliant. `ad_213` outperforms `ad_212` with a cost per outcome of $14.07 vs $19.15, and meets the secondary rejection rate limit (8.82% <= 12%). We allocate the $120 budget to `ad_213`."
+  },
+  "csv_row": {
+    "case_id": "case_409",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_213\",\"scope\":{\"scope_id\":\"scope_1281\"},\"allocation_usd\":120.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_213\",\"scope\":{\"scope_id\":\"scope_1281\"},\"spend_usd\":689.43,\"qualifying_outcomes\":49,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":14.07,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":8.82,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_212\",\"scope\":{\"scope_id\":\"scope_1281\"},\"spend_usd\":689.43,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":19.15,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":9.8,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_409\",\"status\":\"analyzed\",\"arms\":[\"arm_01 (ad_213)\",\"arm_02 (ad_212)\"],\"varied\":\"Presentation format and visual asset per signed trafficking handoffs.\",\"held_fixed\":\"Eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination.\",\"finding\":\"Ad_213 achieved 49 qualifying outcomes at a cost per outcome of $14.07 with an 8.82% rejection rate, outperforming ad_212 which achieved 36 outcomes at $19.15 with a 9.8% rejection rate.\"},{\"comparison_id\":null,\"status\":\"proposed\",\"arms\":[\"ad_213 (Current Winner)\",\"ad_213 with refined call-to-action or headline variant\"],\"varied\":\"Subtle CTA modification while holding visual asset and audience fixed.\",\"held_fixed\":\"Audience, placement, offer, and destination.\",\"decision_rule\":\"If the new variant achieves a lower cost per outcome than $14.07 while maintaining rejection rate <= 12%, adopt it.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1281\",\"detail\":\"Eligible NYC Google Display scope with max spend 120.0 USD.\"},{\"source_id\":\"delivery_2238\",\"detail\":\"Ad ad_213 delivery metrics.\"},{\"source_id\":\"ad-limit_897\",\"detail\":\"Signed trafficking handoff confirming ad_213 compliance.\"}]",
+    "rationale": "Scope_1281 is eligible and compliant. `ad_213` outperforms `ad_212` with a cost per outcome of $14.07 vs $19.15, and meets the secondary rejection rate limit (8.82% <= 12%). We allocate the $120 budget to `ad_213`."
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "case_id": "case_64",
+  "campaign_id": "campaign_28",
+  "request": {
+    "case_id": "case_64",
+    "campaign_id": "campaign_28",
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the draft-to-publish step appear before the high-level benefit? Placement approval requires the shipped creative to use views-without-conversions creative and copy. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+    "as_of": "2026-08-27",
+    "decision_deadline": "2026-08-30",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_sandbox_publish_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded linkedin.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "5 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_64",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1089"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1089"
+        },
+        "spend_usd": 294.12,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.17,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "unit": "pct",
+          "value": 7.84,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1089"
+        },
+        "spend_usd": 294.12,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.17,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "unit": "pct",
+          "value": 6.35,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_132",
+        "element": "creative_selection",
+        "proposed_change": "Fund ad_132 utilizing the views-without-conversions creative and copy.",
+        "reference": "media/linkedin/views-without-conversions-1132163459198338.jpg",
+        "reason": "Placement approval requires the shipped creative to use views-without-conversions creative and copy, and ad_132 has a lower secondary failure rate (6.35% vs 7.84%).",
+        "source_id": "ad_132"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1089",
+        "detail": "Scope 1089 in Texas is eligible with max spend USD 120.0."
+      },
+      {
+        "source_id": "delivery_1971",
+        "detail": "Ad 131 achieved USD 8.17 cost per outcome with 7.84% failure rate."
+      },
+      {
+        "source_id": "delivery_1972",
+        "detail": "Ad 132 achieved USD 8.17 cost per outcome with 6.35% failure rate and uses the views-without-conversions creative."
+      }
+    ],
+    "rationale": "Both ad_131 and ad_132 have an identical cost per outcome of USD 8.17. However, the placement approval requires the shipped creative to use the views-without-conversions creative and copy (ad_132), which also boasts a superior secondary failure rate (6.35% vs 7.84%). Allocate the USD 120.0 budget to ad_132."
+  },
+  "csv_row": {
+    "case_id": "case_64",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1089\"},\"allocation_usd\":120.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1089\"},\"spend_usd\":294.12,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.17,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"unit\":\"pct\",\"value\":7.84,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1089\"},\"spend_usd\":294.12,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.17,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"unit\":\"pct\",\"value\":6.35,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_132\",\"element\":\"creative_selection\",\"proposed_change\":\"Fund ad_132 utilizing the views-without-conversions creative and copy.\",\"reference\":\"media/linkedin/views-without-conversions-1132163459198338.jpg\",\"reason\":\"Placement approval requires the shipped creative to use views-without-conversions creative and copy, and ad_132 has a lower secondary failure rate (6.35% vs 7.84%).\",\"source_id\":\"ad_132\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1089\",\"detail\":\"Scope 1089 in Texas is eligible with max spend USD 120.0.\"},{\"source_id\":\"delivery_1971\",\"detail\":\"Ad 131 achieved USD 8.17 cost per outcome with 7.84% failure rate.\"},{\"source_id\":\"delivery_1972\",\"detail\":\"Ad 132 achieved USD 8.17 cost per outcome with 6.35% failure rate and uses the views-without-conversions creative.\"}]",
+    "rationale": "Both ad_131 and ad_132 have an identical cost per outcome of USD 8.17. However, the placement approval requires the shipped creative to use the views-without-conversions creative and copy (ad_132), which also boasts a superior secondary failure rate (6.35% vs 7.84%). Allocate the USD 120.0 budget to ad_132."
+  }
+}

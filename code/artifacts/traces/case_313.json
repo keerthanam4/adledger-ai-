@@ -1,0 +1,180 @@
+{
+  "case_id": "case_313",
+  "campaign_id": "campaign_18",
+  "request": {
+    "case_id": "case_313",
+    "campaign_id": "campaign_18",
+    "question": "How should we split $160 across the two approved markets for fulfilled first grocery orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘should the ZIP availability check appear before the basket example?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one paid and fulfilled first grocery order per eligible customer.",
+    "as_of": "2026-07-01",
+    "decision_deadline": "2026-07-05",
+    "budget_usd": 160.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded amazon.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 3 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_313",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_1403"
+        },
+        "allocation_usd": 75.0
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_1404"
+        },
+        "allocation_usd": 85.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_1403"
+        },
+        "spend_usd": 1321.46,
+        "qualifying_outcomes": 322,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.1,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "unit": "%",
+          "value": 6.67,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_1404"
+        },
+        "spend_usd": 1321.46,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.9,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "unit": "%",
+          "value": 7.89,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "comparison_id": null,
+        "status": "proposed",
+        "arms": [
+          "ZIP availability check before basket example",
+          "Basket example before ZIP availability check"
+        ],
+        "varied": "Position of ZIP availability check relative to basket example in creative copy",
+        "held_fixed": "Targeting, platform, offer, and CTA",
+        "decision_rule": "Select the variant yielding the lower cost per fulfilled first grocery order while keeping substitution rate <= 10.0%.",
+        "estimated_cost_usd": 100.0,
+        "available_for_test_usd": 320.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1403",
+        "detail": "Atlanta scope max spend is $160.00."
+      },
+      {
+        "source_id": "scope_1404",
+        "detail": "Chicago scope max spend is $100.00."
+      },
+      {
+        "source_id": "ad-limit_530",
+        "detail": "Ad 81 max spend is $95.00 with current clearance $75.00 effective cap."
+      },
+      {
+        "source_id": "ad-limit_531",
+        "detail": "Ad 82 max spend is $90.00 in Chicago."
+      },
+      {
+        "source_id": "delivery_2404",
+        "detail": "Ad 81 in Atlanta has a confirmed cost per outcome of $4.10 and substitution rate 6.67%."
+      },
+      {
+        "source_id": "delivery_2405",
+        "detail": "Ad 82 in Chicago has a confirmed cost per outcome of $5.90 and substitution rate 7.89%."
+      }
+    ],
+    "rationale": "Allocated $75.00 to ad_81 in Atlanta (capped by ad-limit_529/530 effective cap) and $85.00 to ad_82 in Chicago to fully exhaust the $160.00 budget while adhering to all placement and ad limits."
+  },
+  "csv_row": {
+    "case_id": "case_313",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_1403\"},\"allocation_usd\":75.0},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_1404\"},\"allocation_usd\":85.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_1403\"},\"spend_usd\":1321.46,\"qualifying_outcomes\":322,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.1,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"%\",\"value\":6.67,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_1404\"},\"spend_usd\":1321.46,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.9,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"%\",\"value\":7.89,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"comparison_id\":null,\"status\":\"proposed\",\"arms\":[\"ZIP availability check before basket example\",\"Basket example before ZIP availability check\"],\"varied\":\"Position of ZIP availability check relative to basket example in creative copy\",\"held_fixed\":\"Targeting, platform, offer, and CTA\",\"decision_rule\":\"Select the variant yielding the lower cost per fulfilled first grocery order while keeping substitution rate <= 10.0%.\",\"estimated_cost_usd\":100.0,\"available_for_test_usd\":320.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1403\",\"detail\":\"Atlanta scope max spend is $160.00.\"},{\"source_id\":\"scope_1404\",\"detail\":\"Chicago scope max spend is $100.00.\"},{\"source_id\":\"ad-limit_530\",\"detail\":\"Ad 81 max spend is $95.00 with current clearance $75.00 effective cap.\"},{\"source_id\":\"ad-limit_531\",\"detail\":\"Ad 82 max spend is $90.00 in Chicago.\"},{\"source_id\":\"delivery_2404\",\"detail\":\"Ad 81 in Atlanta has a confirmed cost per outcome of $4.10 and substitution rate 6.67%.\"},{\"source_id\":\"delivery_2405\",\"detail\":\"Ad 82 in Chicago has a confirmed cost per outcome of $5.90 and substitution rate 7.89%.\"}]",
+    "rationale": "Allocated $75.00 to ad_81 in Atlanta (capped by ad-limit_529/530 effective cap) and $85.00 to ad_82 in Chicago to fully exhaust the $160.00 budget while adhering to all placement and ad limits."
+  }
+}

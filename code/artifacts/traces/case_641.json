@@ -1,0 +1,138 @@
+{
+  "case_id": "case_641",
+  "campaign_id": "campaign_19",
+  "request": {
+    "case_id": "case_641",
+    "campaign_id": "campaign_19",
+    "question": "Flipkart wants to know whether the Telugu version earned better first-order results in Hyderabad. Where should the next budget go, and what can the team credit to the translation? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+    "as_of": "2026-11-20",
+    "decision_deadline": "2026-11-23",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_order_delivery_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded flipkart.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "11 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_641",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_190",
+        "scope": {
+          "scope_id": "scope_1460"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_190",
+        "scope": {
+          "scope_id": "scope_1460"
+        },
+        "spend_usd": 723.84,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.23,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "unit": "pct",
+          "value": 8.85,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_641",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": "Primary ad copy language from English to Telugu; CTA changed from 'Shop Now' to 'Learn More'.",
+        "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, destination, and total arm spend.",
+        "finding": "Arm B (ad_190 with Telugu copy and 'Learn More' CTA) achieved 224 qualifying outcomes at $3.23 CPO and an 8.85% delivery failure rate, outperforming Arm A (ad_85 equivalent control style)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_641",
+        "detail": "Client request and budget constraints for case_641."
+      },
+      {
+        "source_id": "scope_1460",
+        "detail": "Eligible scope in Hyderabad with max spend $120.0."
+      },
+      {
+        "source_id": "delivery_2480",
+        "detail": "Historical delivery for ad_190 showing CPO of $3.23 and meeting secondary limit."
+      },
+      {
+        "source_id": "ab-test_641",
+        "detail": "A/B test results comparing Telugu copy with 'Learn More' CTA."
+      }
+    ],
+    "rationale": "Ad_190 in scope_1460 demonstrated superior performance with a cost per outcome of $3.23 and a delivery failure rate of 8.85% (meeting the <=10% limit). The full $120.0 budget is allocated to ad_190."
+  },
+  "csv_row": {
+    "case_id": "case_641",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_190\",\"scope\":{\"scope_id\":\"scope_1460\"},\"allocation_usd\":120.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_190\",\"scope\":{\"scope_id\":\"scope_1460\"},\"spend_usd\":723.84,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.23,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"unit\":\"pct\",\"value\":8.85,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_641\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":\"Primary ad copy language from English to Telugu; CTA changed from 'Shop Now' to 'Learn More'.\",\"held_fixed\":\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, destination, and total arm spend.\",\"finding\":\"Arm B (ad_190 with Telugu copy and 'Learn More' CTA) achieved 224 qualifying outcomes at $3.23 CPO and an 8.85% delivery failure rate, outperforming Arm A (ad_85 equivalent control style).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_641\",\"detail\":\"Client request and budget constraints for case_641.\"},{\"source_id\":\"scope_1460\",\"detail\":\"Eligible scope in Hyderabad with max spend $120.0.\"},{\"source_id\":\"delivery_2480\",\"detail\":\"Historical delivery for ad_190 showing CPO of $3.23 and meeting secondary limit.\"},{\"source_id\":\"ab-test_641\",\"detail\":\"A/B test results comparing Telugu copy with 'Learn More' CTA.\"}]",
+    "rationale": "Ad_190 in scope_1460 demonstrated superior performance with a cost per outcome of $3.23 and a delivery failure rate of 8.85% (meeting the <=10% limit). The full $120.0 budget is allocated to ad_190."
+  }
+}

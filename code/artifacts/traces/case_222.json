@@ -1,0 +1,170 @@
+{
+  "case_id": "case_222",
+  "campaign_id": "campaign_11",
+  "request": {
+    "case_id": "case_222",
+    "campaign_id": "campaign_11",
+    "question": "Review the A/B report for net contribution from retained eligible playsets. Can the team apply the proposed creative edit in Northeast before the next flight? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+    "as_of": "2026-12-19",
+    "decision_deadline": "2026-12-22",
+    "budget_usd": 125.0,
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "outcome_value_usd": 26.0,
+    "incentive_cost_usd": null,
+    "secondary_metric": "late_gift_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded barnes-and-noble.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "5 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_222",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_171"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_171"
+        },
+        "spend_usd": 742.62,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 1441.38,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "unit": "%",
+          "value": 7.14,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_159",
+        "scope": {
+          "scope_id": "scope_171"
+        },
+        "spend_usd": 742.62,
+        "qualifying_outcomes": 138,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 2845.38,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "unit": "%",
+          "value": null,
+          "status": "pending",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_159",
+        "element": "ad_copy",
+        "proposed_change": "Add the delivery check opening hook to ad_50 copy.",
+        "reference": "00:00-00:15",
+        "reason": "Arm B generated higher net value per dollar (3.8315) than control ad_50 (1.9409), but its secondary metric is pendingsettlement at as_of (2026-12-19). Therefore, we cannot allocate budget to ad_159 yet due to rule compliance.",
+        "source_id": "ab-test_222"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_222",
+        "status": "analyzed",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": "Opening caption copy added delivery check line in Arm B.",
+        "held_fixed": "Audience, placement, delivery dates, media asset, offer, CTA, and total spend.",
+        "finding": "Arm B (ad_159) achieved 138 qualifying outcomes and $2,845.38 net value vs Arm A (ad_50) 84 outcomes and $1,441.38 net value. However, Arm B's secondary late gift delivery rate report is pending until 2026-12-23."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_171",
+        "detail": "Eligible scope in Northeast with max spend $125.0."
+      },
+      {
+        "source_id": "delivery_590",
+        "detail": "ad_50 delivery in scope_171 is fully compliant with confirmed secondary metric 7.14% <= 8.0%."
+      },
+      {
+        "source_id": "delivery_591",
+        "detail": "ad_159 delivery in scope_171 has pending secondary metric at as_of 2026-12-19, making it ineligible for funding."
+      },
+      {
+        "source_id": "ab-test_222",
+        "detail": "A/B test comparing control ad_50 and treatment ad_159."
+      }
+    ],
+    "rationale": "Scope_171 is eligible with a $125.0 max spend. Ad_50 is eligible and compliant with a confirmed secondary metric meeting the limit. Ad_159 has a pending secondary metric report that settles after the as_of date, disqualifying it from current allocation. Therefore, the full $125.0 is allocated to ad_50."
+  },
+  "csv_row": {
+    "case_id": "case_222",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_171\"},\"allocation_usd\":125.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_171\"},\"spend_usd\":742.62,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":1441.38,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"%\",\"value\":7.14,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_159\",\"scope\":{\"scope_id\":\"scope_171\"},\"spend_usd\":742.62,\"qualifying_outcomes\":138,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":2845.38,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"%\",\"value\":null,\"status\":\"pending\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":null}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_159\",\"element\":\"ad_copy\",\"proposed_change\":\"Add the delivery check opening hook to ad_50 copy.\",\"reference\":\"00:00-00:15\",\"reason\":\"Arm B generated higher net value per dollar (3.8315) than control ad_50 (1.9409), but its secondary metric is pendingsettlement at as_of (2026-12-19). Therefore, we cannot allocate budget to ad_159 yet due to rule compliance.\",\"source_id\":\"ab-test_222\"}]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_222\",\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":\"Opening caption copy added delivery check line in Arm B.\",\"held_fixed\":\"Audience, placement, delivery dates, media asset, offer, CTA, and total spend.\",\"finding\":\"Arm B (ad_159) achieved 138 qualifying outcomes and $2,845.38 net value vs Arm A (ad_50) 84 outcomes and $1,441.38 net value. However, Arm B's secondary late gift delivery rate report is pending until 2026-12-23.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_171\",\"detail\":\"Eligible scope in Northeast with max spend $125.0.\"},{\"source_id\":\"delivery_590\",\"detail\":\"ad_50 delivery in scope_171 is fully compliant with confirmed secondary metric 7.14% <= 8.0%.\"},{\"source_id\":\"delivery_591\",\"detail\":\"ad_159 delivery in scope_171 has pending secondary metric at as_of 2026-12-19, making it ineligible for funding.\"},{\"source_id\":\"ab-test_222\",\"detail\":\"A/B test comparing control ad_50 and treatment ad_159.\"}]",
+    "rationale": "Scope_171 is eligible with a $125.0 max spend. Ad_50 is eligible and compliant with a confirmed secondary metric meeting the limit. Ad_159 has a pending secondary metric report that settles after the as_of date, disqualifying it from current allocation. Therefore, the full $125.0 is allocated to ad_50."
+  }
+}

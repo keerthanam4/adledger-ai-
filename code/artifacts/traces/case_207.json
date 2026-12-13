@@ -1,0 +1,168 @@
+{
+  "case_id": "case_207",
+  "campaign_id": "campaign_28",
+  "request": {
+    "case_id": "case_207",
+    "campaign_id": "campaign_28",
+    "question": "The client has $120 left. How many dollars can go into next week’s budget to support verified first sandbox campaigns published, and how would you test the second variant later? The shared cap covers ad_131 and ad_132 together. The shared cap published and effective on 2026-08-18 was $128. The shared cap published and effective on 2026-08-24 is $105. The draft creative question is ‘should the draft-to-publish step appear before the high-level benefit?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+    "as_of": "2026-08-25",
+    "decision_deadline": "2026-08-28",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_sandbox_publish_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded linkedin.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 3 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "5 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_207",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1394"
+        },
+        "allocation_usd": 70.0
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1395"
+        },
+        "allocation_usd": 50.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1394"
+        },
+        "spend_usd": 733.8,
+        "qualifying_outcomes": 126,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.82,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "unit": "pct",
+          "value": 8.33,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1395"
+        },
+        "spend_usd": 733.8,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.15,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "unit": "pct",
+          "value": 6.94,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Ad 131 standard flow (benefit-first)",
+          "Arm B: Ad 132/catalog variant with draft-to-publish step before high-level benefit"
+        ],
+        "varied": "Draft-to-publish step placement relative to high-level benefit",
+        "held_fixed": "Audience, platform, channel, offer, destination",
+        "decision_rule": "Test whether placing the draft-to-publish step before the benefit improves completion rate without increasing publish failure rate above 10%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1394",
+        "detail": "Scope 1394 is eligible in US / Texas, max spend $105.0."
+      },
+      {
+        "source_id": "scope_1395",
+        "detail": "Scope 1395 is eligible in US / New York, max spend $85.0."
+      },
+      {
+        "source_id": "ad-limit_514",
+        "detail": "Ad 131 capped at $70.00 in scope_1394."
+      },
+      {
+        "source_id": "ad-limit_515",
+        "detail": "Ad 132 capped at $50.00 in scope_1395."
+      }
+    ],
+    "rationale": "For case_207, budget is $120.00. Scope_1394 allocates $70.00 to ad_131 (respecting ad limit 514). Scope_1395 allocates $50.00 to ad_132 (respecting ad limit 515). Total allocation equals the $120.00 budget."
+  },
+  "csv_row": {
+    "case_id": "case_207",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1394\"},\"allocation_usd\":70.0},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1395\"},\"allocation_usd\":50.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1394\"},\"spend_usd\":733.8,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.82,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"unit\":\"pct\",\"value\":8.33,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1395\"},\"spend_usd\":733.8,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.15,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"unit\":\"pct\",\"value\":6.94,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Arm A: Ad 131 standard flow (benefit-first)\",\"Arm B: Ad 132/catalog variant with draft-to-publish step before high-level benefit\"],\"varied\":\"Draft-to-publish step placement relative to high-level benefit\",\"held_fixed\":\"Audience, platform, channel, offer, destination\",\"decision_rule\":\"Test whether placing the draft-to-publish step before the benefit improves completion rate without increasing publish failure rate above 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1394\",\"detail\":\"Scope 1394 is eligible in US / Texas, max spend $105.0.\"},{\"source_id\":\"scope_1395\",\"detail\":\"Scope 1395 is eligible in US / New York, max spend $85.0.\"},{\"source_id\":\"ad-limit_514\",\"detail\":\"Ad 131 capped at $70.00 in scope_1394.\"},{\"source_id\":\"ad-limit_515\",\"detail\":\"Ad 132 capped at $50.00 in scope_1395.\"}]",
+    "rationale": "For case_207, budget is $120.00. Scope_1394 allocates $70.00 to ad_131 (respecting ad limit 514). Scope_1395 allocates $50.00 to ad_132 (respecting ad limit 515). Total allocation equals the $120.00 budget."
+  }
+}

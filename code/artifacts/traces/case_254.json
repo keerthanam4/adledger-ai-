@@ -1,0 +1,144 @@
+{
+  "case_id": "case_254",
+  "campaign_id": "campaign_27",
+  "request": {
+    "case_id": "case_254",
+    "campaign_id": "campaign_27",
+    "question": "Can we commit the last $160 today? The client needs retained orders containing a featured Creme Bar and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+    "as_of": "2026-05-05",
+    "decision_deadline": "2026-05-09",
+    "budget_usd": 160.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "featured_bar_substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded hersheys.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "1 scopes, 1 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_254",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_454"
+        },
+        "allocation_usd": 80.0
+      }
+    ],
+    "unallocated_budget_usd": 80.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_454"
+        },
+        "spend_usd": 81.74,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "pct",
+          "value": 7.27,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_454"
+        },
+        "spend_usd": 81.74,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.29,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "pct",
+          "value": 8.11,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_454",
+        "detail": "Scope 454 is eligible with no max spend cap."
+      },
+      {
+        "source_id": "ad-limit_97",
+        "detail": "Ad ad_128 in scope_454 has a max spend limit of $80.00."
+      },
+      {
+        "source_id": "delivery_1005",
+        "detail": "Ad ad_127 has pending outcomes and cannot be funded per the requirement of at least 11 confirmed outcomes before funding an unproven option."
+      },
+      {
+        "source_id": "delivery_1006",
+        "detail": "Ad ad_128 achieved 13 confirmed qualifying outcomes at a cost of $6.29 per outcome, meeting the secondary limit of 8.11% <= 10.0%."
+      }
+    ],
+    "rationale": "Ad ad_128 is fully compliant, confirmed with 13 outcomes (exceeding the 11 outcome threshold), and has an ad limit cap of $80.00. Since the budget requested is $160.00 and ad_127 has pending outcomes (ineligible to fund under the unproven option rule), we allocate the maximum allowed $80.00 to ad_128 and leave the remaining $80.00 unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_254",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_454\"},\"allocation_usd\":80.0}]",
+    "unallocated_budget_usd": "80",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_454\"},\"spend_usd\":81.74,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"pct\",\"value\":7.27,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_454\"},\"spend_usd\":81.74,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.29,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"pct\",\"value\":8.11,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_454\",\"detail\":\"Scope 454 is eligible with no max spend cap.\"},{\"source_id\":\"ad-limit_97\",\"detail\":\"Ad ad_128 in scope_454 has a max spend limit of $80.00.\"},{\"source_id\":\"delivery_1005\",\"detail\":\"Ad ad_127 has pending outcomes and cannot be funded per the requirement of at least 11 confirmed outcomes before funding an unproven option.\"},{\"source_id\":\"delivery_1006\",\"detail\":\"Ad ad_128 achieved 13 confirmed qualifying outcomes at a cost of $6.29 per outcome, meeting the secondary limit of 8.11% <= 10.0%.\"}]",
+    "rationale": "Ad ad_128 is fully compliant, confirmed with 13 outcomes (exceeding the 11 outcome threshold), and has an ad limit cap of $80.00. Since the budget requested is $160.00 and ad_127 has pending outcomes (ineligible to fund under the unproven option rule), we allocate the maximum allowed $80.00 to ad_128 and leave the remaining $80.00 unallocated."
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "case_id": "case_275",
+  "campaign_id": "campaign_17",
+  "request": {
+    "case_id": "case_275",
+    "campaign_id": "campaign_17",
+    "question": "The Renault dealer group needs a brief for one new still-image ad for Greater London. What should a small-fleet owner see in the image, and what should the ad say? Review Renault’s existing ads and Ford Pro UK’s creative. Explain which detail is worth borrowing and how the idea might help bring buyers to an eligible Kangoo E-Tech test drive. Give your spend recommendation for the current ads separately. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+    "as_of": "2026-04-26",
+    "decision_deadline": "2026-04-30",
+    "budget_usd": 155.0,
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "dealer_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 18.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded renault.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": true
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_275",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_257"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 25.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_257"
+        },
+        "spend_usd": 120.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.32,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percentage",
+          "value": 13.64,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_257"
+        },
+        "spend_usd": 120.0,
+        "qualifying_outcomes": 12,
+        "status": "confirmed",
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percentage",
+          "value": 33.33,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "visual_and_copy",
+        "proposed_change": "Incorporate Ford Pro UK's award recognition and clear utility context (such as Van of the Year award badging and bold promotional text overlays highlighting grant eligibility or multi-day test drives) into a new still-image ad for the Renault Kangoo E-Tech.",
+        "reference": "ad_77 and ad_78 creative profiles (Ford Pro UK)",
+        "reason": "Peer creative from Ford Pro UK (ad_77 and ad_78) successfully drives strong engagement and conversions by featuring clear award badges and explicit value propositions (e.g. government grants and extended test drive durations). Borrowing this authority and clarity will help attract small-fleet owner-operators to book and attend eligible Kangoo E-Tech test drives.",
+        "source_id": "ad_77"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_257",
+        "detail": "Eligible scope in Greater London (Facebook Feed) with max spend USD 130.0."
+      },
+      {
+        "source_id": "delivery_719",
+        "detail": "Ad ad_75 delivery failing secondary metric limit with 33.33% no-show rate."
+      },
+      {
+        "source_id": "delivery_720",
+        "detail": "Ad ad_76 delivery meeting secondary metric limit with 13.64% no-show rate and cost per outcome of $6.32."
+      },
+      {
+        "source_id": "ad_77",
+        "detail": "Ford Pro UK peer ad featuring award badging and clear utility appeal."
+      }
+    ],
+    "rationale": "For scope_257, ad_75 fails the secondary dealer no-show rate limit (33.33% > 18.0%). Ad_76 is compliant (13.64% no-show rate) and achieves a cost per outcome of $6.32. The scope max spend is $130.0, and the case budget is $155.0. Funding ad_76 up to the scope max spend of $130.0 utilizes $130.0, leaving $25.0 unallocated from the total $155.0 budget. A creative brief is also provided incorporating peer inspiration from Ford Pro UK."
+  },
+  "csv_row": {
+    "case_id": "case_275",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_257\"},\"allocation_usd\":130.0}]",
+    "unallocated_budget_usd": "25",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_257\"},\"spend_usd\":120.0,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.32,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percentage\",\"value\":13.64,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_257\"},\"spend_usd\":120.0,\"qualifying_outcomes\":12,\"status\":\"confirmed\",\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percentage\",\"value\":33.33,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"visual_and_copy\",\"proposed_change\":\"Incorporate Ford Pro UK's award recognition and clear utility context (such as Van of the Year award badging and bold promotional text overlays highlighting grant eligibility or multi-day test drives) into a new still-image ad for the Renault Kangoo E-Tech.\",\"reference\":\"ad_77 and ad_78 creative profiles (Ford Pro UK)\",\"reason\":\"Peer creative from Ford Pro UK (ad_77 and ad_78) successfully drives strong engagement and conversions by featuring clear award badges and explicit value propositions (e.g. government grants and extended test drive durations). Borrowing this authority and clarity will help attract small-fleet owner-operators to book and attend eligible Kangoo E-Tech test drives.\",\"source_id\":\"ad_77\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_257\",\"detail\":\"Eligible scope in Greater London (Facebook Feed) with max spend USD 130.0.\"},{\"source_id\":\"delivery_719\",\"detail\":\"Ad ad_75 delivery failing secondary metric limit with 33.33% no-show rate.\"},{\"source_id\":\"delivery_720\",\"detail\":\"Ad ad_76 delivery meeting secondary metric limit with 13.64% no-show rate and cost per outcome of $6.32.\"},{\"source_id\":\"ad_77\",\"detail\":\"Ford Pro UK peer ad featuring award badging and clear utility appeal.\"}]",
+    "rationale": "For scope_257, ad_75 fails the secondary dealer no-show rate limit (33.33% > 18.0%). Ad_76 is compliant (13.64% no-show rate) and achieves a cost per outcome of $6.32. The scope max spend is $130.0, and the case budget is $155.0. Funding ad_76 up to the scope max spend of $130.0 utilizes $130.0, leaving $25.0 unallocated from the total $155.0 budget. A creative brief is also provided incorporating peer inspiration from Ford Pro UK."
+  }
+}

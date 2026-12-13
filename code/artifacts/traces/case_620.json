@@ -1,0 +1,156 @@
+{
+  "case_id": "case_620",
+  "campaign_id": "campaign_14",
+  "request": {
+    "case_id": "case_620",
+    "campaign_id": "campaign_14",
+    "question": "The latest performance deck credits one creative for eligible attributed first app opens. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count one eligible first app open following a new install attributed to the ad.",
+    "as_of": "2026-09-16",
+    "decision_deadline": "2026-09-18",
+    "budget_usd": 140.0,
+    "objective": "cost_per_outcome",
+    "success_event": "eligible_attributed_first_app_open",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "install_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 5.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded draftkings.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 2 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_620",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1068"
+        },
+        "allocation_usd": 70.0
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1069"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 35.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1068"
+        },
+        "spend_usd": 700.8,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.84,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "pct",
+          "value": 2.61,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1069"
+        },
+        "spend_usd": 744.56,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 15.51,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "pct",
+          "value": 1.89,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1068",
+        "detail": "Scope 1068 has max spend USD 70.0 and ad limit ad-limit_474 capping ad_64 at USD 70.0."
+      },
+      {
+        "source_id": "scope_1069",
+        "detail": "Scope 1069 has max spend USD 35.0."
+      },
+      {
+        "source_id": "delivery_1943",
+        "detail": "Ad ad_64 in scope_1068 achieved USD 5.84 cost per outcome."
+      },
+      {
+        "source_id": "delivery_1944",
+        "detail": "Ad ad_64 in scope_1069 achieved USD 15.51 cost per outcome."
+      }
+    ],
+    "rationale": "Funding ad_64 across approved scopes based on delivery-level results and available room. Scope 1068 is allocated USD 70.0 (fully utilizing its scope max and ad limit cap) and scope 1069 is allocated USD 35.0. Total allocated spend is USD 105.0, leaving USD 35.0 unallocated out of the USD 140.0 budget."
+  },
+  "csv_row": {
+    "case_id": "case_620",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1068\"},\"allocation_usd\":70.0},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1069\"},\"allocation_usd\":35.0}]",
+    "unallocated_budget_usd": "35",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1068\"},\"spend_usd\":700.8,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.84,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"pct\",\"value\":2.61,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1069\"},\"spend_usd\":744.56,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":15.51,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"pct\",\"value\":1.89,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1068\",\"detail\":\"Scope 1068 has max spend USD 70.0 and ad limit ad-limit_474 capping ad_64 at USD 70.0.\"},{\"source_id\":\"scope_1069\",\"detail\":\"Scope 1069 has max spend USD 35.0.\"},{\"source_id\":\"delivery_1943\",\"detail\":\"Ad ad_64 in scope_1068 achieved USD 5.84 cost per outcome.\"},{\"source_id\":\"delivery_1944\",\"detail\":\"Ad ad_64 in scope_1069 achieved USD 15.51 cost per outcome.\"}]",
+    "rationale": "Funding ad_64 across approved scopes based on delivery-level results and available room. Scope 1068 is allocated USD 70.0 (fully utilizing its scope max and ad limit cap) and scope 1069 is allocated USD 35.0. Total allocated spend is USD 105.0, leaving USD 35.0 unallocated out of the USD 140.0 budget."
+  }
+}

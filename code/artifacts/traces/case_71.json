@@ -1,0 +1,189 @@
+{
+  "case_id": "case_71",
+  "campaign_id": "campaign_25",
+  "request": {
+    "case_id": "case_71",
+    "campaign_id": "campaign_25",
+    "question": "JBL has one California open-ear placement. Look at the framing of the actual clips against the latest inventory note. Which version can we buy, what did the completed trial establish, and how would you test a single creative edit next? Count an eligible Soundgear Clips order once it is paid, fulfilled, and kept through the return window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-07-16",
+    "decision_deadline": "2026-07-19",
+    "budget_usd": 150.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_soundgear_clips_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded jbl.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 4 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 6 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_71",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1094"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1094"
+        },
+        "spend_usd": 150.0,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.94,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "%",
+          "value": 6.35,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_200",
+        "scope": {
+          "scope_id": "scope_1094"
+        },
+        "spend_usd": 0.0,
+        "qualifying_outcomes": 51,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 13.45,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "%",
+          "value": 6.67,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "element": "video_opening_cut",
+        "proposed_change": "Trim the opening introductory running shot and start directly with the hotel room sister dialogue or the active 5K running clip to improve immediate hook engagement.",
+        "reference": "00:00–00:03",
+        "reason": "Segment playback metrics indicate high drop-off during the initial opening seconds before the core product context is introduced.",
+        "source_id": "video-segment_558"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_71",
+        "status": "analyzed",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": "Presentation format and footage framing between ad_200 and ad_201.",
+        "held_fixed": "Same eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination.",
+        "finding": "ad_201 achieved a superior cost per retained outcome ($9.94 vs $13.45) with a compliant return rate of 6.35%."
+      },
+      {
+        "comparison_id": null,
+        "status": "proposed",
+        "arms": [
+          "Original ad_201 clip",
+          "Optimized opening cut starting at 00:03"
+        ],
+        "varied": "Opening video hook timeline",
+        "held_fixed": "Audio track, training caption, CTA, destination, and audience segment",
+        "decision_rule": "Adopt the opening trim if it lowers cost per retained outcome while keeping return rate <= 10%.",
+        "estimated_cost_usd": 50.0,
+        "available_for_test_usd": 150.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1094",
+        "detail": "California iOS mobile Instagram feed scope is eligible with max spend $150."
+      },
+      {
+        "source_id": "delivery_1979",
+        "detail": "ad_201 delivered 69 qualifying outcomes at $9.94 cost per outcome with a 6.35% return rate."
+      },
+      {
+        "source_id": "ad-limit_820",
+        "detail": "Signed trafficking handoff permits ad_201 running footage placement up to $150."
+      },
+      {
+        "source_id": "ab-test_71",
+        "detail": "Completed pilot comparing ad_200 and ad_201."
+      },
+      {
+        "source_id": "video-segment_558",
+        "detail": "Playback metrics for ad_201 initial segment."
+      }
+    ],
+    "rationale": "Scope scope_1094 is fully eligible with a $150 spend cap. Between the two compliant ads, ad_201 delivered superior efficiency with a cost per outcome of $9.94 (vs ad_200 at $13.45) and a fully compliant return rate of 6.35%. Allocating the full $150 budget to ad_201 maximizes qualifying retained orders while respecting all ad limits."
+  },
+  "csv_row": {
+    "case_id": "case_71",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_1094\"},\"allocation_usd\":150.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_1094\"},\"spend_usd\":150.0,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.94,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"%\",\"value\":6.35,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_200\",\"scope\":{\"scope_id\":\"scope_1094\"},\"spend_usd\":0.0,\"qualifying_outcomes\":51,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":13.45,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"%\",\"value\":6.67,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_201\",\"element\":\"video_opening_cut\",\"proposed_change\":\"Trim the opening introductory running shot and start directly with the hotel room sister dialogue or the active 5K running clip to improve immediate hook engagement.\",\"reference\":\"00:00–00:03\",\"reason\":\"Segment playback metrics indicate high drop-off during the initial opening seconds before the core product context is introduced.\",\"source_id\":\"video-segment_558\"}]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_71\",\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":\"Presentation format and footage framing between ad_200 and ad_201.\",\"held_fixed\":\"Same eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination.\",\"finding\":\"ad_201 achieved a superior cost per retained outcome ($9.94 vs $13.45) with a compliant return rate of 6.35%.\"},{\"comparison_id\":null,\"status\":\"proposed\",\"arms\":[\"Original ad_201 clip\",\"Optimized opening cut starting at 00:03\"],\"varied\":\"Opening video hook timeline\",\"held_fixed\":\"Audio track, training caption, CTA, destination, and audience segment\",\"decision_rule\":\"Adopt the opening trim if it lowers cost per retained outcome while keeping return rate <= 10%.\",\"estimated_cost_usd\":50.0,\"available_for_test_usd\":150.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1094\",\"detail\":\"California iOS mobile Instagram feed scope is eligible with max spend $150.\"},{\"source_id\":\"delivery_1979\",\"detail\":\"ad_201 delivered 69 qualifying outcomes at $9.94 cost per outcome with a 6.35% return rate.\"},{\"source_id\":\"ad-limit_820\",\"detail\":\"Signed trafficking handoff permits ad_201 running footage placement up to $150.\"},{\"source_id\":\"ab-test_71\",\"detail\":\"Completed pilot comparing ad_200 and ad_201.\"},{\"source_id\":\"video-segment_558\",\"detail\":\"Playback metrics for ad_201 initial segment.\"}]",
+    "rationale": "Scope scope_1094 is fully eligible with a $150 spend cap. Between the two compliant ads, ad_201 delivered superior efficiency with a cost per outcome of $9.94 (vs ad_200 at $13.45) and a fully compliant return rate of 6.35%. Allocating the full $150 budget to ad_201 maximizes qualifying retained orders while respecting all ad limits."
+  }
+}

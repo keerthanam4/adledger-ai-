@@ -1,0 +1,189 @@
+{
+  "case_id": "case_192",
+  "campaign_id": "campaign_25",
+  "request": {
+    "case_id": "case_192",
+    "campaign_id": "campaign_25",
+    "question": "JBL has one California open-ear placement. Look at the framing of the actual clips against the latest inventory note. Which version can we buy, what did the completed trial establish, and how would you test a single creative edit next? Count an eligible Soundgear Clips order once it is paid, fulfilled, and kept through the return window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-07-16",
+    "decision_deadline": "2026-07-19",
+    "budget_usd": 150.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_soundgear_clips_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded jbl.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 4 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 6 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_192",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1161"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1161"
+        },
+        "spend_usd": 685.71,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.94,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percent",
+          "value": 6.35,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_200",
+        "scope": {
+          "scope_id": "scope_1161"
+        },
+        "spend_usd": 685.71,
+        "qualifying_outcomes": 51,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 13.45,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percent",
+          "value": 6.67,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "element": "closing_cta_segment",
+        "proposed_change": "Test a punchier closing CTA overlay on the final race event celebration footage (00:43–00:53) to lift immediate conversion rate.",
+        "reference": "Video timestamp range 00:43–00:53 showing post-race celebration at the JBL activation booth making keychains.",
+        "reason": "Video segment metrics show strong engagement and CTA clicks during the final race celebration segments.",
+        "source_id": "video-segment_563"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_192",
+        "arms": [
+          "arm_01 (ad_201)",
+          "arm_02 (ad_200)"
+        ],
+        "varied": "Presentation / video variant and associated asset playback",
+        "held_fixed": "Same eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination",
+        "finding": "Ad 201 achieved a lower cost per retained order of USD 9.94 compared to ad_200 at USD 13.45, with both arms successfully meeting the return rate threshold (<=",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control: Standard ad_201 rollout package",
+          "Treatment: ad_201 with optimized end-card CTA overlay"
+        ],
+        "varied": "Closing CTA overlay card on media_path media/jbl/soundgear-sisters-training-1022795287549995.mp4",
+        "held_fixed": "Audience, placement, caption, offer, and CTA label",
+        "decision_rule": "Deploy treatment if cost per retained order improves by at least 5% without increasing return rate above 10.0%",
+        "estimated_cost_usd": 50.0,
+        "available_for_test_usd": 280.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1161",
+        "detail": "California scope with max spend USD 150.0."
+      },
+      {
+        "source_id": "scope_1162",
+        "detail": "Florida scope ineligible (eligible == 0)."
+      },
+      {
+        "source_id": "delivery_2073",
+        "detail": "Ad 201 delivered USD 9.94 cost per retained order and 6.35% return rate."
+      },
+      {
+        "source_id": "ab-test_192",
+        "detail": "Completed pilot audit establishing ad_201 as the superior variant."
+      }
+    ],
+    "rationale": "Scope scope_1162 in Florida is ineligible (eligible == 0). For eligible scope scope_1161 in California, completed A/B trial ab-test_192 established ad_201 as the superior variant with a cost per retained order of USD 9.94 versus USD 13.45 for ad_200, while both met the return rate limit (<= 10.0%). We allocate the full USD 150.0 budget to ad_201."
+  },
+  "csv_row": {
+    "case_id": "case_192",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_1161\"},\"allocation_usd\":150.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_1161\"},\"spend_usd\":685.71,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.94,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"value\":6.35,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_200\",\"scope\":{\"scope_id\":\"scope_1161\"},\"spend_usd\":685.71,\"qualifying_outcomes\":51,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":13.45,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"value\":6.67,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_201\",\"element\":\"closing_cta_segment\",\"proposed_change\":\"Test a punchier closing CTA overlay on the final race event celebration footage (00:43–00:53) to lift immediate conversion rate.\",\"reference\":\"Video timestamp range 00:43–00:53 showing post-race celebration at the JBL activation booth making keychains.\",\"reason\":\"Video segment metrics show strong engagement and CTA clicks during the final race celebration segments.\",\"source_id\":\"video-segment_563\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_192\",\"arms\":[\"arm_01 (ad_201)\",\"arm_02 (ad_200)\"],\"varied\":\"Presentation / video variant and associated asset playback\",\"held_fixed\":\"Same eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination\",\"finding\":\"Ad 201 achieved a lower cost per retained order of USD 9.94 compared to ad_200 at USD 13.45, with both arms successfully meeting the return rate threshold (<=\",\"estimated_cost_usd\":null,\"available_for_test_usd\":null,\"fits_budget\":null,\"fits_deadline\":null},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Control: Standard ad_201 rollout package\",\"Treatment: ad_201 with optimized end-card CTA overlay\"],\"varied\":\"Closing CTA overlay card on media_path media/jbl/soundgear-sisters-training-1022795287549995.mp4\",\"held_fixed\":\"Audience, placement, caption, offer, and CTA label\",\"decision_rule\":\"Deploy treatment if cost per retained order improves by at least 5% without increasing return rate above 10.0%\",\"estimated_cost_usd\":50.0,\"available_for_test_usd\":280.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1161\",\"detail\":\"California scope with max spend USD 150.0.\"},{\"source_id\":\"scope_1162\",\"detail\":\"Florida scope ineligible (eligible == 0).\"},{\"source_id\":\"delivery_2073\",\"detail\":\"Ad 201 delivered USD 9.94 cost per retained order and 6.35% return rate.\"},{\"source_id\":\"ab-test_192\",\"detail\":\"Completed pilot audit establishing ad_201 as the superior variant.\"}]",
+    "rationale": "Scope scope_1162 in Florida is ineligible (eligible == 0). For eligible scope scope_1161 in California, completed A/B trial ab-test_192 established ad_201 as the superior variant with a cost per retained order of USD 9.94 versus USD 13.45 for ad_200, while both met the return rate limit (<= 10.0%). We allocate the full USD 150.0 budget to ad_201."
+  }
+}

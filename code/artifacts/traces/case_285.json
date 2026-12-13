@@ -1,0 +1,140 @@
+{
+  "case_id": "case_285",
+  "campaign_id": "campaign_26",
+  "request": {
+    "case_id": "case_285",
+    "campaign_id": "campaign_26",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for net contribution from retained Coastal Collection orders? Use delivery_2147 as the reference extract for this review. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+    "as_of": "2026-06-21",
+    "decision_deadline": "2026-06-24",
+    "budget_usd": 155.0,
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "outcome_value_usd": 42.0,
+    "incentive_cost_usd": null,
+    "secondary_metric": "coastal_collection_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded bose.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "3 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "4 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "5 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_285",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1213"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1213"
+        },
+        "spend_usd": 817.8,
+        "qualifying_outcomes": 190,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 7162.2,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "pct",
+          "value": 4.55,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1213"
+        },
+        "spend_usd": 817.8,
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 5482.2,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "pct",
+          "value": 6.35,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1213",
+        "detail": "Scope 1213 is eligible with max spend USD 155.0."
+      },
+      {
+        "source_id": "delivery_2144",
+        "detail": "ad_123 achieved net_value_per_dollar of 8.7579 with return rate 4.55%."
+      },
+      {
+        "source_id": "delivery_2145",
+        "detail": "ad_124 achieved net_value_per_dollar of 6.7036 with return rate 6.35%."
+      }
+    ],
+    "rationale": "For case_285, scope_1213 is the sole eligible scope. Both ad_123 and ad_124 are compliant. ad_123 outperforms ad_124 with a higher net_value_per_dollar (8.7579 vs 6.7036) and a lower return rate (4.55% vs 6.35%). The full USD 155.0 budget is allocated to ad_123."
+  },
+  "csv_row": {
+    "case_id": "case_285",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1213\"},\"allocation_usd\":155.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1213\"},\"spend_usd\":817.8,\"qualifying_outcomes\":190,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":7162.2,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"pct\",\"value\":4.55,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1213\"},\"spend_usd\":817.8,\"qualifying_outcomes\":150,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":5482.2,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"pct\",\"value\":6.35,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1213\",\"detail\":\"Scope 1213 is eligible with max spend USD 155.0.\"},{\"source_id\":\"delivery_2144\",\"detail\":\"ad_123 achieved net_value_per_dollar of 8.7579 with return rate 4.55%.\"},{\"source_id\":\"delivery_2145\",\"detail\":\"ad_124 achieved net_value_per_dollar of 6.7036 with return rate 6.35%.\"}]",
+    "rationale": "For case_285, scope_1213 is the sole eligible scope. Both ad_123 and ad_124 are compliant. ad_123 outperforms ad_124 with a higher net_value_per_dollar (8.7579 vs 6.7036) and a lower return rate (4.55% vs 6.35%). The full USD 155.0 budget is allocated to ad_123."
+  }
+}

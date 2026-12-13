@@ -1,0 +1,145 @@
+{
+  "case_id": "case_432",
+  "campaign_id": "campaign_04",
+  "request": {
+    "case_id": "case_432",
+    "campaign_id": "campaign_04",
+    "question": "The client asks whether to revise the next creative after a disappointing launch for confirmed free-gift claims. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_21 only if the current cohort has a settled count of zero. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+    "as_of": "2026-12-09",
+    "decision_deadline": "2026-12-11",
+    "budget_usd": 135.0,
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "rejected_eligible_area_claim_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded cadbury.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 1 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_432",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_552"
+        },
+        "allocation_usd": 67.0
+      }
+    ],
+    "unallocated_budget_usd": 68.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_552"
+        },
+        "spend_usd": 406.6,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.13,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "pct",
+          "value": 6.06,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_552"
+        },
+        "spend_usd": 342.35,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "pct",
+          "value": 5.97,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_552",
+        "detail": "Scope 552 is eligible with null max spend, but restricted by ad-limit_112 (USD 67.0)."
+      },
+      {
+        "source_id": "delivery_1154",
+        "detail": "Ad ad_21 has pending qualifying outcomes (settles on 2026-12-12 > as_of 2026-12-09)."
+      },
+      {
+        "source_id": "delivery_1155",
+        "detail": "Ad ad_23 is compliant with 50 confirmed outcomes and cost of USD 8.13."
+      }
+    ],
+    "rationale": "In case_432, ad_21 has pending outcomes (settles on 2026-12-12, after as_of 2026-12-09), so its primary metric is pending and ineligible for further funding. Ad_23 is compliant and confirmed with a cost per outcome of USD 8.13. It is funded up to its active ad limit of USD 67.0. The remaining budget (USD 135.0 - USD 67.0 = USD 68.0) is left unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_432",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_552\"},\"allocation_usd\":67.0}]",
+    "unallocated_budget_usd": "68",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_552\"},\"spend_usd\":406.6,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.13,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"pct\",\"value\":6.06,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_552\"},\"spend_usd\":342.35,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"pct\",\"value\":5.97,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_552\",\"detail\":\"Scope 552 is eligible with null max spend, but restricted by ad-limit_112 (USD 67.0).\"},{\"source_id\":\"delivery_1154\",\"detail\":\"Ad ad_21 has pending qualifying outcomes (settles on 2026-12-12 > as_of 2026-12-09).\"},{\"source_id\":\"delivery_1155\",\"detail\":\"Ad ad_23 is compliant with 50 confirmed outcomes and cost of USD 8.13.\"}]",
+    "rationale": "In case_432, ad_21 has pending outcomes (settles on 2026-12-12, after as_of 2026-12-09), so its primary metric is pending and ineligible for further funding. Ad_23 is compliant and confirmed with a cost per outcome of USD 8.13. It is funded up to its active ad limit of USD 67.0. The remaining budget (USD 135.0 - USD 67.0 = USD 68.0) is left unallocated."
+  }
+}

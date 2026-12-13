@@ -1,0 +1,121 @@
+{
+  "case_id": "case_149",
+  "campaign_id": "campaign_28",
+  "request": {
+    "case_id": "case_149",
+    "campaign_id": "campaign_28",
+    "question": "Can we commit the last $120 today? The client needs verified first sandbox campaigns published and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+    "as_of": "2026-08-25",
+    "decision_deadline": "2026-08-28",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_sandbox_publish_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded linkedin.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "1 scopes, 1 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "5 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_149",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_393"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_393"
+        },
+        "spend_usd": 110.51,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.82,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "unit": "pct",
+          "value": 7.28,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_393",
+        "detail": "Scope 393 is eligible in US / Texas."
+      },
+      {
+        "source_id": "delivery_912",
+        "detail": "Ad 131 achieved 19 confirmed outcomes at $5.82 CPO with 7.28% failure rate."
+      },
+      {
+        "source_id": "delivery_913",
+        "detail": "Ad 132 achieved 10 confirmed outcomes at $11.05 CPO with 8.14% failure rate."
+      },
+      {
+        "source_id": "ad-limit_86",
+        "detail": "Ad limit caps ad_132 at $60.00."
+      }
+    ],
+    "rationale": "For case_149, scope_393 has two compliant ads exceeding 8 confirmed outcomes. Ad 131 is significantly more efficient ($5.82 CPO vs $11.05 CPO) and can take the full $120.00 budget."
+  },
+  "csv_row": {
+    "case_id": "case_149",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_393\"},\"allocation_usd\":120.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_393\"},\"spend_usd\":110.51,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.82,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"unit\":\"pct\",\"value\":7.28,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_393\",\"detail\":\"Scope 393 is eligible in US / Texas.\"},{\"source_id\":\"delivery_912\",\"detail\":\"Ad 131 achieved 19 confirmed outcomes at $5.82 CPO with 7.28% failure rate.\"},{\"source_id\":\"delivery_913\",\"detail\":\"Ad 132 achieved 10 confirmed outcomes at $11.05 CPO with 8.14% failure rate.\"},{\"source_id\":\"ad-limit_86\",\"detail\":\"Ad limit caps ad_132 at $60.00.\"}]",
+    "rationale": "For case_149, scope_393 has two compliant ads exceeding 8 confirmed outcomes. Ad 131 is significantly more efficient ($5.82 CPO vs $11.05 CPO) and can take the full $120.00 budget."
+  }
+}

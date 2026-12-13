@@ -1,0 +1,187 @@
+{
+  "case_id": "case_150",
+  "campaign_id": "campaign_11",
+  "request": {
+    "case_id": "case_150",
+    "campaign_id": "campaign_11",
+    "question": "The latest performance deck credits one creative for net contribution from retained eligible playsets. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+    "as_of": "2026-12-17",
+    "decision_deadline": "2026-12-20",
+    "budget_usd": 125.0,
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "outcome_value_usd": 26.0,
+    "incentive_cost_usd": null,
+    "secondary_metric": "late_gift_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded barnes-and-noble.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 2 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "5 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_150",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_723"
+        },
+        "allocation_usd": 62.0
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_724"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 28.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_723"
+        },
+        "spend_usd": 589.2,
+        "qualifying_outcomes": 184,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 4194.8,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "unit": "percentage",
+          "value": 5.88,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_723"
+        },
+        "spend_usd": 589.2,
+        "qualifying_outcomes": 136,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 2946.8,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "unit": "percentage",
+          "value": 5.45,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_724"
+        },
+        "spend_usd": 626.0,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 2286.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "unit": "percentage",
+          "value": 5.43,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_723",
+        "detail": "Scope 723 eligible with max spend USD 62.0."
+      },
+      {
+        "source_id": "scope_724",
+        "detail": "Scope 724 eligible with max spend USD 35.0."
+      },
+      {
+        "source_id": "ad-limit_184",
+        "detail": "Ad limit for ad_50 on scope_723 max spend USD 62.0."
+      },
+      {
+        "source_id": "delivery_1414",
+        "detail": "Ad 50 on scope 723 net value USD 4194.80, net value per dollar 7.1195."
+      },
+      {
+        "source_id": "delivery_1415",
+        "detail": "Ad 51 on scope 723 net value USD 2946.80, net value per dollar 5.0014."
+      },
+      {
+        "source_id": "delivery_1416",
+        "detail": "Ad 51 on scope 724 net value USD 2286.00, net value per dollar 3.6518."
+      }
+    ],
+    "rationale": "Funded ad_50 on scope_723 ($62.00) due to higher net value per dollar ($7.1195) compared to ad_51. Funded ad_51 on scope_724 ($35.00) as the only compliant ad for that scope. Total allocated spend is $97.00. Remaining $28.00 is left unallocated due to scope spend caps."
+  },
+  "csv_row": {
+    "case_id": "case_150",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_723\"},\"allocation_usd\":62.0},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_724\"},\"allocation_usd\":35.0}]",
+    "unallocated_budget_usd": "28",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_723\"},\"spend_usd\":589.2,\"qualifying_outcomes\":184,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":4194.8,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"percentage\",\"value\":5.88,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_723\"},\"spend_usd\":589.2,\"qualifying_outcomes\":136,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":2946.8,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"percentage\",\"value\":5.45,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_724\"},\"spend_usd\":626.0,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":2286.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"percentage\",\"value\":5.43,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_723\",\"detail\":\"Scope 723 eligible with max spend USD 62.0.\"},{\"source_id\":\"scope_724\",\"detail\":\"Scope 724 eligible with max spend USD 35.0.\"},{\"source_id\":\"ad-limit_184\",\"detail\":\"Ad limit for ad_50 on scope_723 max spend USD 62.0.\"},{\"source_id\":\"delivery_1414\",\"detail\":\"Ad 50 on scope 723 net value USD 4194.80, net value per dollar 7.1195.\"},{\"source_id\":\"delivery_1415\",\"detail\":\"Ad 51 on scope 723 net value USD 2946.80, net value per dollar 5.0014.\"},{\"source_id\":\"delivery_1416\",\"detail\":\"Ad 51 on scope 724 net value USD 2286.00, net value per dollar 3.6518.\"}]",
+    "rationale": "Funded ad_50 on scope_723 ($62.00) due to higher net value per dollar ($7.1195) compared to ad_51. Funded ad_51 on scope_724 ($35.00) as the only compliant ad for that scope. Total allocated spend is $97.00. Remaining $28.00 is left unallocated due to scope spend caps."
+  }
+}

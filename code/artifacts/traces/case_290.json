@@ -1,0 +1,144 @@
+{
+  "case_id": "case_290",
+  "campaign_id": "campaign_27",
+  "request": {
+    "case_id": "case_290",
+    "campaign_id": "campaign_27",
+    "question": "Which additional spend can we actually use for retained orders containing a featured Creme Bar before the next operating cutoff? Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+    "as_of": "2026-05-06",
+    "decision_deadline": "2026-05-10",
+    "budget_usd": 160.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "featured_bar_substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded hersheys.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 3 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_290",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_825"
+        },
+        "allocation_usd": 80.0
+      }
+    ],
+    "unallocated_budget_usd": 80.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_824"
+        },
+        "spend_usd": 1167.48,
+        "qualifying_outcomes": 216,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.41,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "pct",
+          "value": 6.38,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_825"
+        },
+        "spend_usd": 1167.48,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.21,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "pct",
+          "value": 7.59,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_824",
+        "detail": "Scope 824 ad_127 has max_spend_usd updated to $0.00 due to local stock availability."
+      },
+      {
+        "source_id": "scope_825",
+        "detail": "Scope 825 ad_128 has approved local backup capacity max_spend_usd of $80.00."
+      },
+      {
+        "source_id": "ad-limit_253",
+        "detail": "Ad ad_127 spend limit set to $0.00 on 2026-05-05."
+      },
+      {
+        "source_id": "ad-limit_255",
+        "detail": "Ad ad_128 spend limit set to $80.00 on 2026-05-05."
+      }
+    ],
+    "rationale": "Scope 824 (ad_127) has a zero spend limit due to local retailer stock constraints. Scope 825 (ad_128) is compliant and has an approved local backup capacity cap of $80.00. We allocate $80.00 to ad_128 and leave the remaining $80.00 unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_290",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_825\"},\"allocation_usd\":80.0}]",
+    "unallocated_budget_usd": "80",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_824\"},\"spend_usd\":1167.48,\"qualifying_outcomes\":216,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.41,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"pct\",\"value\":6.38,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_825\"},\"spend_usd\":1167.48,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.21,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"pct\",\"value\":7.59,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_824\",\"detail\":\"Scope 824 ad_127 has max_spend_usd updated to $0.00 due to local stock availability.\"},{\"source_id\":\"scope_825\",\"detail\":\"Scope 825 ad_128 has approved local backup capacity max_spend_usd of $80.00.\"},{\"source_id\":\"ad-limit_253\",\"detail\":\"Ad ad_127 spend limit set to $0.00 on 2026-05-05.\"},{\"source_id\":\"ad-limit_255\",\"detail\":\"Ad ad_128 spend limit set to $80.00 on 2026-05-05.\"}]",
+    "rationale": "Scope 824 (ad_127) has a zero spend limit due to local retailer stock constraints. Scope 825 (ad_128) is compliant and has an approved local backup capacity cap of $80.00. We allocate $80.00 to ad_128 and leave the remaining $80.00 unallocated."
+  }
+}

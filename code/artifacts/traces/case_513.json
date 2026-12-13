@@ -1,0 +1,135 @@
+{
+  "case_id": "case_513",
+  "campaign_id": "campaign_22",
+  "request": {
+    "case_id": "case_513",
+    "campaign_id": "campaign_22",
+    "question": "LA wants to fill a CHAGEE pickup slot with the inventory-approved product card. Identify the matching image, check the latest closed cancellation cohort, and say what we can actually reserve today. If the placement is blocked, tell the designer what to preserve for a later approved run. Credit each paid featured-drink order once after fulfillment.",
+    "as_of": "2026-07-24",
+    "decision_deadline": "2026-07-26",
+    "budget_usd": 135.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "paid_pickup_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded chagee.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 4 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_513",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1323"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1323"
+        },
+        "spend_usd": 736.08,
+        "qualifying_outcomes": 138,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.33,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "pct",
+          "value": 5.88,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit_pct": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "element": "image_card",
+        "proposed_change": "Preserve dual-matcha presentation artwork showing both matcha presentations together including the green-topped cup; exclude single-serve oolong artwork.",
+        "reference": "ad-limit_656",
+        "reason": "Ad_101 failed the secondary cancellation limit (8.91% vs <=8.0%) and is blocked by ad-limit_656 requiring the dual-matcha product card.",
+        "source_id": "ad-limit_656"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1323",
+        "detail": "Los Angeles Facebook feed scope with max spend USD 135.0."
+      },
+      {
+        "source_id": "ad-limit_659",
+        "detail": "Placement sign-off requiring current pickup card showing both matcha presentations."
+      },
+      {
+        "source_id": "delivery_2295",
+        "detail": "ad_102 delivered $5.33 cost per outcome with 5.88% cancellation rate (meeting limit)."
+      },
+      {
+        "source_id": "delivery_2296",
+        "detail": "ad_101 failed cancellation rate limit at 8.91%."
+      }
+    ],
+    "rationale": "For case_513, ad_101 is ineligible due to failing the secondary cancellation limit (8.91% > 8.0%) and inventory sign-off rules. Ad_102 is fully eligible, compliant ($5.33 cost per outcome, 5.88% cancellation rate), and matches the required inventory card showing both matcha presentations. We allocate the full USD 135.0 budget to ad_102."
+  },
+  "csv_row": {
+    "case_id": "case_513",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1323\"},\"allocation_usd\":135.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1323\"},\"spend_usd\":736.08,\"qualifying_outcomes\":138,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.33,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"pct\",\"value\":5.88,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit_pct\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_101\",\"element\":\"image_card\",\"proposed_change\":\"Preserve dual-matcha presentation artwork showing both matcha presentations together including the green-topped cup; exclude single-serve oolong artwork.\",\"reference\":\"ad-limit_656\",\"reason\":\"Ad_101 failed the secondary cancellation limit (8.91% vs <=8.0%) and is blocked by ad-limit_656 requiring the dual-matcha product card.\",\"source_id\":\"ad-limit_656\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1323\",\"detail\":\"Los Angeles Facebook feed scope with max spend USD 135.0.\"},{\"source_id\":\"ad-limit_659\",\"detail\":\"Placement sign-off requiring current pickup card showing both matcha presentations.\"},{\"source_id\":\"delivery_2295\",\"detail\":\"ad_102 delivered $5.33 cost per outcome with 5.88% cancellation rate (meeting limit).\"},{\"source_id\":\"delivery_2296\",\"detail\":\"ad_101 failed cancellation rate limit at 8.91%.\"}]",
+    "rationale": "For case_513, ad_101 is ineligible due to failing the secondary cancellation limit (8.91% > 8.0%) and inventory sign-off rules. Ad_102 is fully eligible, compliant ($5.33 cost per outcome, 5.88% cancellation rate), and matches the required inventory card showing both matcha presentations. We allocate the full USD 135.0 budget to ad_102."
+  }
+}

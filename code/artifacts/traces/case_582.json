@@ -1,0 +1,144 @@
+{
+  "case_id": "case_582",
+  "campaign_id": "campaign_16",
+  "request": {
+    "case_id": "case_582",
+    "campaign_id": "campaign_16",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for receipt-verified eligible in-store purchases? Use delivery_2331 as the reference extract for this review. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+    "as_of": "2026-05-23",
+    "decision_deadline": "2026-05-25",
+    "budget_usd": 150.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "invalid_campaign_code_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded amul.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "4 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "4 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_582",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1347"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1347"
+        },
+        "spend_usd": 337.76,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.63,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "unit": "pct",
+          "value": 7.5,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1348"
+        },
+        "spend_usd": 337.76,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.68,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "unit": "pct",
+          "value": 7.69,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1347",
+        "detail": "Eligible scope in Parbhani with max spend USD 150.0."
+      },
+      {
+        "source_id": "scope_1348",
+        "detail": "Eligible scope in Nashik with max spend USD 150.0."
+      },
+      {
+        "source_id": "delivery_2328",
+        "detail": "Delivery for ad_72 in Parbhani showing USD 5.63 cost per outcome."
+      },
+      {
+        "source_id": "delivery_2329",
+        "detail": "Delivery for ad_71 in Nashik showing USD 7.68 cost per outcome."
+      }
+    ],
+    "rationale": "Comparing eligible scopes scope_1347 (Parbhani, ad_72) and scope_1348 (Nashik, ad_71), ad_72 in Parbhani is more efficient with a cost per outcome of $5.63 compared to $7.68 for ad_71. Allocate the full $150 budget to scope_1347 with ad_72."
+  },
+  "csv_row": {
+    "case_id": "case_582",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1347\"},\"allocation_usd\":150.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1347\"},\"spend_usd\":337.76,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.63,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"unit\":\"pct\",\"value\":7.5,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1348\"},\"spend_usd\":337.76,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.68,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"unit\":\"pct\",\"value\":7.69,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1347\",\"detail\":\"Eligible scope in Parbhani with max spend USD 150.0.\"},{\"source_id\":\"scope_1348\",\"detail\":\"Eligible scope in Nashik with max spend USD 150.0.\"},{\"source_id\":\"delivery_2328\",\"detail\":\"Delivery for ad_72 in Parbhani showing USD 5.63 cost per outcome.\"},{\"source_id\":\"delivery_2329\",\"detail\":\"Delivery for ad_71 in Nashik showing USD 7.68 cost per outcome.\"}]",
+    "rationale": "Comparing eligible scopes scope_1347 (Parbhani, ad_72) and scope_1348 (Nashik, ad_71), ad_72 in Parbhani is more efficient with a cost per outcome of $5.63 compared to $7.68 for ad_71. Allocate the full $150 budget to scope_1347 with ad_72."
+  }
+}

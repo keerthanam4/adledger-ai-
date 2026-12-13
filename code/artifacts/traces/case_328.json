@@ -1,0 +1,180 @@
+{
+  "case_id": "case_328",
+  "campaign_id": "campaign_25",
+  "request": {
+    "case_id": "case_328",
+    "campaign_id": "campaign_25",
+    "question": "How should we split $150 across the two approved markets for retained Soundgear Clips orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘can the first shot show the ear fit while holding the use case fixed?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+    "as_of": "2026-07-14",
+    "decision_deadline": "2026-07-17",
+    "budget_usd": 150.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_soundgear_clips_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded jbl.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 3 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_328",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1409"
+        },
+        "allocation_usd": 70.0
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1410"
+        },
+        "allocation_usd": 80.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1409"
+        },
+        "spend_usd": 751.77,
+        "qualifying_outcomes": 198,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.8,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percent",
+          "value": 6.45,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1410"
+        },
+        "spend_usd": 751.77,
+        "qualifying_outcomes": 135,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.57,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percent",
+          "value": 6.67,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_117 (standard hook)",
+          "ad_181 (ear-fit first shot)"
+        ],
+        "varied": "Opening shot showing ear fit versus standard opening hook",
+        "held_fixed": "Targeting, product offering, and messaging",
+        "decision_rule": "Adopt the variant that lowers cost per retained Soundgear Clips order while maintaining return rate below 10%",
+        "estimated_cost_usd": 50.0,
+        "available_for_test_usd": 280.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1409",
+        "detail": "California scope with eligible compliant ad_117."
+      },
+      {
+        "source_id": "scope_1410",
+        "detail": "Florida scope with eligible compliant ad_118."
+      },
+      {
+        "source_id": "ad-limit_541",
+        "detail": "Ad limit setting max spend to 70 USD for ad_117."
+      },
+      {
+        "source_id": "ad-limit_543",
+        "detail": "Ad limit setting max spend to 85 USD for ad_118."
+      },
+      {
+        "source_id": "delivery_2413",
+        "detail": "Confirmed past delivery for ad_117 with CPO of 3.80 USD."
+      },
+      {
+        "source_id": "delivery_2414",
+        "detail": "Confirmed past delivery for ad_118 with CPO of 5.57 USD."
+      }
+    ],
+    "rationale": "We allocate the $150 budget across the two compliant placements, funding ad_117 up to its limit of $70.00 and ad_118 with the remaining $80.00 (within its $85.00 limit). Both placements satisfy secondary return-rate limits. The unapproved creative test does not impact today's allocation."
+  },
+  "csv_row": {
+    "case_id": "case_328",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1409\"},\"allocation_usd\":70.0},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1410\"},\"allocation_usd\":80.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1409\"},\"spend_usd\":751.77,\"qualifying_outcomes\":198,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.8,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"value\":6.45,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1410\"},\"spend_usd\":751.77,\"qualifying_outcomes\":135,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.57,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"value\":6.67,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_117 (standard hook)\",\"ad_181 (ear-fit first shot)\"],\"varied\":\"Opening shot showing ear fit versus standard opening hook\",\"held_fixed\":\"Targeting, product offering, and messaging\",\"decision_rule\":\"Adopt the variant that lowers cost per retained Soundgear Clips order while maintaining return rate below 10%\",\"estimated_cost_usd\":50.0,\"available_for_test_usd\":280.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1409\",\"detail\":\"California scope with eligible compliant ad_117.\"},{\"source_id\":\"scope_1410\",\"detail\":\"Florida scope with eligible compliant ad_118.\"},{\"source_id\":\"ad-limit_541\",\"detail\":\"Ad limit setting max spend to 70 USD for ad_117.\"},{\"source_id\":\"ad-limit_543\",\"detail\":\"Ad limit setting max spend to 85 USD for ad_118.\"},{\"source_id\":\"delivery_2413\",\"detail\":\"Confirmed past delivery for ad_117 with CPO of 3.80 USD.\"},{\"source_id\":\"delivery_2414\",\"detail\":\"Confirmed past delivery for ad_118 with CPO of 5.57 USD.\"}]",
+    "rationale": "We allocate the $150 budget across the two compliant placements, funding ad_117 up to its limit of $70.00 and ad_118 with the remaining $80.00 (within its $85.00 limit). Both placements satisfy secondary return-rate limits. The unapproved creative test does not impact today's allocation."
+  }
+}

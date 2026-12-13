@@ -1,0 +1,170 @@
+{
+  "case_id": "case_482",
+  "campaign_id": "campaign_22",
+  "request": {
+    "case_id": "case_482",
+    "campaign_id": "campaign_22",
+    "question": "The client asks whether to revise the next creative after a disappointing launch for fulfilled paid featured-drink orders. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_102 only if the current cohort has a settled count of zero. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+    "as_of": "2026-07-22",
+    "decision_deadline": "2026-07-24",
+    "budget_usd": 135.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "paid_pickup_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded chagee.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 1 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_482",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_574"
+        },
+        "allocation_usd": 67.0
+      }
+    ],
+    "unallocated_budget_usd": 68.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_574"
+        },
+        "spend_usd": 540.0,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 11.25,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "pct",
+          "value": 5.94,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit_pct": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_574"
+        },
+        "spend_usd": 454.72,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "pct",
+          "value": 5.56,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit_pct": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "element": "creative_concept",
+        "proposed_change": "Conduct a follow-up creative test since the current cohort for ad_102 has a settled count of zero qualifying outcomes.",
+        "reference": "outcome-report_2484",
+        "reason": "Ad_102 delivered zero qualifying outcomes despite clicks, requiring a creative revision and test.",
+        "source_id": "outcome-report_2484"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": null,
+        "status": "proposed",
+        "arms": [
+          "Control: ad_102 current creative",
+          "Treatment: Revised creative for ad_102"
+        ],
+        "varied": "Creative visual/copy asset",
+        "held_fixed": "Google Display placement in Los Angeles, audience, and budget",
+        "decision_rule": "Test revised creative for ad_102 given settled outcome count of zero."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_574",
+        "detail": "Los Angeles Google Display scope with max spend USD 135.0."
+      },
+      {
+        "source_id": "ad-limit_113",
+        "detail": "Approved ceiling for ad_101 on scope_574 is USD 67.0."
+      },
+      {
+        "source_id": "delivery_1187",
+        "detail": "ad_102 settled with 0 qualifying outcomes."
+      },
+      {
+        "source_id": "delivery_1188",
+        "detail": "ad_101 confirmed with $11.25 cost per outcome and compliant cancellation rate."
+      }
+    ],
+    "rationale": "For case_482, ad_102 recorded zero settled qualifying outcomes, fulfilling the condition to recommend a follow-up creative test. For budget allocation on scope_574, ad_101 is compliant and capped at USD 67.0 by ad-limit_113, leaving USD 68.0 unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_482",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_574\"},\"allocation_usd\":67.0}]",
+    "unallocated_budget_usd": "68",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_574\"},\"spend_usd\":540.0,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":11.25,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"pct\",\"value\":5.94,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit_pct\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_574\"},\"spend_usd\":454.72,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"unavailable\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"pct\",\"value\":5.56,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit_pct\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_102\",\"element\":\"creative_concept\",\"proposed_change\":\"Conduct a follow-up creative test since the current cohort for ad_102 has a settled count of zero qualifying outcomes.\",\"reference\":\"outcome-report_2484\",\"reason\":\"Ad_102 delivered zero qualifying outcomes despite clicks, requiring a creative revision and test.\",\"source_id\":\"outcome-report_2484\"}]",
+    "comparisons_json": "[{\"comparison_id\":null,\"status\":\"proposed\",\"arms\":[\"Control: ad_102 current creative\",\"Treatment: Revised creative for ad_102\"],\"varied\":\"Creative visual/copy asset\",\"held_fixed\":\"Google Display placement in Los Angeles, audience, and budget\",\"decision_rule\":\"Test revised creative for ad_102 given settled outcome count of zero.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_574\",\"detail\":\"Los Angeles Google Display scope with max spend USD 135.0.\"},{\"source_id\":\"ad-limit_113\",\"detail\":\"Approved ceiling for ad_101 on scope_574 is USD 67.0.\"},{\"source_id\":\"delivery_1187\",\"detail\":\"ad_102 settled with 0 qualifying outcomes.\"},{\"source_id\":\"delivery_1188\",\"detail\":\"ad_101 confirmed with $11.25 cost per outcome and compliant cancellation rate.\"}]",
+    "rationale": "For case_482, ad_102 recorded zero settled qualifying outcomes, fulfilling the condition to recommend a follow-up creative test. For budget allocation on scope_574, ad_101 is compliant and capped at USD 67.0 by ad-limit_113, leaving USD 68.0 unallocated."
+  }
+}

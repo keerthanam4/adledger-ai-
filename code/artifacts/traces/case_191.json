@@ -1,0 +1,140 @@
+{
+  "case_id": "case_191",
+  "campaign_id": "campaign_25",
+  "request": {
+    "case_id": "case_191",
+    "campaign_id": "campaign_25",
+    "question": "Which additional spend can we actually use for retained Soundgear Clips orders before the next operating cutoff? Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+    "as_of": "2026-07-15",
+    "decision_deadline": "2026-07-18",
+    "budget_usd": 150.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_soundgear_clips_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded jbl.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 3 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_191",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_757"
+        },
+        "allocation_usd": 75.0
+      }
+    ],
+    "unallocated_budget_usd": 75.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_756"
+        },
+        "spend_usd": 971.3,
+        "qualifying_outcomes": 231,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.2,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percent",
+          "value": 7.41,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_757"
+        },
+        "spend_usd": 971.3,
+        "qualifying_outcomes": 165,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.89,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percent",
+          "value": 4.76,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_756",
+        "detail": "California scope with ad_117 capped at USD 0.0 max spend due to local stock restrictions (ad-limit_201)."
+      },
+      {
+        "source_id": "scope_757",
+        "detail": "Florida scope with ad_118 approved for up to USD 75.0 local backup capacity (ad-limit_203)."
+      },
+      {
+        "source_id": "delivery_1473",
+        "detail": "Ad 118 in Florida delivers a confirmed cost per retained order of USD 5.89 and return rate of 4.76%."
+      }
+    ],
+    "rationale": "Scope scope_756 (California) has an active ad limit ad-limit_201 capping ad_117 spend at USD 0.0 due to local stock constraints, rendering it non-compliant for additional allocation. Scope scope_757 (Florida) features ad_118 with an approved local backup capacity cap of USD 75.0 (ad-limit_203). Ad 118 meets the secondary return rate limit (4.76% <= 10.0%). Therefore, we allocate the maximum allowed USD 75.0 to ad_118 in scope_757. The remaining USD 75.0 of the USD 150.0 budget cannot be allocated due to local capacity limits and is left unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_191",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_757\"},\"allocation_usd\":75.0}]",
+    "unallocated_budget_usd": "75",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_756\"},\"spend_usd\":971.3,\"qualifying_outcomes\":231,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.2,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"value\":7.41,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_757\"},\"spend_usd\":971.3,\"qualifying_outcomes\":165,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.89,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"value\":4.76,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_756\",\"detail\":\"California scope with ad_117 capped at USD 0.0 max spend due to local stock restrictions (ad-limit_201).\"},{\"source_id\":\"scope_757\",\"detail\":\"Florida scope with ad_118 approved for up to USD 75.0 local backup capacity (ad-limit_203).\"},{\"source_id\":\"delivery_1473\",\"detail\":\"Ad 118 in Florida delivers a confirmed cost per retained order of USD 5.89 and return rate of 4.76%.\"}]",
+    "rationale": "Scope scope_756 (California) has an active ad limit ad-limit_201 capping ad_117 spend at USD 0.0 due to local stock constraints, rendering it non-compliant for additional allocation. Scope scope_757 (Florida) features ad_118 with an approved local backup capacity cap of USD 75.0 (ad-limit_203). Ad 118 meets the secondary return rate limit (4.76% <= 10.0%). Therefore, we allocate the maximum allowed USD 75.0 to ad_118 in scope_757. The remaining USD 75.0 of the USD 150.0 budget cannot be allocated due to local capacity limits and is left unallocated."
+  }
+}

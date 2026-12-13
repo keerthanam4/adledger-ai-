@@ -1,0 +1,156 @@
+{
+  "case_id": "case_05",
+  "campaign_id": "campaign_04",
+  "request": {
+    "case_id": "case_05",
+    "campaign_id": "campaign_04",
+    "question": "Cadbury can still book ads around participating Secret Santa posters in Greater London and the West Midlands. Turn the confirmed gift claims for your two selected placements into claims per $100 of observed ad spend so the field team knows which booking to call first. Use the reviewed rejection counts and leave room where a booking cap binds. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+    "as_of": "2026-12-07",
+    "decision_deadline": "2026-12-09",
+    "budget_usd": 182.0,
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "gift_claim_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 11.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded cadbury.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "4 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "20 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 40 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_05",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_117"
+        },
+        "allocation_usd": 87.0
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_88"
+        },
+        "allocation_usd": 74.0
+      }
+    ],
+    "unallocated_budget_usd": 21.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_117"
+        },
+        "spend_usd": 53.0,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.41,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "unit": "pct",
+          "value": 4.35,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_88"
+        },
+        "spend_usd": 77.0,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.5,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "unit": "pct",
+          "value": 4.35,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_117",
+        "detail": "West Midlands eligible scope with max spend 87.0"
+      },
+      {
+        "source_id": "scope_88",
+        "detail": "Greater London eligible scope with max spend 74.0"
+      },
+      {
+        "source_id": "delivery_76",
+        "detail": "Ad ad_21 in West Midlands achieved primary value 2.41 and meets secondary limit"
+      },
+      {
+        "source_id": "delivery_66",
+        "detail": "Ad ad_23 in Greater London achieved primary value 3.50 and meets secondary limit"
+      }
+    ],
+    "rationale": "Allocated USD 87.0 (max spend) to ad_21 in scope_117 (West Midlands) which had the lowest cost per outcome of USD 2.41 and compliant rejection rate (4.35%). Allocated USD 74.0 (max spend) to ad_23 in scope_88 (Greater London) which had the lowest compliant cost per outcome of USD 3.50. Total allocated is USD 161.0, leaving USD 21.0 unallocated out of the USD 182.0 budget due to scope maximum spend constraints."
+  },
+  "csv_row": {
+    "case_id": "case_05",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_117\"},\"allocation_usd\":87.0},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_88\"},\"allocation_usd\":74.0}]",
+    "unallocated_budget_usd": "21",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_117\"},\"spend_usd\":53.0,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.41,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"gift_claim_rejection_rate\",\"unit\":\"pct\",\"value\":4.35,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":11.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_88\"},\"spend_usd\":77.0,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.5,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"gift_claim_rejection_rate\",\"unit\":\"pct\",\"value\":4.35,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":11.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_117\",\"detail\":\"West Midlands eligible scope with max spend 87.0\"},{\"source_id\":\"scope_88\",\"detail\":\"Greater London eligible scope with max spend 74.0\"},{\"source_id\":\"delivery_76\",\"detail\":\"Ad ad_21 in West Midlands achieved primary value 2.41 and meets secondary limit\"},{\"source_id\":\"delivery_66\",\"detail\":\"Ad ad_23 in Greater London achieved primary value 3.50 and meets secondary limit\"}]",
+    "rationale": "Allocated USD 87.0 (max spend) to ad_21 in scope_117 (West Midlands) which had the lowest cost per outcome of USD 2.41 and compliant rejection rate (4.35%). Allocated USD 74.0 (max spend) to ad_23 in scope_88 (Greater London) which had the lowest compliant cost per outcome of USD 3.50. Total allocated is USD 161.0, leaving USD 21.0 unallocated out of the USD 182.0 budget due to scope maximum spend constraints."
+  }
+}

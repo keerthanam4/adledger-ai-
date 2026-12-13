@@ -1,0 +1,175 @@
+{
+  "case_id": "case_512",
+  "campaign_id": "campaign_02",
+  "request": {
+    "case_id": "case_512",
+    "campaign_id": "campaign_02",
+    "question": "The latest performance deck credits one creative for net fulfilled featured Apple units. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+    "as_of": "2026-12-17",
+    "decision_deadline": "2026-12-20",
+    "budget_usd": 125.0,
+    "objective": "max_confirmed_outcomes",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "late_gift_fulfillment_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 6.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded target.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 2 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_512",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_980"
+        },
+        "allocation_usd": 62.0
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_981"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 28.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_980"
+        },
+        "spend_usd": 1310.68,
+        "qualifying_outcomes": 238,
+        "primary": {
+          "name": "net_fulfilled_featured_apple_unit",
+          "unit": "count",
+          "value": 238,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "pct",
+          "value": 3.7,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_980"
+        },
+        "spend_usd": 1310.68,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "net_fulfilled_featured_apple_unit",
+          "unit": "count",
+          "value": 154,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "pct",
+          "value": 2.41,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_981"
+        },
+        "spend_usd": 1392.58,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "net_fulfilled_featured_apple_unit",
+          "unit": "count",
+          "value": 112,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "pct",
+          "value": 3.45,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_980",
+        "detail": "Twin Cities scope has max_spend_usd 62.0 and approved ad limits for ad_09 and ad_11."
+      },
+      {
+        "source_id": "scope_981",
+        "detail": "Chicago scope has max_spend_usd 35.0 and approved delivery for ad_11."
+      },
+      {
+        "source_id": "delivery_1810",
+        "detail": "Ad 11 in Twin Cities achieved 238 confirmed outcomes and 3.7% late gift fulfillment rate."
+      }
+    ],
+    "rationale": "Both scopes are eligible and compliant. In scope_980 (Twin Cities), ad_11 outperforms ad_09 with 238 confirmed outcomes (vs 154) and meets the secondary limit (3.7% <= 6.0%), so we allocate the full scope cap of $62.0 to ad_11. In scope_981 (Chicago), ad_11 is funded up to its scope cap of $35.0. Total allocated spend is $97.0, leaving $28.0 unallocated out of the $125.0 budget."
+  },
+  "csv_row": {
+    "case_id": "case_512",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_980\"},\"allocation_usd\":62.0},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_981\"},\"allocation_usd\":35.0}]",
+    "unallocated_budget_usd": "28",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_980\"},\"spend_usd\":1310.68,\"qualifying_outcomes\":238,\"primary\":{\"name\":\"net_fulfilled_featured_apple_unit\",\"unit\":\"count\",\"value\":238,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"pct\",\"value\":3.7,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_980\"},\"spend_usd\":1310.68,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"net_fulfilled_featured_apple_unit\",\"unit\":\"count\",\"value\":154,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"pct\",\"value\":2.41,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_981\"},\"spend_usd\":1392.58,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"net_fulfilled_featured_apple_unit\",\"unit\":\"count\",\"value\":112,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"pct\",\"value\":3.45,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_980\",\"detail\":\"Twin Cities scope has max_spend_usd 62.0 and approved ad limits for ad_09 and ad_11.\"},{\"source_id\":\"scope_981\",\"detail\":\"Chicago scope has max_spend_usd 35.0 and approved delivery for ad_11.\"},{\"source_id\":\"delivery_1810\",\"detail\":\"Ad 11 in Twin Cities achieved 238 confirmed outcomes and 3.7% late gift fulfillment rate.\"}]",
+    "rationale": "Both scopes are eligible and compliant. In scope_980 (Twin Cities), ad_11 outperforms ad_09 with 238 confirmed outcomes (vs 154) and meets the secondary limit (3.7% <= 6.0%), so we allocate the full scope cap of $62.0 to ad_11. In scope_981 (Chicago), ad_11 is funded up to its scope cap of $35.0. Total allocated spend is $97.0, leaving $28.0 unallocated out of the $125.0 budget."
+  }
+}

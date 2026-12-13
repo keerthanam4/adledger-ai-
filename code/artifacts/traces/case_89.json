@@ -1,0 +1,165 @@
+{
+  "case_id": "case_89",
+  "campaign_id": "campaign_07",
+  "request": {
+    "case_id": "case_89",
+    "campaign_id": "campaign_07",
+    "question": "Review the A/B report for retained eligible case orders. Can the team apply the proposed creative edit in Mumbai before the next flight? Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+    "as_of": "2026-05-16",
+    "decision_deadline": "2026-05-18",
+    "budget_usd": 150.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_stack_case_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_case_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded dailyobjects.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_89",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_154"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_154"
+        },
+        "spend_usd": 686.16,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.17,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "%",
+          "value": 8.74,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_153",
+        "scope": {
+          "scope_id": "scope_154"
+        },
+        "spend_usd": 686.16,
+        "qualifying_outcomes": 138,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.97,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "%",
+          "value": null,
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_89",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": "Opening line added to caption (‘Check your iPhone model before choosing a Stack Leatherette color.’ vs control).",
+        "held_fixed": "Audience eligibility, platform, placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.",
+        "finding": "Arm B (ad_153) achieved a lower cost per outcome ($4.97 vs $8.17), but its secondary metric (eligible_case_return_rate) is pending settlement until 2026-05-19. Therefore, Arm B cannot be funded yet."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_154",
+        "detail": "Mumbai scope is eligible with max spend USD 150.0."
+      },
+      {
+        "source_id": "scope_155",
+        "detail": "Delhi NCR scope is ineligible (eligible == 0)."
+      },
+      {
+        "source_id": "delivery_564",
+        "detail": "ad_33 is eligible and compliant with confirmed secondary metric meeting the limit (8.74% <= 10.0%)."
+      },
+      {
+        "source_id": "delivery_565",
+        "detail": "ad_153 has a pending secondary metric report settling on 2026-05-19, failing compliance as of 2026-05-16."
+      },
+      {
+        "source_id": "ab-test_89",
+        "detail": "A/B test comparing control ad_33 and treatment ad_153 in Mumbai."
+      }
+    ],
+    "rationale": "Scope 154 (Mumbai) is eligible with a maximum spend of USD 150.0. Ad ad_33 is eligible and fully compliant with a confirmed secondary metric (return rate 8.74% <= 10.0%). Ad ad_153 shows a lower cost per outcome ($4.97) but its secondary metric is pending settlement until 2026-05-19 and thus ineligible for funding as of the 2026-05-16 decision date. Therefore, allocate the full USD 150.0 budget to ad_33."
+  },
+  "csv_row": {
+    "case_id": "case_89",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_154\"},\"allocation_usd\":150.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_154\"},\"spend_usd\":686.16,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.17,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"unit\":\"%\",\"value\":8.74,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_153\",\"scope\":{\"scope_id\":\"scope_154\"},\"spend_usd\":686.16,\"qualifying_outcomes\":138,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.97,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"unit\":\"%\",\"value\":null,\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":null}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_89\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":\"Opening line added to caption (‘Check your iPhone model before choosing a Stack Leatherette color.’ vs control).\",\"held_fixed\":\"Audience eligibility, platform, placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\",\"finding\":\"Arm B (ad_153) achieved a lower cost per outcome ($4.97 vs $8.17), but its secondary metric (eligible_case_return_rate) is pending settlement until 2026-05-19. Therefore, Arm B cannot be funded yet.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_154\",\"detail\":\"Mumbai scope is eligible with max spend USD 150.0.\"},{\"source_id\":\"scope_155\",\"detail\":\"Delhi NCR scope is ineligible (eligible == 0).\"},{\"source_id\":\"delivery_564\",\"detail\":\"ad_33 is eligible and compliant with confirmed secondary metric meeting the limit (8.74% <= 10.0%).\"},{\"source_id\":\"delivery_565\",\"detail\":\"ad_153 has a pending secondary metric report settling on 2026-05-19, failing compliance as of 2026-05-16.\"},{\"source_id\":\"ab-test_89\",\"detail\":\"A/B test comparing control ad_33 and treatment ad_153 in Mumbai.\"}]",
+    "rationale": "Scope 154 (Mumbai) is eligible with a maximum spend of USD 150.0. Ad ad_33 is eligible and fully compliant with a confirmed secondary metric (return rate 8.74% <= 10.0%). Ad ad_153 shows a lower cost per outcome ($4.97) but its secondary metric is pending settlement until 2026-05-19 and thus ineligible for funding as of the 2026-05-16 decision date. Therefore, allocate the full USD 150.0 budget to ad_33."
+  }
+}

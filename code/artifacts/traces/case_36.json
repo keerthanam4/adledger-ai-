@@ -1,0 +1,140 @@
+{
+  "case_id": "case_36",
+  "campaign_id": "campaign_02",
+  "request": {
+    "case_id": "case_36",
+    "campaign_id": "campaign_02",
+    "question": "We can run one more $125 block for Target. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $22 per qualifying unit for ad_09 and $25 for ad_11. These amounts already reflect returns and offer credits. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+    "as_of": "2026-12-16",
+    "decision_deadline": "2026-12-19",
+    "budget_usd": 125.0,
+    "objective": "net_value",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "late_gift_fulfillment_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 6.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded target.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "1 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_36",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1379"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1379"
+        },
+        "spend_usd": 1340.64,
+        "qualifying_outcomes": 280,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 6160.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "pct",
+          "value": 3.61,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1379"
+        },
+        "spend_usd": 1340.64,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 5600.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "pct",
+          "value": 3.85,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1379",
+        "detail": "Scope 1379 eligible with max spend USD 125.0."
+      },
+      {
+        "source_id": "delivery_2372",
+        "detail": "ad_09 on scope_1379 yielded 280 qualifying units (net value per dollar = 280 * $22 / $1340.64 = $4.59/dollar)."
+      },
+      {
+        "source_id": "delivery_2373",
+        "detail": "ad_11 on scope_1379 yielded 224 qualifying units (net value per dollar = 224 * $25 / $1340.64 = $4.18/dollar)."
+      }
+    ],
+    "rationale": "In case_36, the objective is net_value with signed contribution terms of $22 per unit for ad_09 and $25 per unit for ad_11. Historical net value per dollar for ad_09 is (280 * 22) / 1340.64 = $4.59 per dollar, whereas for ad_11 it is (224 * 25) / 1340.64 = $4.18 per dollar. Both comply with the late gift fulfillment rate limit. Ad_09 provides higher net value efficiency, so we allocate the full $125.0 budget to ad_09."
+  },
+  "csv_row": {
+    "case_id": "case_36",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1379\"},\"allocation_usd\":125.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1379\"},\"spend_usd\":1340.64,\"qualifying_outcomes\":280,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":6160.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"pct\",\"value\":3.61,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1379\"},\"spend_usd\":1340.64,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":5600.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"pct\",\"value\":3.85,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1379\",\"detail\":\"Scope 1379 eligible with max spend USD 125.0.\"},{\"source_id\":\"delivery_2372\",\"detail\":\"ad_09 on scope_1379 yielded 280 qualifying units (net value per dollar = 280 * $22 / $1340.64 = $4.59/dollar).\"},{\"source_id\":\"delivery_2373\",\"detail\":\"ad_11 on scope_1379 yielded 224 qualifying units (net value per dollar = 224 * $25 / $1340.64 = $4.18/dollar).\"}]",
+    "rationale": "In case_36, the objective is net_value with signed contribution terms of $22 per unit for ad_09 and $25 per unit for ad_11. Historical net value per dollar for ad_09 is (280 * 22) / 1340.64 = $4.59 per dollar, whereas for ad_11 it is (224 * 25) / 1340.64 = $4.18 per dollar. Both comply with the late gift fulfillment rate limit. Ad_09 provides higher net value efficiency, so we allocate the full $125.0 budget to ad_09."
+  }
+}

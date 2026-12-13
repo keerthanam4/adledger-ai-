@@ -1,0 +1,131 @@
+{
+  "case_id": "case_625",
+  "campaign_id": "campaign_17",
+  "request": {
+    "case_id": "case_625",
+    "campaign_id": "campaign_17",
+    "question": "We need to book the Renault dealer-calendar placement in Greater London today. Compare the copy and artwork of both apparently eligible units to the signed conditions. Which one can be reserved, and what exact cue belongs in future dealer-calendar artwork? Count one attended test drive in the featured electric trim per eligible business.",
+    "as_of": "2026-04-24",
+    "decision_deadline": "2026-04-28",
+    "budget_usd": 155.0,
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "dealer_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 18.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded renault.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 4 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_625",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_1375"
+        },
+        "allocation_usd": 128.0
+      }
+    ],
+    "unallocated_budget_usd": 27.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_1375"
+        },
+        "spend_usd": 376.3,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.27,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "pct",
+          "value": 14.29,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "element": "artwork",
+        "proposed_change": "Show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim.",
+        "reference": "media/renault/kangoo-electric-test-drive-958576530566999.jpg",
+        "reason": "Direct-booking flight requirements under signed conditions require showing the exact E-Tech Electric trim in the artwork and retaining the participating-dealer invitation.",
+        "source_id": "ad-limit_692"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1375",
+        "detail": "Greater London scope is eligible with max spend USD 155.0."
+      },
+      {
+        "source_id": "ad-limit_692",
+        "detail": "ad_76 capped at USD 128.0 effective 2026-04-23 due to direct-booking flight requirements showing exact E-Tech Electric trim."
+      },
+      {
+        "source_id": "delivery_2367",
+        "detail": "ad_76 achieved confirmed primary cost per outcome of 6.27 USD and secondary no-show rate of 14.29%."
+      }
+    ],
+    "rationale": "For case_625 in Greater London (scope_1375), both ad_75 and ad_76 are compliant, but ad-limit_692 caps ad_76 at USD 128.0 as of 2026-04-23. We allocate USD 128.0 to ad_76 (matching its effective maximum allocation) and leave the remaining USD 27.0 unallocated to respect budget and limits."
+  },
+  "csv_row": {
+    "case_id": "case_625",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_1375\"},\"allocation_usd\":128.0}]",
+    "unallocated_budget_usd": "27",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_1375\"},\"spend_usd\":376.3,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.27,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"pct\",\"value\":14.29,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_76\",\"element\":\"artwork\",\"proposed_change\":\"Show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim.\",\"reference\":\"media/renault/kangoo-electric-test-drive-958576530566999.jpg\",\"reason\":\"Direct-booking flight requirements under signed conditions require showing the exact E-Tech Electric trim in the artwork and retaining the participating-dealer invitation.\",\"source_id\":\"ad-limit_692\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1375\",\"detail\":\"Greater London scope is eligible with max spend USD 155.0.\"},{\"source_id\":\"ad-limit_692\",\"detail\":\"ad_76 capped at USD 128.0 effective 2026-04-23 due to direct-booking flight requirements showing exact E-Tech Electric trim.\"},{\"source_id\":\"delivery_2367\",\"detail\":\"ad_76 achieved confirmed primary cost per outcome of 6.27 USD and secondary no-show rate of 14.29%.\"}]",
+    "rationale": "For case_625 in Greater London (scope_1375), both ad_75 and ad_76 are compliant, but ad-limit_692 caps ad_76 at USD 128.0 as of 2026-04-23. We allocate USD 128.0 to ad_76 (matching its effective maximum allocation) and leave the remaining USD 27.0 unallocated to respect budget and limits."
+  }
+}

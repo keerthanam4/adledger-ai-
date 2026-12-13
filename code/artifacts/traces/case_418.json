@@ -1,0 +1,144 @@
+{
+  "case_id": "case_418",
+  "campaign_id": "campaign_16",
+  "request": {
+    "case_id": "case_418",
+    "campaign_id": "campaign_16",
+    "question": "Can we commit the last $150 today? The client needs receipt-verified eligible in-store purchases and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+    "as_of": "2026-05-19",
+    "decision_deadline": "2026-05-21",
+    "budget_usd": 150.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "invalid_campaign_code_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded amul.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 1 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_418",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_542"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_542"
+        },
+        "spend_usd": 71.84,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.78,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "unit": "pct",
+          "value": 7.56,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_543"
+        },
+        "spend_usd": 71.84,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.18,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "unit": "pct",
+          "value": 7.96,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_542",
+        "detail": "Scope 542 (Parbhani) is eligible with max spend $150.0."
+      },
+      {
+        "source_id": "scope_543",
+        "detail": "Scope 543 (Nashik) is eligible with max spend $150.0 and ad limit of $75.0 for ad_71."
+      },
+      {
+        "source_id": "delivery_1139",
+        "detail": "Ad ad_72 in scope_542 achieved confirmed CPO of $3.78 with 19 qualifying outcomes and secondary rate 7.56% <= 10.0%."
+      },
+      {
+        "source_id": "delivery_1140",
+        "detail": "Ad ad_71 in scope_543 achieved confirmed CPO of $7.18 with 10 qualifying outcomes and secondary rate 7.96% <= 10.0%."
+      }
+    ],
+    "rationale": "Scope_542 (ad_72) has a superior cost per outcome ($3.78) compared to scope_543 (ad_71 at $7.18) and meets the requirement of at least 8 confirmed outcomes (19 outcomes). We allocate the full $150 budget to ad_72 in scope_542."
+  },
+  "csv_row": {
+    "case_id": "case_418",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_542\"},\"allocation_usd\":150.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_542\"},\"spend_usd\":71.84,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.78,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"unit\":\"pct\",\"value\":7.56,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_543\"},\"spend_usd\":71.84,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.18,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"unit\":\"pct\",\"value\":7.96,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_542\",\"detail\":\"Scope 542 (Parbhani) is eligible with max spend $150.0.\"},{\"source_id\":\"scope_543\",\"detail\":\"Scope 543 (Nashik) is eligible with max spend $150.0 and ad limit of $75.0 for ad_71.\"},{\"source_id\":\"delivery_1139\",\"detail\":\"Ad ad_72 in scope_542 achieved confirmed CPO of $3.78 with 19 qualifying outcomes and secondary rate 7.56% <= 10.0%.\"},{\"source_id\":\"delivery_1140\",\"detail\":\"Ad ad_71 in scope_543 achieved confirmed CPO of $7.18 with 10 qualifying outcomes and secondary rate 7.96% <= 10.0%.\"}]",
+    "rationale": "Scope_542 (ad_72) has a superior cost per outcome ($3.78) compared to scope_543 (ad_71 at $7.18) and meets the requirement of at least 8 confirmed outcomes (19 outcomes). We allocate the full $150 budget to ad_72 in scope_542."
+  }
+}

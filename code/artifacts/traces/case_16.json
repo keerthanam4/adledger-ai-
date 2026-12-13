@@ -1,0 +1,201 @@
+{
+  "case_id": "case_16",
+  "campaign_id": "campaign_15",
+  "request": {
+    "case_id": "case_16",
+    "campaign_id": "campaign_15",
+    "question": "The Red Bull retailer will take part of the London booking for the cheapest qualifying multipack ad and offers additional eligible capacity elsewhere. Show the order in which you would place the ad-specific London top-up, the West Midlands buy, and the other London booking. Reconcile what remains after all three. Count each paid order for the featured multipack once it is fulfilled.",
+    "as_of": "2026-12-17",
+    "decision_deadline": "2026-12-19",
+    "budget_usd": 200.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "multipack_stock_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded red-bull.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "4 scopes, 1 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "16 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 32 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "5 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": false,
+      "errors": [
+        "Combined scope spend $125.0 in scope_121 exceeds scope cap $89.0."
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_69",
+        "scope": {
+          "scope_id": "scope_93"
+        },
+        "allocation_usd": 30.0
+      },
+      {
+        "ad_variant_id": "ad_70",
+        "scope": {
+          "scope_id": "scope_93"
+        },
+        "allocation_usd": 45.0
+      },
+      {
+        "ad_variant_id": "ad_70",
+        "scope": {
+          "scope_id": "scope_121"
+        },
+        "allocation_usd": 89.0
+      }
+    ],
+    "unallocated_budget_usd": 36.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_69",
+        "scope": {
+          "scope_id": "scope_93"
+        },
+        "spend_usd": 58.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.62,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "multipack_stock_cancellation_rate",
+          "unit": "pct",
+          "value": 5.88,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_70",
+        "scope": {
+          "scope_id": "scope_93"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.64,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "multipack_stock_cancellation_rate",
+          "unit": "pct",
+          "value": 8.33,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_70",
+        "scope": {
+          "scope_id": "scope_121"
+        },
+        "spend_usd": 82.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.56,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "multipack_stock_cancellation_rate",
+          "unit": "pct",
+          "value": 5.26,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_93",
+        "detail": "Greater London mobile iOS scope max spend is $75.0."
+      },
+      {
+        "source_id": "scope_121",
+        "detail": "West Midlands mobile Android scope max spend is $89.0."
+      },
+      {
+        "source_id": "ad-limit_05",
+        "detail": "ad_69 in scope_93 has an ad limit of $30.0 max spend due to available stock."
+      },
+      {
+        "source_id": "delivery_254",
+        "detail": "ad_69 in scope_93 delivered confirmed CPO of $3.62 with 5.88% cancellation rate."
+      },
+      {
+        "source_id": "delivery_256",
+        "detail": "ad_70 in scope_93 delivered confirmed CPO of $6.64 with 8.33% cancellation rate."
+      },
+      {
+        "source_id": "delivery_262",
+        "detail": "ad_70 in scope_121 delivered confirmed CPO of $4.56 with 5.26% cancellation rate."
+      }
+    ],
+    "rationale": "In case_16, we allocate the $200.0 budget across eligible scopes scope_93 (Greater London) and scope_121 (West Midlands). In scope_93, ad_69 is the most efficient compliant ad (CPO $3.62) but is capped at $30.0 by ad-limit_05. The remaining Greater London scope cap ($45.0 out of $75.0) is allocated to the next-best compliant ad, ad_70 ($45.0). In scope_121 (max spend $89.0), ad_70 is the most efficient compliant ad (CPO $4.56) and is funded up to its full cap of $89.0. Total allocated across scopes equals $75.0 + $89.0 = $164.0. The remaining $36.0 cannot exceed scope_121's maximum cap ($89.0), and other scopes are ineligible (eligible == 0), so the remaining $36.0 is left unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_16",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_69\",\"scope\":{\"scope_id\":\"scope_93\"},\"allocation_usd\":30.0},{\"ad_variant_id\":\"ad_70\",\"scope\":{\"scope_id\":\"scope_93\"},\"allocation_usd\":45.0},{\"ad_variant_id\":\"ad_70\",\"scope\":{\"scope_id\":\"scope_121\"},\"allocation_usd\":89.0}]",
+    "unallocated_budget_usd": "36",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_69\",\"scope\":{\"scope_id\":\"scope_93\"},\"spend_usd\":58.0,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.62,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"multipack_stock_cancellation_rate\",\"unit\":\"pct\",\"value\":5.88,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_70\",\"scope\":{\"scope_id\":\"scope_93\"},\"spend_usd\":73.0,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.64,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"multipack_stock_cancellation_rate\",\"unit\":\"pct\",\"value\":8.33,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_70\",\"scope\":{\"scope_id\":\"scope_121\"},\"spend_usd\":82.0,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.56,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"multipack_stock_cancellation_rate\",\"unit\":\"pct\",\"value\":5.26,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_93\",\"detail\":\"Greater London mobile iOS scope max spend is $75.0.\"},{\"source_id\":\"scope_121\",\"detail\":\"West Midlands mobile Android scope max spend is $89.0.\"},{\"source_id\":\"ad-limit_05\",\"detail\":\"ad_69 in scope_93 has an ad limit of $30.0 max spend due to available stock.\"},{\"source_id\":\"delivery_254\",\"detail\":\"ad_69 in scope_93 delivered confirmed CPO of $3.62 with 5.88% cancellation rate.\"},{\"source_id\":\"delivery_256\",\"detail\":\"ad_70 in scope_93 delivered confirmed CPO of $6.64 with 8.33% cancellation rate.\"},{\"source_id\":\"delivery_262\",\"detail\":\"ad_70 in scope_121 delivered confirmed CPO of $4.56 with 5.26% cancellation rate.\"}]",
+    "rationale": "In case_16, we allocate the $200.0 budget across eligible scopes scope_93 (Greater London) and scope_121 (West Midlands). In scope_93, ad_69 is the most efficient compliant ad (CPO $3.62) but is capped at $30.0 by ad-limit_05. The remaining Greater London scope cap ($45.0 out of $75.0) is allocated to the next-best compliant ad, ad_70 ($45.0). In scope_121 (max spend $89.0), ad_70 is the most efficient compliant ad (CPO $4.56) and is funded up to its full cap of $89.0. Total allocated across scopes equals $75.0 + $89.0 = $164.0. The remaining $36.0 cannot exceed scope_121's maximum cap ($89.0), and other scopes are ineligible (eligible == 0), so the remaining $36.0 is left unallocated."
+  }
+}

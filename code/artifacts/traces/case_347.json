@@ -1,0 +1,157 @@
+{
+  "case_id": "case_347",
+  "campaign_id": "campaign_08",
+  "request": {
+    "case_id": "case_347",
+    "campaign_id": "campaign_08",
+    "question": "The account team credits a single creative edit for the improvement in first completed eligible trade-in estimates. What can we claim and where could we repeat it? Count the first completed trade-in estimate for a supported device and condition.",
+    "as_of": "2026-11-07",
+    "decision_deadline": "2026-11-11",
+    "budget_usd": 155.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "invalid_estimate_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded apple.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_347",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_155",
+        "scope": {
+          "scope_id": "scope_158"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_155",
+        "scope": {
+          "scope_id": "scope_158"
+        },
+        "spend_usd": 475.92,
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.17,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "unit": "pct",
+          "value": 6.8,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_158"
+        },
+        "spend_usd": 475.92,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.21,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "unit": "pct",
+          "value": 7.02,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_347",
+        "status": "analyzed",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": "Opening headline added and CTA changed from 'Check trade-in value' to 'Learn More'.",
+        "held_fixed": "Audience eligibility, platform, placement, delivery dates, media asset, offer, original body copy, and total arm spend.",
+        "finding": "Arm B (ad_155) achieved a lower cost per completed eligible trade-in estimate ($3.17 vs $7.21) with a compliant invalid estimate rate (6.8% <= 8.0%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_158",
+        "detail": "Eligible scope in California for Google Ads mobile iOS."
+      },
+      {
+        "source_id": "delivery_571",
+        "detail": "Delivery row for ad_155 showing 150 outcomes at $3.17 CPO."
+      },
+      {
+        "source_id": "ab-test_347",
+        "detail": "A/B test comparing control ad_37 and treatment ad_155."
+      }
+    ],
+    "rationale": "Scope_158 is eligible with a max spend of $155.0. Ad ad_155 is the compliant winner with the lowest cost per outcome ($3.17) and meets the secondary limit of 8.0%. Full budget is allocated to ad_155."
+  },
+  "csv_row": {
+    "case_id": "case_347",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_155\",\"scope\":{\"scope_id\":\"scope_158\"},\"allocation_usd\":155.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_155\",\"scope\":{\"scope_id\":\"scope_158\"},\"spend_usd\":475.92,\"qualifying_outcomes\":150,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.17,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"unit\":\"pct\",\"value\":6.8,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_158\"},\"spend_usd\":475.92,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.21,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"unit\":\"pct\",\"value\":7.02,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_347\",\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":\"Opening headline added and CTA changed from 'Check trade-in value' to 'Learn More'.\",\"held_fixed\":\"Audience eligibility, platform, placement, delivery dates, media asset, offer, original body copy, and total arm spend.\",\"finding\":\"Arm B (ad_155) achieved a lower cost per completed eligible trade-in estimate ($3.17 vs $7.21) with a compliant invalid estimate rate (6.8% <= 8.0%).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_158\",\"detail\":\"Eligible scope in California for Google Ads mobile iOS.\"},{\"source_id\":\"delivery_571\",\"detail\":\"Delivery row for ad_155 showing 150 outcomes at $3.17 CPO.\"},{\"source_id\":\"ab-test_347\",\"detail\":\"A/B test comparing control ad_37 and treatment ad_155.\"}]",
+    "rationale": "Scope_158 is eligible with a max spend of $155.0. Ad ad_155 is the compliant winner with the lowest cost per outcome ($3.17) and meets the secondary limit of 8.0%. Full budget is allocated to ad_155."
+  }
+}

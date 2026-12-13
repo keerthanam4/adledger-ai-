@@ -1,0 +1,166 @@
+{
+  "case_id": "case_317",
+  "campaign_id": "campaign_06",
+  "request": {
+    "case_id": "case_317",
+    "campaign_id": "campaign_06",
+    "question": "The account team credits a single creative edit for the improvement in households with four active lines and completed ports. What can we claim and where could we repeat it? Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+    "as_of": "2026-03-14",
+    "decision_deadline": "2026-03-18",
+    "budget_usd": 145.0,
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "number_transfer_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded att.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_317",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_151",
+        "scope": {
+          "scope_id": "scope_148"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_151",
+        "scope": {
+          "scope_id": "scope_148"
+        },
+        "spend_usd": 475.56,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.4,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "pct",
+          "value": 8.73,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_148"
+        },
+        "spend_usd": 475.56,
+        "qualifying_outcomes": 52,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.15,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "pct",
+          "value": 8.57,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_151",
+        "element": "caption opening line",
+        "proposed_change": "Use the headline opening line 'Check all four devices before you start switching your household.' as established in Arm B.",
+        "reference": "ab-test_317 arm_02",
+        "reason": "Arm B achieved a significantly lower cost per outcome ($4.40 vs $9.15 for control ad_28) while keeping the number transfer failure rate well below the 10% limit.",
+        "source_id": "ab-test_317"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_317",
+        "status": "analyzed",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": "Opening caption line ('Check all four devices before you start switching your household.' vs. control opening)",
+        "held_fixed": "Audience eligibility, platform, placement, delivery dates, media asset, offer, CTA label, and total arm spend.",
+        "finding": "Arm B (ad_151) achieved 108 qualifying outcomes at $4.40 per outcome with an 8.73% transfer failure rate, outperforming Arm A (ad_28) which achieved 52 outcomes at $9.15 per outcome with an 8.57% failure rate."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_148",
+        "detail": "Eligible scope in Dallas-Fort Worth with max spend USD 145.0."
+      },
+      {
+        "source_id": "delivery_556",
+        "detail": "Ad ad_151 achieved 108 outcomes at $4.40 cost per outcome, meeting secondary limit."
+      },
+      {
+        "source_id": "ab-test_317",
+        "detail": "A/B test confirming ad_151 superior performance over ad_28."
+      }
+    ],
+    "rationale": "Scope_148 is fully eligible and compliant. Between the two tested ads, ad_151 (Arm B) demonstrated superior efficiency with a cost per outcome of $4.40 compared to ad_28's $9.15, while satisfying the secondary transfer failure rate limit of 10%. We allocate the full $145.0 budget of scope_148 to ad_151."
+  },
+  "csv_row": {
+    "case_id": "case_317",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_151\",\"scope\":{\"scope_id\":\"scope_148\"},\"allocation_usd\":145.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_151\",\"scope\":{\"scope_id\":\"scope_148\"},\"spend_usd\":475.56,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.4,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"pct\",\"value\":8.73,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_148\"},\"spend_usd\":475.56,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.15,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"pct\",\"value\":8.57,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_151\",\"element\":\"caption opening line\",\"proposed_change\":\"Use the headline opening line 'Check all four devices before you start switching your household.' as established in Arm B.\",\"reference\":\"ab-test_317 arm_02\",\"reason\":\"Arm B achieved a significantly lower cost per outcome ($4.40 vs $9.15 for control ad_28) while keeping the number transfer failure rate well below the 10% limit.\",\"source_id\":\"ab-test_317\"}]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_317\",\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":\"Opening caption line ('Check all four devices before you start switching your household.' vs. control opening)\",\"held_fixed\":\"Audience eligibility, platform, placement, delivery dates, media asset, offer, CTA label, and total arm spend.\",\"finding\":\"Arm B (ad_151) achieved 108 qualifying outcomes at $4.40 per outcome with an 8.73% transfer failure rate, outperforming Arm A (ad_28) which achieved 52 outcomes at $9.15 per outcome with an 8.57% failure rate.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_148\",\"detail\":\"Eligible scope in Dallas-Fort Worth with max spend USD 145.0.\"},{\"source_id\":\"delivery_556\",\"detail\":\"Ad ad_151 achieved 108 outcomes at $4.40 cost per outcome, meeting secondary limit.\"},{\"source_id\":\"ab-test_317\",\"detail\":\"A/B test confirming ad_151 superior performance over ad_28.\"}]",
+    "rationale": "Scope_148 is fully eligible and compliant. Between the two tested ads, ad_151 (Arm B) demonstrated superior efficiency with a cost per outcome of $4.40 compared to ad_28's $9.15, while satisfying the secondary transfer failure rate limit of 10%. We allocate the full $145.0 budget of scope_148 to ad_151."
+  }
+}

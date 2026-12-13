@@ -1,0 +1,170 @@
+{
+  "case_id": "case_123",
+  "campaign_id": "campaign_22",
+  "request": {
+    "case_id": "case_123",
+    "campaign_id": "campaign_22",
+    "question": "The account team credits a single creative edit for the improvement in fulfilled paid featured-drink orders. What can we claim and where could we repeat it? Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+    "as_of": "2026-07-25",
+    "decision_deadline": "2026-07-27",
+    "budget_usd": 135.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "paid_pickup_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded chagee.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_123",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_176",
+        "scope": {
+          "scope_id": "scope_217"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_176",
+        "scope": {
+          "scope_id": "scope_217"
+        },
+        "spend_usd": 606.06,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.74,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "percent",
+          "value": 7.5,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_217"
+        },
+        "spend_usd": 606.06,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.77,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "percent",
+          "value": 6.6,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_176",
+        "element": "ad_copy and cta",
+        "proposed_change": "Use the winning creative edit featuring the opening hook caption 'Picking up one tiramisu tea? Check which drinks your shop has available.' paired with the 'Learn More' CTA button.",
+        "reference": "ab-test_123 arm_02",
+        "reason": "Achieved significantly superior cost per fulfilled outcome ($3.74 vs $7.77) while maintaining cancellation rate within limits (7.5% <= 8.0%).",
+        "source_id": "ab-test_123"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_123",
+        "status": "analyzed",
+        "arms": [
+          "Arm A: Control (ad_102 without opening question / CTA)",
+          "Arm B: Treatment (ad_176 with opening question and 'Learn More' CTA)"
+        ],
+        "varied": "Added opening line to existing ad copy ('Picking up one tiramisu tea? Check which drinks your shop has available.') and changed CTA from no label to 'Learn More'.",
+        "held_fixed": "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend.",
+        "finding": "Arm B (ad_176) delivered 162 qualifying outcomes at $3.74 cost per outcome with 7.5% cancellation rate, outperforming Arm A (ad_102) which yielded 78 outcomes at $7.77 cost per outcome with 6.6% cancellation rate."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_217",
+        "detail": "Los Angeles Instagram feed scope is eligible with max spend USD 135.0."
+      },
+      {
+        "source_id": "scope_218",
+        "detail": "Orange County scope is ineligible (eligible == 0)."
+      },
+      {
+        "source_id": "ab-test_123",
+        "detail": "A/B test comparing ad_102 and ad_176 on Instagram feed in Los Angeles."
+      },
+      {
+        "source_id": "delivery_661",
+        "detail": "Ad 176 achieved 162 outcomes at $3.74 cost per outcome with 7.5% cancellation rate."
+      }
+    ],
+    "rationale": "Scope scope_217 is eligible with max spend $135.0. Ad 176 (treatment with opening hook and 'Learn More' CTA) is the superior compliant ad, delivering at $3.74 per outcome vs $7.77 for ad_102, while meeting the secondary cancellation limit (7.5% <= 8.0%). Allocate the full $135.0 budget to ad_176."
+  },
+  "csv_row": {
+    "case_id": "case_123",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_176\",\"scope\":{\"scope_id\":\"scope_217\"},\"allocation_usd\":135.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_176\",\"scope\":{\"scope_id\":\"scope_217\"},\"spend_usd\":606.06,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.74,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":7.5,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_217\"},\"spend_usd\":606.06,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.77,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":6.6,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_176\",\"element\":\"ad_copy and cta\",\"proposed_change\":\"Use the winning creative edit featuring the opening hook caption 'Picking up one tiramisu tea? Check which drinks your shop has available.' paired with the 'Learn More' CTA button.\",\"reference\":\"ab-test_123 arm_02\",\"reason\":\"Achieved significantly superior cost per fulfilled outcome ($3.74 vs $7.77) while maintaining cancellation rate within limits (7.5% <= 8.0%).\",\"source_id\":\"ab-test_123\"}]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_123\",\"status\":\"analyzed\",\"arms\":[\"Arm A: Control (ad_102 without opening question / CTA)\",\"Arm B: Treatment (ad_176 with opening question and 'Learn More' CTA)\"],\"varied\":\"Added opening line to existing ad copy ('Picking up one tiramisu tea? Check which drinks your shop has available.') and changed CTA from no label to 'Learn More'.\",\"held_fixed\":\"Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend.\",\"finding\":\"Arm B (ad_176) delivered 162 qualifying outcomes at $3.74 cost per outcome with 7.5% cancellation rate, outperforming Arm A (ad_102) which yielded 78 outcomes at $7.77 cost per outcome with 6.6% cancellation rate.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_217\",\"detail\":\"Los Angeles Instagram feed scope is eligible with max spend USD 135.0.\"},{\"source_id\":\"scope_218\",\"detail\":\"Orange County scope is ineligible (eligible == 0).\"},{\"source_id\":\"ab-test_123\",\"detail\":\"A/B test comparing ad_102 and ad_176 on Instagram feed in Los Angeles.\"},{\"source_id\":\"delivery_661\",\"detail\":\"Ad 176 achieved 162 outcomes at $3.74 cost per outcome with 7.5% cancellation rate.\"}]",
+    "rationale": "Scope scope_217 is eligible with max spend $135.0. Ad 176 (treatment with opening hook and 'Learn More' CTA) is the superior compliant ad, delivering at $3.74 per outcome vs $7.77 for ad_102, while meeting the secondary cancellation limit (7.5% <= 8.0%). Allocate the full $135.0 budget to ad_176."
+  }
+}

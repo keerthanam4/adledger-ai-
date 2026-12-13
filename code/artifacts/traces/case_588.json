@@ -1,0 +1,154 @@
+{
+  "case_id": "case_588",
+  "campaign_id": "campaign_20",
+  "request": {
+    "case_id": "case_588",
+    "campaign_id": "campaign_20",
+    "question": "California has one Air Monarch IV placement under a retailer inventory reservation. Match the current handoff to the actual shoe still before choosing a budget plan. Explain the result of the completed test and propose a next edit that preserves the approved SKU presentation. Count one paid and fulfilled eligible Air Monarch IV order once it is retained after the returns window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-09-25",
+    "decision_deadline": "2026-09-28",
+    "budget_usd": 125.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_air_monarch_iv_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded nike.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 4 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_588",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_219",
+        "scope": {
+          "scope_id": "scope_1353"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_219",
+        "scope": {
+          "scope_id": "scope_1353"
+        },
+        "spend_usd": 518.14,
+        "qualifying_outcomes": 93,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.57,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "pct",
+          "value": 7.02,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_219",
+        "element": "ad_copy",
+        "proposed_change": "Refine secondary callout to emphasize everyday versatility while preserving the white upper SKU display.",
+        "reference": "Studio product shot of a white and navy Nike Air Monarch sneaker facing right against a white background.",
+        "reason": "Preserves the approved white SKU presentation mandated by retailer handoff while testing copy micro-variations.",
+        "source_id": "ad-limit_933"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_588",
+        "status": "analyzed",
+        "arms": [
+          "arm_01 (ad_218 - all black SKU)",
+          "arm_02 (ad_219 - white and navy SKU)"
+        ],
+        "varied": "Shoe colorway presentation (all-black vs white and navy)",
+        "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort.",
+        "finding": "Arm_02 (ad_219) achieved a lower cost per outcome ($5.57 vs $7.51) and return rate of 7.02% (meeting the <= 10.0% limit), successfully matching the signed handoff requirement for the white SKU display in California."
+      },
+      {
+        "comparison_id": null,
+        "status": "proposed",
+        "arms": [
+          "Control: ad_219 default copy",
+          "Treatment: ad_219 with tightened benefit-led headline"
+        ],
+        "varied": "Headline copy",
+        "held_fixed": "Audience, placement, white SKU visual asset, destination, and CTA",
+        "decision_rule": "Adopt treatment if CPO decreases by >= 5% without increasing return rate above 10.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_2336",
+        "detail": "ad_219 delivery performance with CPO $5.57 and return rate 7.02%."
+      },
+      {
+        "source_id": "delivery_2337",
+        "detail": "ad_218 delivery performance with CPO $7.51 and return rate 7.14%."
+      },
+      {
+        "source_id": "ad-limit_933",
+        "detail": "Signed handoff specifying the white SKU display presentation requirement."
+      }
+    ],
+    "rationale": "Allocated the full $125.0 budget to ad_219 in scope_1353 (California) because it outperformed ad_218 with a lower CPO ($5.57 vs $7.51) and fully adhered to the retailer inventory reservation and signed handoff requiring the white/navy light upper presentation."
+  },
+  "csv_row": {
+    "case_id": "case_588",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_219\",\"scope\":{\"scope_id\":\"scope_1353\"},\"allocation_usd\":125.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_219\",\"scope\":{\"scope_id\":\"scope_1353\"},\"spend_usd\":518.14,\"qualifying_outcomes\":93,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.57,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"unit\":\"pct\",\"value\":7.02,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_219\",\"element\":\"ad_copy\",\"proposed_change\":\"Refine secondary callout to emphasize everyday versatility while preserving the white upper SKU display.\",\"reference\":\"Studio product shot of a white and navy Nike Air Monarch sneaker facing right against a white background.\",\"reason\":\"Preserves the approved white SKU presentation mandated by retailer handoff while testing copy micro-variations.\",\"source_id\":\"ad-limit_933\"}]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_588\",\"status\":\"analyzed\",\"arms\":[\"arm_01 (ad_218 - all black SKU)\",\"arm_02 (ad_219 - white and navy SKU)\"],\"varied\":\"Shoe colorway presentation (all-black vs white and navy)\",\"held_fixed\":\"Same eligible randomized audience, placement, delivery dates and qualifying cohort.\",\"finding\":\"Arm_02 (ad_219) achieved a lower cost per outcome ($5.57 vs $7.51) and return rate of 7.02% (meeting the <= 10.0% limit), successfully matching the signed handoff requirement for the white SKU display in California.\"},{\"comparison_id\":null,\"status\":\"proposed\",\"arms\":[\"Control: ad_219 default copy\",\"Treatment: ad_219 with tightened benefit-led headline\"],\"varied\":\"Headline copy\",\"held_fixed\":\"Audience, placement, white SKU visual asset, destination, and CTA\",\"decision_rule\":\"Adopt treatment if CPO decreases by >= 5% without increasing return rate above 10.0%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2336\",\"detail\":\"ad_219 delivery performance with CPO $5.57 and return rate 7.02%.\"},{\"source_id\":\"delivery_2337\",\"detail\":\"ad_218 delivery performance with CPO $7.51 and return rate 7.14%.\"},{\"source_id\":\"ad-limit_933\",\"detail\":\"Signed handoff specifying the white SKU display presentation requirement.\"}]",
+    "rationale": "Allocated the full $125.0 budget to ad_219 in scope_1353 (California) because it outperformed ad_218 with a lower CPO ($5.57 vs $7.51) and fully adhered to the retailer inventory reservation and signed handoff requiring the white/navy light upper presentation."
+  }
+}

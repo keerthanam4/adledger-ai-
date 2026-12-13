@@ -1,0 +1,202 @@
+{
+  "case_id": "case_12",
+  "campaign_id": "campaign_11",
+  "request": {
+    "case_id": "case_12",
+    "campaign_id": "campaign_11",
+    "question": "Barnes & Noble has $125 to commit before the playset shipping cutoff. Use the stated retained-order value to show net contribution per dollar of observed ad spend for each bookable winner. Give the buyer the order in which to reserve the eligible Northeast and Midwest inventory. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+    "as_of": "2026-12-16",
+    "decision_deadline": "2026-12-18",
+    "budget_usd": 125.0,
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "outcome_value_usd": 26.0,
+    "incentive_cost_usd": null,
+    "secondary_metric": "playset_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 13.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded barnes-and-noble.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "4 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "16 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 32 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "5 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_12",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_53",
+        "scope": {
+          "scope_id": "scope_46"
+        },
+        "allocation_usd": 89.0
+      },
+      {
+        "ad_variant_id": "ad_53",
+        "scope": {
+          "scope_id": "scope_101"
+        },
+        "allocation_usd": 36.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_53",
+        "scope": {
+          "scope_id": "scope_46"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 343.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "unit": "pct",
+          "value": 5.88,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 13.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_46"
+        },
+        "spend_usd": 58.0,
+        "qualifying_outcomes": 8,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 150.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "unit": "pct",
+          "value": 11.11,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 13.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_53",
+        "scope": {
+          "scope_id": "scope_101"
+        },
+        "spend_usd": 61.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 329.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "unit": "pct",
+          "value": 6.25,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 13.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_101"
+        },
+        "spend_usd": 76.0,
+        "qualifying_outcomes": 8,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 132.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "unit": "pct",
+          "value": 11.11,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 13.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_46",
+        "detail": "Eligible Northeast scope max spend is $89.0."
+      },
+      {
+        "source_id": "scope_101",
+        "detail": "Eligible Midwest scope max spend is $75.0."
+      },
+      {
+        "source_id": "delivery_186",
+        "detail": "ad_53 in scope_46 is compliant with net_value_per_dollar 4.6986 and return rate 5.88% <= 13%."
+      },
+      {
+        "source_id": "delivery_194",
+        "detail": "ad_53 in scope_101 is compliant with net_value_per_dollar 5.3934 and return rate 6.25% <= 13%."
+      }
+    ],
+    "rationale": "Allocated the $125 budget across the two eligible scopes (Northeast scope_46 and Midwest scope_101) favoring ad_53 which yields the highest net value per dollar. Fully funded scope_46 up to its $89 cap using ad_53, and allocated the remaining $36 of the budget to scope_101 using ad_53."
+  },
+  "csv_row": {
+    "case_id": "case_12",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_53\",\"scope\":{\"scope_id\":\"scope_46\"},\"allocation_usd\":89.0},{\"ad_variant_id\":\"ad_53\",\"scope\":{\"scope_id\":\"scope_101\"},\"allocation_usd\":36.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_53\",\"scope\":{\"scope_id\":\"scope_46\"},\"spend_usd\":73.0,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":343.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"playset_return_rate\",\"unit\":\"pct\",\"value\":5.88,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":13.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_46\"},\"spend_usd\":58.0,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":150.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"playset_return_rate\",\"unit\":\"pct\",\"value\":11.11,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":13.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_53\",\"scope\":{\"scope_id\":\"scope_101\"},\"spend_usd\":61.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":329.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"playset_return_rate\",\"unit\":\"pct\",\"value\":6.25,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":13.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_101\"},\"spend_usd\":76.0,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":132.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"playset_return_rate\",\"unit\":\"pct\",\"value\":11.11,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":13.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_46\",\"detail\":\"Eligible Northeast scope max spend is $89.0.\"},{\"source_id\":\"scope_101\",\"detail\":\"Eligible Midwest scope max spend is $75.0.\"},{\"source_id\":\"delivery_186\",\"detail\":\"ad_53 in scope_46 is compliant with net_value_per_dollar 4.6986 and return rate 5.88% <= 13%.\"},{\"source_id\":\"delivery_194\",\"detail\":\"ad_53 in scope_101 is compliant with net_value_per_dollar 5.3934 and return rate 6.25% <= 13%.\"}]",
+    "rationale": "Allocated the $125 budget across the two eligible scopes (Northeast scope_46 and Midwest scope_101) favoring ad_53 which yields the highest net value per dollar. Fully funded scope_46 up to its $89 cap using ad_53, and allocated the remaining $36 of the budget to scope_101 using ad_53."
+  }
+}

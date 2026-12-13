@@ -1,0 +1,140 @@
+{
+  "case_id": "case_231",
+  "campaign_id": "campaign_05",
+  "request": {
+    "case_id": "case_231",
+    "campaign_id": "campaign_05",
+    "question": "Which creative earns the next $140 when the client is optimizing for unique intended PDF downloads and caps the failed guide delivery rate at 8%? Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+    "as_of": "2026-02-22",
+    "decision_deadline": "2026-02-25",
+    "budget_usd": 140.0,
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "failed_guide_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded postman.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_231",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_438"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_438"
+        },
+        "spend_usd": 251.19,
+        "qualifying_outcomes": 63,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.99,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "%",
+          "value": 9.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_438"
+        },
+        "spend_usd": 251.19,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.23,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "%",
+          "value": 6.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_438",
+        "detail": "US scope is eligible with no max spend cap."
+      },
+      {
+        "source_id": "delivery_980",
+        "detail": "ad_24 fails secondary metric limit with 9.0% failed delivery rate (required <= 8.0%)."
+      },
+      {
+        "source_id": "delivery_981",
+        "detail": "ad_25 meets secondary metric limit with 6.0% failed delivery rate and confirmed cost per outcome of USD 5.23."
+      }
+    ],
+    "rationale": "Scope_438 is eligible with no spend cap. Ad_24 fails the secondary metric limit (failed_guide_delivery_rate is 9.0%, exceeding the 8.0% limit). Ad_25 meets the secondary limit with 6.0% and has a confirmed cost per outcome of $5.23. Therefore, ad_25 is the sole compliant ad and is allocated the full $140.0 budget."
+  },
+  "csv_row": {
+    "case_id": "case_231",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_438\"},\"allocation_usd\":140.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_438\"},\"spend_usd\":251.19,\"qualifying_outcomes\":63,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.99,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"%\",\"value\":9.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_438\"},\"spend_usd\":251.19,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.23,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"%\",\"value\":6.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_438\",\"detail\":\"US scope is eligible with no max spend cap.\"},{\"source_id\":\"delivery_980\",\"detail\":\"ad_24 fails secondary metric limit with 9.0% failed delivery rate (required <= 8.0%).\"},{\"source_id\":\"delivery_981\",\"detail\":\"ad_25 meets secondary metric limit with 6.0% failed delivery rate and confirmed cost per outcome of USD 5.23.\"}]",
+    "rationale": "Scope_438 is eligible with no spend cap. Ad_24 fails the secondary metric limit (failed_guide_delivery_rate is 9.0%, exceeding the 8.0% limit). Ad_25 meets the secondary limit with 6.0% and has a confirmed cost per outcome of $5.23. Therefore, ad_25 is the sole compliant ad and is allocated the full $140.0 budget."
+  }
+}

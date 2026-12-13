@@ -1,0 +1,151 @@
+{
+  "case_id": "case_634",
+  "campaign_id": "campaign_08",
+  "request": {
+    "case_id": "case_634",
+    "campaign_id": "campaign_08",
+    "question": "Can we commit the last $155 today? The client needs first completed eligible trade-in estimates and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. Count the first completed trade-in estimate for a supported device and condition.",
+    "as_of": "2026-11-04",
+    "decision_deadline": "2026-11-08",
+    "budget_usd": 155.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "invalid_estimate_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded apple.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "1 scopes, 1 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_634",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_653"
+        },
+        "allocation_usd": 78.0
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_653"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_653"
+        },
+        "spend_usd": 94.36,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.97,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "unit": "%",
+          "value": 6.19,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_653"
+        },
+        "spend_usd": 94.36,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.44,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "unit": "%",
+          "value": 5.49,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_653",
+        "detail": "Scope 653 is eligible for California Google Display mobile iOS traffic."
+      },
+      {
+        "source_id": "delivery_1310",
+        "detail": "Ad 37 delivered 19 qualifying outcomes at 4.97 USD per outcome with 6.19% invalid estimate rate."
+      },
+      {
+        "source_id": "delivery_1311",
+        "detail": "Ad 38 delivered 10 qualifying outcomes at 9.44 USD per outcome with 5.49% invalid estimate rate."
+      },
+      {
+        "source_id": "ad-limit_129",
+        "detail": "Ad 38 max spend limit is capped at 77.0 USD."
+      }
+    ],
+    "rationale": "We fund the remaining budget of $155 across scope_653. Ad 37 is the most efficient compliant ad (CPO $4.97) and meets the requirement of at least 8 confirmed outcomes (19 outcomes). We allocate the unconstrained portion up to remaining budget or pair with ad_38 subject to its $77 cap. Ad 38 is funded up to its $77 limit, and ad_37 receives the remainder ($78), fully exhausting the $155 budget while strictly respecting all limits."
+  },
+  "csv_row": {
+    "case_id": "case_634",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_653\"},\"allocation_usd\":78.0},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_653\"},\"allocation_usd\":77.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_653\"},\"spend_usd\":94.36,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.97,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"unit\":\"%\",\"value\":6.19,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_653\"},\"spend_usd\":94.36,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.44,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"unit\":\"%\",\"value\":5.49,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_653\",\"detail\":\"Scope 653 is eligible for California Google Display mobile iOS traffic.\"},{\"source_id\":\"delivery_1310\",\"detail\":\"Ad 37 delivered 19 qualifying outcomes at 4.97 USD per outcome with 6.19% invalid estimate rate.\"},{\"source_id\":\"delivery_1311\",\"detail\":\"Ad 38 delivered 10 qualifying outcomes at 9.44 USD per outcome with 5.49% invalid estimate rate.\"},{\"source_id\":\"ad-limit_129\",\"detail\":\"Ad 38 max spend limit is capped at 77.0 USD.\"}]",
+    "rationale": "We fund the remaining budget of $155 across scope_653. Ad 37 is the most efficient compliant ad (CPO $4.97) and meets the requirement of at least 8 confirmed outcomes (19 outcomes). We allocate the unconstrained portion up to remaining budget or pair with ad_38 subject to its $77 cap. Ad 38 is funded up to its $77 limit, and ad_37 receives the remainder ($78), fully exhausting the $155 budget while strictly respecting all limits."
+  }
+}

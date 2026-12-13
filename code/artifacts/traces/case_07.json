@@ -1,0 +1,156 @@
+{
+  "case_id": "case_07",
+  "campaign_id": "campaign_06",
+  "request": {
+    "case_id": "case_07",
+    "campaign_id": "campaign_06",
+    "question": "The AT&T deck counts individual phone activity. Billing will credit a household after all four lines are active and the required ports are complete. Approve the Dallas–Fort Worth and Houston bookings from the $200 available. Give billing the combined historical household count for the booked ads and the transfer failure rate across their reviewed cohorts. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+    "as_of": "2026-03-10",
+    "decision_deadline": "2026-03-14",
+    "budget_usd": 200.0,
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "port_completion_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 14.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded att.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "4 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "16 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 16 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_07",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_48"
+        },
+        "allocation_usd": 78.0
+      },
+      {
+        "ad_variant_id": "ad_31",
+        "scope": {
+          "scope_id": "scope_92"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 57.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_48"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.62,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "port_completion_failure_rate",
+          "unit": "pct",
+          "value": 7.14,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_31",
+        "scope": {
+          "scope_id": "scope_92"
+        },
+        "spend_usd": 66.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.08,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "port_completion_failure_rate",
+          "unit": "pct",
+          "value": 7.14,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_48",
+        "detail": "Houston scope with max spend 78.0"
+      },
+      {
+        "source_id": "scope_92",
+        "detail": "Dallas-Fort Worth scope with max spend 65.0"
+      },
+      {
+        "source_id": "delivery_110",
+        "detail": "Ad ad_28 in Houston met compliance and achieved cost per outcome of 5.62"
+      },
+      {
+        "source_id": "delivery_102",
+        "detail": "Ad ad_31 in DFW met compliance and achieved cost per outcome of 5.08"
+      }
+    ],
+    "rationale": "Allocated USD 78.0 (max spend) to ad_28 in Houston (scope_48) and USD 65.0 (max spend) to ad_31 in Dallas-Fort Worth (scope_92), which are the single best eligible and compliant ads per scope. Total allocated is USD 143.0, leaving USD 57.0 unallocated due to scope maximum spend limits."
+  },
+  "csv_row": {
+    "case_id": "case_07",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_48\"},\"allocation_usd\":78.0},{\"ad_variant_id\":\"ad_31\",\"scope\":{\"scope_id\":\"scope_92\"},\"allocation_usd\":65.0}]",
+    "unallocated_budget_usd": "57",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_48\"},\"spend_usd\":73.0,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.62,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"port_completion_failure_rate\",\"unit\":\"pct\",\"value\":7.14,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":14.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_31\",\"scope\":{\"scope_id\":\"scope_92\"},\"spend_usd\":66.0,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.08,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"port_completion_failure_rate\",\"unit\":\"pct\",\"value\":7.14,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":14.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_48\",\"detail\":\"Houston scope with max spend 78.0\"},{\"source_id\":\"scope_92\",\"detail\":\"Dallas-Fort Worth scope with max spend 65.0\"},{\"source_id\":\"delivery_110\",\"detail\":\"Ad ad_28 in Houston met compliance and achieved cost per outcome of 5.62\"},{\"source_id\":\"delivery_102\",\"detail\":\"Ad ad_31 in DFW met compliance and achieved cost per outcome of 5.08\"}]",
+    "rationale": "Allocated USD 78.0 (max spend) to ad_28 in Houston (scope_48) and USD 65.0 (max spend) to ad_31 in Dallas-Fort Worth (scope_92), which are the single best eligible and compliant ads per scope. Total allocated is USD 143.0, leaving USD 57.0 unallocated due to scope maximum spend limits."
+  }
+}

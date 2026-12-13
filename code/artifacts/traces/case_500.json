@@ -1,0 +1,181 @@
+{
+  "case_id": "case_500",
+  "campaign_id": "campaign_30",
+  "request": {
+    "case_id": "case_500",
+    "campaign_id": "campaign_30",
+    "question": "The client has $130 left. How many dollars can go into next week’s budget to support first verified assigned workflows after install, and how would you test the second variant later? The shared cap covers ad_139 and ad_140 together. The shared cap published and effective on 2026-11-04 was $138. The shared cap published and effective on 2026-11-10 is $130. The draft creative question is ‘can a result verification cue improve completed practice runs?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+    "as_of": "2026-11-11",
+    "decision_deadline": "2026-11-14",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "workflow_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 12.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded github.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 3 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_500",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_1435"
+        },
+        "allocation_usd": 75.0
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_1436"
+        },
+        "allocation_usd": 55.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_1435"
+        },
+        "spend_usd": 875.84,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.21,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "unit": "pct",
+          "value": 9.15,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_1436"
+        },
+        "spend_usd": 875.84,
+        "qualifying_outcomes": 126,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.95,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "unit": "pct",
+          "value": 8.93,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_140",
+        "element": "ad_copy",
+        "proposed_change": "Incorporate result verification cues to test whether completed practice runs improve.",
+        "reference": "media/github/one-patch-every-repo-1029248403561261.mp4",
+        "reason": "Addresses the draft creative question 'can a result verification cue improve completed practice runs?'.",
+        "source_id": "ad-limit_595"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control (ad_140 original copy)",
+          "Treatment (ad_140 with verification cue)"
+        ],
+        "varied": "Ad copy / verification cue",
+        "held_fixed": "Targeting, platform, device, and media asset.",
+        "decision_rule": "Adopt treatment if workflow verification failure rate decreases without degrading cost per outcome.",
+        "estimated_cost_usd": 55.0,
+        "available_for_test_usd": 55.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_594",
+        "detail": "Signed spend clearance for ad_139 in scope_1435 is USD 75.0 effective 2026-11-10."
+      },
+      {
+        "source_id": "ad-limit_595",
+        "detail": "Signed spend clearance for ad_140 in scope_1436 is USD 55.0 effective 2026-11-10."
+      },
+      {
+        "source_id": "delivery_2443",
+        "detail": "ad_139 compliant in scope_1435."
+      },
+      {
+        "source_id": "delivery_2444",
+        "detail": "ad_140 compliant in scope_1436."
+      }
+    ],
+    "rationale": "Total client budget is USD 130.0. Across the two eligible scopes, ad_139 in scope_1435 is capped at USD 75.0 by ad-limit_594, and ad_140 in scope_1436 is capped at USD 55.0 by ad-limit_595. Allocating USD 75.0 to ad_139 and USD 55.0 to ad_140 exactly exhausts the USD 130.0 budget while adhering to all current spend limits."
+  },
+  "csv_row": {
+    "case_id": "case_500",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_1435\"},\"allocation_usd\":75.0},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_1436\"},\"allocation_usd\":55.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_1435\"},\"spend_usd\":875.84,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.21,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"pct\",\"value\":9.15,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_1436\"},\"spend_usd\":875.84,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.95,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"pct\",\"value\":8.93,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_140\",\"element\":\"ad_copy\",\"proposed_change\":\"Incorporate result verification cues to test whether completed practice runs improve.\",\"reference\":\"media/github/one-patch-every-repo-1029248403561261.mp4\",\"reason\":\"Addresses the draft creative question 'can a result verification cue improve completed practice runs?'.\",\"source_id\":\"ad-limit_595\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Control (ad_140 original copy)\",\"Treatment (ad_140 with verification cue)\"],\"varied\":\"Ad copy / verification cue\",\"held_fixed\":\"Targeting, platform, device, and media asset.\",\"decision_rule\":\"Adopt treatment if workflow verification failure rate decreases without degrading cost per outcome.\",\"estimated_cost_usd\":55.0,\"available_for_test_usd\":55.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_594\",\"detail\":\"Signed spend clearance for ad_139 in scope_1435 is USD 75.0 effective 2026-11-10.\"},{\"source_id\":\"ad-limit_595\",\"detail\":\"Signed spend clearance for ad_140 in scope_1436 is USD 55.0 effective 2026-11-10.\"},{\"source_id\":\"delivery_2443\",\"detail\":\"ad_139 compliant in scope_1435.\"},{\"source_id\":\"delivery_2444\",\"detail\":\"ad_140 compliant in scope_1436.\"}]",
+    "rationale": "Total client budget is USD 130.0. Across the two eligible scopes, ad_139 in scope_1435 is capped at USD 75.0 by ad-limit_594, and ad_140 in scope_1436 is capped at USD 55.0 by ad-limit_595. Allocating USD 75.0 to ad_139 and USD 55.0 to ad_140 exactly exhausts the USD 130.0 budget while adhering to all current spend limits."
+  }
+}

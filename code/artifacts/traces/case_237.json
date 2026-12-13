@@ -1,0 +1,154 @@
+{
+  "case_id": "case_237",
+  "campaign_id": "campaign_04",
+  "request": {
+    "case_id": "case_237",
+    "campaign_id": "campaign_04",
+    "question": "We need a London Cadbury Secret Santa placement that works without sound. Check the signed production note against what is actually visible in the first seconds. Which version is bookable, and which on-screen wording must be retained? A claim counts after an eligible participant receives confirmation that their bar will be sent.",
+    "as_of": "2026-12-11",
+    "decision_deadline": "2026-12-13",
+    "budget_usd": 135.0,
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "rejected_eligible_area_claim_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded cadbury.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 4 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 7 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_237",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1181"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1181"
+        },
+        "spend_usd": 554.64,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.14,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "pct",
+          "value": 5.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit_pct": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1181"
+        },
+        "spend_usd": 554.64,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.14,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "pct",
+          "value": 4.55,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit_pct": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "element": "opening_hook",
+        "proposed_change": "Use the silent graphic cut featuring snow falling on a Cadbury purple stitched card stating 'Send a free gift secretly to someone special' during the first second",
+        "reference": "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4 (00:00–00:03)",
+        "reason": "Production notes and ad limits specify using the silent graphic cut for sound-off environments, avoiding live performer openings.",
+        "source_id": "ad-limit_674"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_674",
+        "detail": "Ad limit instruction for ad_23: use the silent graphic cut showing the gift promise and search line in the first second."
+      },
+      {
+        "source_id": "delivery_2101",
+        "detail": "ad_23 achieved 108 outcomes at $5.14 cost per outcome with 4.55% secondary metric in scope_1181."
+      },
+      {
+        "source_id": "scope_1181",
+        "detail": "Eligible scope in Greater London for Instagram Reels with max spend $135.0."
+      }
+    ],
+    "rationale": "Under ad limits ad-limit_674 and ad-limit_677, the silent graphic cut (ad_23) is mandated for sound-off Reels placement. Ad_23 meets all secondary metric limits and achieves an excellent cost per outcome of $5.14, fully funding up to the scope cap of $135.0."
+  },
+  "csv_row": {
+    "case_id": "case_237",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_1181\"},\"allocation_usd\":135.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1181\"},\"spend_usd\":554.64,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.14,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"pct\",\"value\":5.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit_pct\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_1181\"},\"spend_usd\":554.64,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.14,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"pct\",\"value\":4.55,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit_pct\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_23\",\"element\":\"opening_hook\",\"proposed_change\":\"Use the silent graphic cut featuring snow falling on a Cadbury purple stitched card stating 'Send a free gift secretly to someone special' during the first second\",\"reference\":\"media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4 (00:00–00:03)\",\"reason\":\"Production notes and ad limits specify using the silent graphic cut for sound-off environments, avoiding live performer openings.\",\"source_id\":\"ad-limit_674\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_674\",\"detail\":\"Ad limit instruction for ad_23: use the silent graphic cut showing the gift promise and search line in the first second.\"},{\"source_id\":\"delivery_2101\",\"detail\":\"ad_23 achieved 108 outcomes at $5.14 cost per outcome with 4.55% secondary metric in scope_1181.\"},{\"source_id\":\"scope_1181\",\"detail\":\"Eligible scope in Greater London for Instagram Reels with max spend $135.0.\"}]",
+    "rationale": "Under ad limits ad-limit_674 and ad-limit_677, the silent graphic cut (ad_23) is mandated for sound-off Reels placement. Ad_23 meets all secondary metric limits and achieves an excellent cost per outcome of $5.14, fully funding up to the scope cap of $135.0."
+  }
+}

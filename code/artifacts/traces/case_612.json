@@ -1,0 +1,186 @@
+{
+  "case_id": "case_612",
+  "campaign_id": "campaign_06",
+  "request": {
+    "case_id": "case_612",
+    "campaign_id": "campaign_06",
+    "question": "AT&T needs a Dallas–Fort Worth four-line placement after the inventory handoff. Compare what the two delivered cuts actually show, reconcile the account terms, and decide what to reserve. Explain the historical result and design a useful next test. Credit one household after four eligible lines are active and the required transfers finish within seven days of the ad click. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-03-13",
+    "decision_deadline": "2026-03-17",
+    "budget_usd": 145.0,
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "number_transfer_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded att.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 4 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 6 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_612",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_197",
+        "scope": {
+          "scope_id": "scope_1371"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_197",
+        "scope": {
+          "scope_id": "scope_1371"
+        },
+        "spend_usd": 599.76,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 23.07,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "pct",
+          "value": 6.45,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_196",
+        "scope": {
+          "scope_id": "scope_1371"
+        },
+        "spend_usd": 599.76,
+        "qualifying_outcomes": 19,
+        "player": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 31.57,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "pct",
+          "value": 7.35,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_197",
+        "element": "cta",
+        "proposed_change": "Test alternative CTA matching high-performing engagement frames",
+        "reference": "00:06–00:11",
+        "reason": "Video segment analysis shows highest CTA engagement during the final pricing and offer display window.",
+        "source_id": "video-segment_538"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_612",
+        "status": "analyzed",
+        "arms": [
+          "arm_01 (ad_197 with Shop Now CTA)",
+          "arm_02 (ad_196 with Learn More CTA)"
+        ],
+        "varied": "CTA button and video cut presentation",
+        "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort.",
+        "finding": "ad_197 (Shop Now) achieved 26 qualifying outcomes at a cost per outcome of $23.07, outperforming ad_196 (Learn More) which achieved 19 outcomes at $31.57 CPO. Both met the transfer failure rate limit of <= 10%."
+      },
+      {
+        "comparison_id": null,
+        "status": "proposed",
+        "arms": [
+          "Control: ad_197 with standard CTA",
+          "Treatment: ad_197 with alternate opening hook"
+        ],
+        "varied": "Opening hook text transition",
+        "held_fixed": "Audience, placement, offer, and destination",
+        "decision_rule": "Adopt variant with lower cost per outcome if transfer failure rate remains below 10%",
+        "estimated_cost_usd": 50.0,
+        "available_for_test_usd": 145.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1371",
+        "detail": "Eligible scope in Dallas-Fort Worth on Instagram feed with max spend $145.0."
+      },
+      {
+        "source_id": "delivery_2361",
+        "detail": "ad_197 achieved $23.07 CPO with 6.45% transfer failure rate."
+      },
+      {
+        "source_id": "delivery_2360",
+        "detail": "ad_196 achieved $31.57 CPO with 7.35% transfer failure rate."
+      },
+      {
+        "source_id": "ab-test_612",
+        "detail": "A/B test comparing ad_197 and ad_196."
+      }
+    ],
+    "rationale": "Scope_1371 is fully eligible with a $145.0 limit. Based on historical delivery and the pilot test (ab-test_612), ad_197 is significantly more efficient than ad_196 ($23.07 CPO vs. $31.57 CPO). Allocated the full $145.0 budget to ad_197."
+  },
+  "csv_row": {
+    "case_id": "case_612",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_197\",\"scope\":{\"scope_id\":\"scope_1371\"},\"allocation_usd\":145.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_197\",\"scope\":{\"scope_id\":\"scope_1371\"},\"spend_usd\":599.76,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":23.07,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"pct\",\"value\":6.45,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_196\",\"scope\":{\"scope_id\":\"scope_1371\"},\"spend_usd\":599.76,\"qualifying_outcomes\":19,\"player\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":31.57,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"pct\",\"value\":7.35,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_197\",\"element\":\"cta\",\"proposed_change\":\"Test alternative CTA matching high-performing engagement frames\",\"reference\":\"00:06–00:11\",\"reason\":\"Video segment analysis shows highest CTA engagement during the final pricing and offer display window.\",\"source_id\":\"video-segment_538\"}]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_612\",\"status\":\"analyzed\",\"arms\":[\"arm_01 (ad_197 with Shop Now CTA)\",\"arm_02 (ad_196 with Learn More CTA)\"],\"varied\":\"CTA button and video cut presentation\",\"held_fixed\":\"Same eligible randomized audience, placement, delivery dates and qualifying cohort.\",\"finding\":\"ad_197 (Shop Now) achieved 26 qualifying outcomes at a cost per outcome of $23.07, outperforming ad_196 (Learn More) which achieved 19 outcomes at $31.57 CPO. Both met the transfer failure rate limit of <= 10%.\"},{\"comparison_id\":null,\"status\":\"proposed\",\"arms\":[\"Control: ad_197 with standard CTA\",\"Treatment: ad_197 with alternate opening hook\"],\"varied\":\"Opening hook text transition\",\"held_fixed\":\"Audience, placement, offer, and destination\",\"decision_rule\":\"Adopt variant with lower cost per outcome if transfer failure rate remains below 10%\",\"estimated_cost_usd\":50.0,\"available_for_test_usd\":145.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1371\",\"detail\":\"Eligible scope in Dallas-Fort Worth on Instagram feed with max spend $145.0.\"},{\"source_id\":\"delivery_2361\",\"detail\":\"ad_197 achieved $23.07 CPO with 6.45% transfer failure rate.\"},{\"source_id\":\"delivery_2360\",\"detail\":\"ad_196 achieved $31.57 CPO with 7.35% transfer failure rate.\"},{\"source_id\":\"ab-test_612\",\"detail\":\"A/B test comparing ad_197 and ad_196.\"}]",
+    "rationale": "Scope_1371 is fully eligible with a $145.0 limit. Based on historical delivery and the pilot test (ab-test_612), ad_197 is significantly more efficient than ad_196 ($23.07 CPO vs. $31.57 CPO). Allocated the full $145.0 budget to ad_197."
+  }
+}

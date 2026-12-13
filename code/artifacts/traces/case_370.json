@@ -1,0 +1,121 @@
+{
+  "case_id": "case_370",
+  "campaign_id": "campaign_09",
+  "request": {
+    "case_id": "case_370",
+    "campaign_id": "campaign_09",
+    "question": "Which additional spend can we actually use for retained Fold8 switcher orders before the next operating cutoff? Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+    "as_of": "2026-03-25",
+    "decision_deadline": "2026-03-28",
+    "budget_usd": 160.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_fold8_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded samsung.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 3 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_370",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_884"
+        },
+        "allocation_usd": 80.0
+      }
+    ],
+    "unallocated_budget_usd": 80.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_884"
+        },
+        "spend_usd": 679.84,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.67,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "%",
+          "value": 4.88,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_884",
+        "detail": "Approved scope in Texas"
+      },
+      {
+        "source_id": "ad-limit_309",
+        "detail": "Ad limit setting max spend to $0.0 for ad_41 in scope_883"
+      },
+      {
+        "source_id": "ad-limit_311",
+        "detail": "Ad limit approving local backup capacity of $80.0 for ad_42 in scope_884"
+      },
+      {
+        "source_id": "delivery_1669",
+        "detail": "Delivery record for ad_42 in Texas showing CPO of $5.67 and return rate of 4.88%"
+      }
+    ],
+    "rationale": "California scope_883 has an operational approval max spend of $0.0 (ad-limit_309), making it ineligible. Allocated the available $80.0 capacity to ad_42 in Texas (scope_884) per ad-limit_311. Remaining budget of $80.0 is unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_370",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_884\"},\"allocation_usd\":80.0}]",
+    "unallocated_budget_usd": "80",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_884\"},\"spend_usd\":679.84,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.67,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"%\",\"value\":4.88,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_884\",\"detail\":\"Approved scope in Texas\"},{\"source_id\":\"ad-limit_309\",\"detail\":\"Ad limit setting max spend to $0.0 for ad_41 in scope_883\"},{\"source_id\":\"ad-limit_311\",\"detail\":\"Ad limit approving local backup capacity of $80.0 for ad_42 in scope_884\"},{\"source_id\":\"delivery_1669\",\"detail\":\"Delivery record for ad_42 in Texas showing CPO of $5.67 and return rate of 4.88%\"}]",
+    "rationale": "California scope_883 has an operational approval max spend of $0.0 (ad-limit_309), making it ineligible. Allocated the available $80.0 capacity to ad_42 in Texas (scope_884) per ad-limit_311. Remaining budget of $80.0 is unallocated."
+  }
+}

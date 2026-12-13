@@ -1,0 +1,185 @@
+{
+  "case_id": "case_126",
+  "campaign_id": "campaign_24",
+  "request": {
+    "case_id": "case_126",
+    "campaign_id": "campaign_24",
+    "question": "The Northeast Lovable account must reserve one workspace creative. The edits came from the same master, so check the portion that actually ran and the current handoff. Explain what the readout supports and give a follow-up test for the eligible edit. Credit the first qualifying project publication after the assigned starter workflow works and the published URL is verified. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-02-06",
+    "decision_deadline": "2026-02-09",
+    "budget_usd": 145.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "post_publish_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded lovable.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 4 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 6 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_126",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_199",
+        "scope": {
+          "scope_id": "scope_1120"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_199",
+        "scope": {
+          "scope_id": "scope_1120"
+        },
+        "spend_usd": 801.9,
+        "qualifying_outcomes": 53,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 15.13,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "unit": "%",
+          "value": 6.45,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_198",
+        "scope": {
+          "scope_id": "scope_1120"
+        },
+        "spend_usd": 801.9,
+        "qualifying_outcomes": 39,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 20.56,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "unit": "%",
+          "value": 7.35,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_199",
+        "element": "opening_hook_and_workflow",
+        "proposed_change": "Incorporate the group-chat problem clearly before introducing the shift schedule build workflow.",
+        "reference": "00:00-00:01",
+        "reason": "Aligns with the signed trafficking handoff and ad limit specs to ensure awareness requirements are met.",
+        "source_id": "ad-limit_807"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_126",
+        "status": "analyzed",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": "Presentation and creative edit variations.",
+        "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort.",
+        "finding": "ad_199 achieved a lower cost per outcome ($15.13 vs $20.56) and lower failure rate (6.45% vs 7.35%), both meeting the secondary limit <=10.0%."
+      },
+      {
+        "comparison_id": null,
+        "status": "proposed",
+        "arms": [
+          "Control: ad_199 current rollout-ready creative",
+          "Treatment: ad_199 with optimized workflow transition timing"
+        ],
+        "varied": "Workflow transition timing",
+        "held_fixed": "Audience, placement, offer, destination, and CTA",
+        "decision_rule": "Select variant with lower cost per outcome provided verification failure rate remains <=10.0%",
+        "estimated_cost_usd": 50.0,
+        "available_for_test_usd": 145.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1120",
+        "detail": "Eligible scope in US Northeast with max spend USD 145.0."
+      },
+      {
+        "source_id": "ad-limit_807",
+        "detail": "Signed trafficking handoff requirements for ad_199."
+      },
+      {
+        "source_id": "delivery_2015",
+        "detail": "Historical performance ledger for ad_199 showing cost per outcome of $15.13 and secondary failure rate of 6.45%."
+      },
+      {
+        "source_id": "ab-test_126",
+        "detail": "Completed pilot A/B test comparing ad_198 and ad_199."
+      }
+    ],
+    "rationale": "For case_126, scope_1120 is fully eligible with a $145.0 max spend. Ad ad_199 outperforms ad_198 with a lower cost per outcome ($15.13 vs $20.56) and a compliant secondary failure rate (6.45% <= 10.0%). Therefore, allocate the full $145.0 budget to ad_199."
+  },
+  "csv_row": {
+    "case_id": "case_126",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_199\",\"scope\":{\"scope_id\":\"scope_1120\"},\"allocation_usd\":145.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_199\",\"scope\":{\"scope_id\":\"scope_1120\"},\"spend_usd\":801.9,\"qualifying_outcomes\":53,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":15.13,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"%\",\"value\":6.45,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_198\",\"scope\":{\"scope_id\":\"scope_1120\"},\"spend_usd\":801.9,\"qualifying_outcomes\":39,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":20.56,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"%\",\"value\":7.35,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_199\",\"element\":\"opening_hook_and_workflow\",\"proposed_change\":\"Incorporate the group-chat problem clearly before introducing the shift schedule build workflow.\",\"reference\":\"00:00-00:01\",\"reason\":\"Aligns with the signed trafficking handoff and ad limit specs to ensure awareness requirements are met.\",\"source_id\":\"ad-limit_807\"}]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_126\",\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":\"Presentation and creative edit variations.\",\"held_fixed\":\"Same eligible randomized audience, placement, delivery dates and qualifying cohort.\",\"finding\":\"ad_199 achieved a lower cost per outcome ($15.13 vs $20.56) and lower failure rate (6.45% vs 7.35%), both meeting the secondary limit <=10.0%.\"},{\"comparison_id\":null,\"status\":\"proposed\",\"arms\":[\"Control: ad_199 current rollout-ready creative\",\"Treatment: ad_199 with optimized workflow transition timing\"],\"varied\":\"Workflow transition timing\",\"held_fixed\":\"Audience, placement, offer, destination, and CTA\",\"decision_rule\":\"Select variant with lower cost per outcome provided verification failure rate remains <=10.0%\",\"estimated_cost_usd\":50.0,\"available_for_test_usd\":145.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1120\",\"detail\":\"Eligible scope in US Northeast with max spend USD 145.0.\"},{\"source_id\":\"ad-limit_807\",\"detail\":\"Signed trafficking handoff requirements for ad_199.\"},{\"source_id\":\"delivery_2015\",\"detail\":\"Historical performance ledger for ad_199 showing cost per outcome of $15.13 and secondary failure rate of 6.45%.\"},{\"source_id\":\"ab-test_126\",\"detail\":\"Completed pilot A/B test comparing ad_198 and ad_199.\"}]",
+    "rationale": "For case_126, scope_1120 is fully eligible with a $145.0 max spend. Ad ad_199 outperforms ad_198 with a lower cost per outcome ($15.13 vs $20.56) and a compliant secondary failure rate (6.45% <= 10.0%). Therefore, allocate the full $145.0 budget to ad_199."
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "case_id": "case_412",
+  "campaign_id": "campaign_03",
+  "request": {
+    "case_id": "case_412",
+    "campaign_id": "campaign_03",
+    "question": "Seattle needs one version of the Starbucks pickup ad for the next booking. Review the two delivery blocks behind the reported caption lift. Can we credit the new opening and promote it, or does the next test need a different assignment? Count the first paid app order from an attributed new install only when a participating store fulfills it.",
+    "as_of": "2026-06-05",
+    "decision_deadline": "2026-06-07",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded starbucks.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "4 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "3 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_412",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_146",
+        "scope": {
+          "scope_id": "scope_135"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_146",
+        "scope": {
+          "scope_id": "scope_135"
+        },
+        "spend_usd": 352.08,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.44,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "pct",
+          "value": 10.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit_pct": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_146",
+        "element": "ad_copy",
+        "proposed_change": "Promote the caption lift addition 'Choose a pickup time in the Starbucks app before you leave.' as the standard rollout copy.",
+        "reference": "delivery_537 delivery block text and comparison ad-test_412 arm_02.",
+        "reason": "Achieved superior efficiency (cost per outcome of $2.44 in delivery_537) while maintaining compliance with the 10% uninstall limit.",
+        "source_id": "delivery_537"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_412",
+        "status": "analyzed",
+        "arms": [
+          "arm_01 (ad_13 / delivery_535)",
+          "arm_02 (ad_146 / delivery_537)"
+        ],
+        "varied": "Caption prefix addition: 'Choose a pickup time in the Starbucks app before you leave.'",
+        "held_fixed": "Offer, CTA, media, base body copy, market, channel, and delivery dates.",
+        "finding": "Treatment delivery_537 achieved $2.44 cost per outcome with 144 qualifying outcomes and exactly 10.0% uninstall rate, outperforming control delivery_535 ($8.46)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_135",
+        "detail": "Seattle scope is eligible with max spend $130.00."
+      },
+      {
+        "source_id": "delivery_537",
+        "detail": "ad_146 delivery batch achieved $2.44 cost per outcome and 144 outcomes."
+      },
+      {
+        "source_id": "secondary-report_627",
+        "detail": "ad_146 seven_day_uninstall_rate is exactly 10.0%, meeting the <= 10.0% limit."
+      },
+      {
+        "source_id": "ab-test_412",
+        "detail": "Completed A/B test confirming caption lift performance."
+      }
+    ],
+    "rationale": "Allocate $130.00 to ad_146 in scope_135 as it delivered the best efficiency ($2.44 cost per outcome in delivery_537) while meeting the secondary uninstall rate limit."
+  },
+  "csv_row": {
+    "case_id": "case_412",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_146\",\"scope\":{\"scope_id\":\"scope_135\"},\"allocation_usd\":130.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_146\",\"scope\":{\"scope_id\":\"scope_135\"},\"spend_usd\":352.08,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.44,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"pct\",\"value\":10.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit_pct\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_146\",\"element\":\"ad_copy\",\"proposed_change\":\"Promote the caption lift addition 'Choose a pickup time in the Starbucks app before you leave.' as the standard rollout copy.\",\"reference\":\"delivery_537 delivery block text and comparison ad-test_412 arm_02.\",\"reason\":\"Achieved superior efficiency (cost per outcome of $2.44 in delivery_537) while maintaining compliance with the 10% uninstall limit.\",\"source_id\":\"delivery_537\"}]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_412\",\"status\":\"analyzed\",\"arms\":[\"arm_01 (ad_13 / delivery_535)\",\"arm_02 (ad_146 / delivery_537)\"],\"varied\":\"Caption prefix addition: 'Choose a pickup time in the Starbucks app before you leave.'\",\"held_fixed\":\"Offer, CTA, media, base body copy, market, channel, and delivery dates.\",\"finding\":\"Treatment delivery_537 achieved $2.44 cost per outcome with 144 qualifying outcomes and exactly 10.0% uninstall rate, outperforming control delivery_535 ($8.46).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_135\",\"detail\":\"Seattle scope is eligible with max spend $130.00.\"},{\"source_id\":\"delivery_537\",\"detail\":\"ad_146 delivery batch achieved $2.44 cost per outcome and 144 outcomes.\"},{\"source_id\":\"secondary-report_627\",\"detail\":\"ad_146 seven_day_uninstall_rate is exactly 10.0%, meeting the <= 10.0% limit.\"},{\"source_id\":\"ab-test_412\",\"detail\":\"Completed A/B test confirming caption lift performance.\"}]",
+    "rationale": "Allocate $130.00 to ad_146 in scope_135 as it delivered the best efficiency ($2.44 cost per outcome in delivery_537) while meeting the secondary uninstall rate limit."
+  }
+}

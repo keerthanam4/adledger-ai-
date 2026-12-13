@@ -1,0 +1,187 @@
+{
+  "case_id": "case_456",
+  "campaign_id": "campaign_09",
+  "request": {
+    "case_id": "case_456",
+    "campaign_id": "campaign_09",
+    "question": "The California Fold8 team wants to renew one of the two edits actually shown to switchers. Check the video playback window and check the current brief for the placement. How much of the observed lift can the team use, and what should a follow-up isolate? Count one paid, fulfilled Fold8 switcher order per eligible household after the returns window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-03-26",
+    "decision_deadline": "2026-03-29",
+    "budget_usd": 160.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_fold8_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded samsung.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 4 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 6 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": true
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_456",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_195",
+        "scope": {
+          "scope_id": "scope_1303"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_195",
+        "scope": {
+          "scope_id": "scope_1303"
+        },
+        "spend_usd": 775.44,
+        "qualifying_outcomes": 93,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.34,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "pct",
+          "value": 6.56,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_194",
+        "scope": {
+          "scope_id": "scope_1303"
+        },
+        "spend_usd": 775.44,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 11.24,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "pct",
+          "value": 7.46,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_195",
+        "element": "opening_hook",
+        "proposed_change": "Isolate and test the cast-led opening featuring the explicitly visible 'Samsung presents' introduction and Quick Share screen interface.",
+        "reference": "00:00–00:02",
+        "reason": "Meets signed handoff and product support requirements ensuring visibility of the Quick Share screen and branding.",
+        "source_id": "ad-limit_789"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_456",
+        "arms": [
+          "arm_01 (ad_194)",
+          "arm_02 (ad_195)"
+        ],
+        "varied": "Presentation / video edit variant",
+        "held_fixed": "Same eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination.",
+        "decision_rule": "Select ad_195 due to lower cost per outcome ($8.34 vs $11.24) and meeting return rate limits.",
+        "finding": "ad_195 achieved 93 qualifying outcomes at $8.34 cost per outcome with a 6.56% return rate, outperforming ad_194.",
+        "status": "analyzed",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "comparison_id": null,
+        "arms": [
+          "Quick Share feature focus",
+          "Standard product hook"
+        ],
+        "varied": "Opening hook framing",
+        "held_fixed": "Audience, placement, offer, destination, and CTA",
+        "decision_rule": "Proceed with ad_195 rollout and test variations of the Quick Share UI demonstration timing.",
+        "finding": null,
+        "status": "proposed",
+        "estimated_cost_usd": 50.0,
+        "available_for_test_usd": 310.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1303",
+        "detail": "California Facebook feed scope is eligible with max spend USD 160."
+      },
+      {
+        "source_id": "ad-limit_789",
+        "detail": "Signed trafficking handoff requires Fold8 screen explicitly labeled Quick Share."
+      },
+      {
+        "source_id": "outcome-report_5224",
+        "detail": "ad_195 generated 93 confirmed outcomes at $8.34 cost per outcome."
+      }
+    ],
+    "rationale": "Renewed ad_195 for the full $160 budget in scope_1303 because it demonstrates superior cost per outcome ($8.34) compared to ad_194 ($11.24) while fully satisfying secondary return rate thresholds."
+  },
+  "csv_row": {
+    "case_id": "case_456",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_195\",\"scope\":{\"scope_id\":\"scope_1303\"},\"allocation_usd\":160.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_195\",\"scope\":{\"scope_id\":\"scope_1303\"},\"spend_usd\":775.44,\"qualifying_outcomes\":93,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.34,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"pct\",\"value\":6.56,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_194\",\"scope\":{\"scope_id\":\"scope_1303\"},\"spend_usd\":775.44,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":11.24,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"pct\",\"value\":7.46,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_195\",\"element\":\"opening_hook\",\"proposed_change\":\"Isolate and test the cast-led opening featuring the explicitly visible 'Samsung presents' introduction and Quick Share screen interface.\",\"reference\":\"00:00–00:02\",\"reason\":\"Meets signed handoff and product support requirements ensuring visibility of the Quick Share screen and branding.\",\"source_id\":\"ad-limit_789\"}]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_456\",\"arms\":[\"arm_01 (ad_194)\",\"arm_02 (ad_195)\"],\"varied\":\"Presentation / video edit variant\",\"held_fixed\":\"Same eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination.\",\"decision_rule\":\"Select ad_195 due to lower cost per outcome ($8.34 vs $11.24) and meeting return rate limits.\",\"finding\":\"ad_195 achieved 93 qualifying outcomes at $8.34 cost per outcome with a 6.56% return rate, outperforming ad_194.\",\"status\":\"analyzed\",\"estimated_cost_usd\":null,\"available_for_test_usd\":null,\"fits_budget\":null,\"fits_deadline\":null},{\"comparison_id\":null,\"arms\":[\"Quick Share feature focus\",\"Standard product hook\"],\"varied\":\"Opening hook framing\",\"held_fixed\":\"Audience, placement, offer, destination, and CTA\",\"decision_rule\":\"Proceed with ad_195 rollout and test variations of the Quick Share UI demonstration timing.\",\"finding\":null,\"status\":\"proposed\",\"estimated_cost_usd\":50.0,\"available_for_test_usd\":310.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1303\",\"detail\":\"California Facebook feed scope is eligible with max spend USD 160.\"},{\"source_id\":\"ad-limit_789\",\"detail\":\"Signed trafficking handoff requires Fold8 screen explicitly labeled Quick Share.\"},{\"source_id\":\"outcome-report_5224\",\"detail\":\"ad_195 generated 93 confirmed outcomes at $8.34 cost per outcome.\"}]",
+    "rationale": "Renewed ad_195 for the full $160 budget in scope_1303 because it demonstrates superior cost per outcome ($8.34) compared to ad_194 ($11.24) while fully satisfying secondary return rate thresholds."
+  }
+}

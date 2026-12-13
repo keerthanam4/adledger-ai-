@@ -1,0 +1,140 @@
+{
+  "case_id": "case_466",
+  "campaign_id": "campaign_02",
+  "request": {
+    "case_id": "case_466",
+    "campaign_id": "campaign_02",
+    "question": "Which creative earns the next $125 when the client is optimizing for net fulfilled featured Apple units and caps the late gift fulfillment rate at 6%? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+    "as_of": "2026-12-20",
+    "decision_deadline": "2026-12-23",
+    "budget_usd": 125.0,
+    "objective": "max_confirmed_outcomes",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "late_gift_fulfillment_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 6.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded target.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_466",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_562"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_562"
+        },
+        "spend_usd": 809.28,
+        "qualifying_outcomes": 153,
+        "primary": {
+          "name": "net_fulfilled_featured_apple_unit",
+          "unit": "count",
+          "value": 153,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "pct",
+          "value": 4.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_562"
+        },
+        "spend_usd": 809.28,
+        "qualifying_outcomes": 198,
+        "primary": {
+          "name": "net_fulfilled_featured_apple_unit",
+          "unit": "count",
+          "value": 198,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "pct",
+          "value": 7.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_562",
+        "detail": "Twin Cities mobile iOS scope is eligible with unconstrained max spend."
+      },
+      {
+        "source_id": "delivery_1169",
+        "detail": "Ad 09 failed secondary limit with 7.0% late gift fulfillment rate (limit <= 6.0%)."
+      },
+      {
+        "source_id": "delivery_1170",
+        "detail": "Ad 11 met secondary limit with 4.0% late gift fulfillment rate and delivered 153 confirmed outcomes."
+      }
+    ],
+    "rationale": "Ad_09 fails the secondary limit (late gift fulfillment rate of 7.0% exceeds the 6.0% cap), making it non-compliant. Ad_11 is fully compliant with a 4.0% late gift fulfillment rate and 153 confirmed outcomes. Therefore, we allocate the entire $125.0 budget to ad_11 in scope_562."
+  },
+  "csv_row": {
+    "case_id": "case_466",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_562\"},\"allocation_usd\":125.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_562\"},\"spend_usd\":809.28,\"qualifying_outcomes\":153,\"primary\":{\"name\":\"net_fulfilled_featured_apple_unit\",\"unit\":\"count\",\"value\":153,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"pct\",\"value\":4.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_562\"},\"spend_usd\":809.28,\"qualifying_outcomes\":198,\"primary\":{\"name\":\"net_fulfilled_featured_apple_unit\",\"unit\":\"count\",\"value\":198,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"pct\",\"value\":7.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_562\",\"detail\":\"Twin Cities mobile iOS scope is eligible with unconstrained max spend.\"},{\"source_id\":\"delivery_1169\",\"detail\":\"Ad 09 failed secondary limit with 7.0% late gift fulfillment rate (limit <= 6.0%).\"},{\"source_id\":\"delivery_1170\",\"detail\":\"Ad 11 met secondary limit with 4.0% late gift fulfillment rate and delivered 153 confirmed outcomes.\"}]",
+    "rationale": "Ad_09 fails the secondary limit (late gift fulfillment rate of 7.0% exceeds the 6.0% cap), making it non-compliant. Ad_11 is fully compliant with a 4.0% late gift fulfillment rate and 153 confirmed outcomes. Therefore, we allocate the entire $125.0 budget to ad_11 in scope_562."
+  }
+}

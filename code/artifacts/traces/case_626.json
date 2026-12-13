@@ -1,0 +1,148 @@
+{
+  "case_id": "case_626",
+  "campaign_id": "campaign_18",
+  "request": {
+    "case_id": "case_626",
+    "campaign_id": "campaign_18",
+    "question": "The Atlanta grocery team now needs a booking that justifies its spend after the first-order credit. Which full placement yields the highest positive contribution from qualifying baskets without breaching substitution limits? Credit the first paid and fulfilled grocery order once per eligible customer. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+    "as_of": "2026-07-03",
+    "decision_deadline": "2026-07-07",
+    "budget_usd": 160.0,
+    "objective": "net_value",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": 1.25,
+    "secondary_metric": "substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded amazon.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 2 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_626",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_649"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_649"
+        },
+        "spend_usd": 589.6,
+        "qualifying_outcomes": 96,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 819.2,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "unit": "percent",
+          "value": 8.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_649"
+        },
+        "spend_usd": 589.6,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 563.2,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "unit": "percent",
+          "value": 7.23,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_649",
+        "detail": "Atlanta Facebook feed scope is eligible with max spend $160.0."
+      },
+      {
+        "source_id": "ad-limit_758",
+        "detail": "ad_81 signed terms: contribution is $11.60 per order before incentive for the $160 booking."
+      },
+      {
+        "source_id": "ad-limit_760",
+        "detail": "ad_82 signed terms: contribution is $6.75 per order before incentive for the $160 booking."
+      },
+      {
+        "source_id": "delivery_1304",
+        "detail": "ad_81 historical outcomes per dollar = 0.1628."
+      },
+      {
+        "source_id": "delivery_1305",
+        "detail": "ad_82 historical outcomes per dollar = 0.2171."
+      }
+    ],
+    "rationale": "Projecting outcomes for a $160 booking: ad_81 projected outcomes = floor(160 * 0.1628) = 26 outcomes. Net contribution per order = $11.60 - $1.25 (incentive) = $10.35. Total contribution = 26 * $10.35 = $269.10. Net value after subtracting reservation price ($160) = $109.10. For ad_82: projected outcomes = floor(160 * 0.2171) = 34 outcomes. Net contribution per order = $6.75 - $1.25 = $5.50. Total contribution = 34 * $5.50 = $187.00. Net value after subtracting reservation price ($160) = $27.00. Both meet substitution limits (8.0% and 7.23% <= 10%), but ad_81 yields higher net value ($109.10 vs $27.00). Allocate the full $160.0 to ad_81."
+  },
+  "csv_row": {
+    "case_id": "case_626",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_649\"},\"allocation_usd\":160.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_649\"},\"spend_usd\":589.6,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":819.2,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":8.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_649\"},\"spend_usd\":589.6,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":563.2,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":7.23,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_649\",\"detail\":\"Atlanta Facebook feed scope is eligible with max spend $160.0.\"},{\"source_id\":\"ad-limit_758\",\"detail\":\"ad_81 signed terms: contribution is $11.60 per order before incentive for the $160 booking.\"},{\"source_id\":\"ad-limit_760\",\"detail\":\"ad_82 signed terms: contribution is $6.75 per order before incentive for the $160 booking.\"},{\"source_id\":\"delivery_1304\",\"detail\":\"ad_81 historical outcomes per dollar = 0.1628.\"},{\"source_id\":\"delivery_1305\",\"detail\":\"ad_82 historical outcomes per dollar = 0.2171.\"}]",
+    "rationale": "Projecting outcomes for a $160 booking: ad_81 projected outcomes = floor(160 * 0.1628) = 26 outcomes. Net contribution per order = $11.60 - $1.25 (incentive) = $10.35. Total contribution = 26 * $10.35 = $269.10. Net value after subtracting reservation price ($160) = $109.10. For ad_82: projected outcomes = floor(160 * 0.2171) = 34 outcomes. Net contribution per order = $6.75 - $1.25 = $5.50. Total contribution = 34 * $5.50 = $187.00. Net value after subtracting reservation price ($160) = $27.00. Both meet substitution limits (8.0% and 7.23% <= 10%), but ad_81 yields higher net value ($109.10 vs $27.00). Allocate the full $160.0 to ad_81."
+  }
+}

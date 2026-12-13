@@ -1,0 +1,113 @@
+{
+  "case_id": "case_354",
+  "campaign_id": "campaign_12",
+  "request": {
+    "case_id": "case_354",
+    "campaign_id": "campaign_12",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for attended qualified demos? Use delivery_2199 as the reference extract for this review. Count one attended Token Spend Management demo per qualifying company.",
+    "as_of": "2026-01-17",
+    "decision_deadline": "2026-01-21",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "qualified_demo_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 20.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded ramp.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "3 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "4 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_354",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1252"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1252"
+        },
+        "spend_usd": 394.4,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.93,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "percent",
+          "value": 18.42,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1252",
+        "detail": "Eligible scope in US Northeast with max spend USD 130.0."
+      },
+      {
+        "source_id": "delivery_2196",
+        "detail": "Ad ad_54 achieved confirmed cost per outcome of 4.93 USD and met secondary no-show rate limit."
+      }
+    ],
+    "rationale": "For case_354, scope_1252 is the only eligible scope. Ad ad_54 outperformed ad_55 with a cost per outcome of 4.93 USD vs 6.16 USD while meeting the secondary no-show limit. We allocate the full budget of 130.0 USD to ad_54 in scope_1252."
+  },
+  "csv_row": {
+    "case_id": "case_354",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_1252\"},\"allocation_usd\":130.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_1252\"},\"spend_usd\":394.4,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.93,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"unit\":\"percent\",\"value\":18.42,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1252\",\"detail\":\"Eligible scope in US Northeast with max spend USD 130.0.\"},{\"source_id\":\"delivery_2196\",\"detail\":\"Ad ad_54 achieved confirmed cost per outcome of 4.93 USD and met secondary no-show rate limit.\"}]",
+    "rationale": "For case_354, scope_1252 is the only eligible scope. Ad ad_54 outperformed ad_55 with a cost per outcome of 4.93 USD vs 6.16 USD while meeting the secondary no-show limit. We allocate the full budget of 130.0 USD to ad_54 in scope_1252."
+  }
+}

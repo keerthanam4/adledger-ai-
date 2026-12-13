@@ -1,0 +1,148 @@
+{
+  "case_id": "case_114",
+  "campaign_id": "campaign_18",
+  "request": {
+    "case_id": "case_114",
+    "campaign_id": "campaign_18",
+    "question": "Can we commit the last $160 today? The client needs fulfilled first grocery orders and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count one paid and fulfilled first grocery order per eligible customer.",
+    "as_of": "2026-07-01",
+    "decision_deadline": "2026-07-05",
+    "budget_usd": 160.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded amazon.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "1 scopes, 1 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_114",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_372"
+        },
+        "allocation_usd": 80.0
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_372"
+        },
+        "allocation_usd": 80.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_372"
+        },
+        "spend_usd": 114.08,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.43,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "unit": "pct",
+          "value": 7.89,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_372"
+        },
+        "spend_usd": 114.08,
+        "qualifying_outcomes": 12,
+        "previous_spend_usd": 114.08,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.51,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "unit": "pct",
+          "value": 7.53,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_372",
+        "detail": "Atlanta scope max spend is USD 160.0."
+      },
+      {
+        "source_id": "delivery_880",
+        "detail": "ad_81 has 21 confirmed outcomes (>= 10 required) at USD 5.43 cost per outcome and 7.89% substitution rate."
+      },
+      {
+        "source_id": "delivery_881",
+        "detail": "ad_82 has 12 confirmed outcomes (>= 10 required) at USD 9.51 cost per outcome and is capped at USD 80.0 by ad-limit_80."
+      }
+    ],
+    "rationale": "For case_114, ad_81 has 21 confirmed outcomes (satisfying the >= 10 confirmed outcomes requirement for unproven/second options or scaled spend) and costs USD 5.43 per outcome. ad_82 has 12 confirmed outcomes and is capped at USD 80.0 by ad-limit_80. We allocate USD 80.0 to ad_82 (its maximum limit) and the remaining USD 80.0 of the scope budget to ad_81, fully utilizing the USD 160.0 budget."
+  },
+  "csv_row": {
+    "case_id": "case_114",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_372\"},\"allocation_usd\":80.0},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_372\"},\"allocation_usd\":80.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_372\"},\"spend_usd\":114.08,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.43,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"pct\",\"value\":7.89,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_372\"},\"spend_usd\":114.08,\"qualifying_outcomes\":12,\"previous_spend_usd\":114.08,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.51,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"pct\",\"value\":7.53,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_372\",\"detail\":\"Atlanta scope max spend is USD 160.0.\"},{\"source_id\":\"delivery_880\",\"detail\":\"ad_81 has 21 confirmed outcomes (>= 10 required) at USD 5.43 cost per outcome and 7.89% substitution rate.\"},{\"source_id\":\"delivery_881\",\"detail\":\"ad_82 has 12 confirmed outcomes (>= 10 required) at USD 9.51 cost per outcome and is capped at USD 80.0 by ad-limit_80.\"}]",
+    "rationale": "For case_114, ad_81 has 21 confirmed outcomes (satisfying the >= 10 confirmed outcomes requirement for unproven/second options or scaled spend) and costs USD 5.43 per outcome. ad_82 has 12 confirmed outcomes and is capped at USD 80.0 by ad-limit_80. We allocate USD 80.0 to ad_82 (its maximum limit) and the remaining USD 80.0 of the scope budget to ad_81, fully utilizing the USD 160.0 budget."
+  }
+}

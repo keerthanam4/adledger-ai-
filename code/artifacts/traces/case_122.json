@@ -1,0 +1,189 @@
+{
+  "case_id": "case_122",
+  "campaign_id": "campaign_22",
+  "request": {
+    "case_id": "case_122",
+    "campaign_id": "campaign_22",
+    "question": "CHAGEE wants to know whether a larger product crop helps people place and collect an oolong tiramisu drink order. Design a test for the next pickup flight. Use the mature evidence to fund the approved rollout placements in Los Angeles and Orange County up to their applicable caps. Assess a separate test slot in Los Angeles using the balance after those rollout allocations. A useful comparison requires at least $27 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+    "as_of": "2026-07-22",
+    "decision_deadline": "2026-07-24",
+    "budget_usd": 176.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "paid_pickup_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded chagee.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 2 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_122",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_325"
+        },
+        "allocation_usd": 68.0
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_326"
+        },
+        "allocation_usd": 71.0
+      }
+    ],
+    "unallocated_budget_usd": 37.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_325"
+        },
+        "spend_usd": 106.0,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.05,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "percentage",
+          "value": 4.17,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_326"
+        },
+        "spend_usd": 106.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.07,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "percentage",
+          "value": 6.67,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "element": "media_path",
+        "proposed_change": "Enlarge the product crop and visual focus on the tiramisu layers and topping.",
+        "reference": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+        "reason": "Tests whether a larger product crop improves order placement and collection rates.",
+        "source_id": "scope_325"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": null,
+        "status": "proposed",
+        "arms": [
+          "Control: standard Polaroid product crop (ad_102)",
+          "Test: larger product crop highlighting product details"
+        ],
+        "varied": [
+          "Product crop framing and size in visual creative"
+        ],
+        "held_fixed": [
+          "Audience targeting, platform, and regional pickup scope"
+        ],
+        "decision_rule": "Switch to the larger product crop if it lowers cost per fulfilled order while maintaining cancellation rate <= 8.0%.",
+        "estimated_cost_usd": 60.0,
+        "available_for_test_usd": 37.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_325",
+        "detail": "Los Angeles scope allocation summary and max spend cap."
+      },
+      {
+        "source_id": "scope_326",
+        "detail": "Orange County scope allocation summary and max spend cap."
+      },
+      {
+        "source_id": "ad-limit_67",
+        "detail": "Signed placement clearance capping ad_102 at $68.0 in Los Angeles."
+      },
+      {
+        "source_id": "delivery_807",
+        "detail": "Historical performance ledger for ad_102 showing confirmed outcomes and compliant cancellation rate."
+      },
+      {
+        "source_id": "delivery_808",
+        "detail": "Historical performance ledger for ad_101 showing confirmed outcomes and compliant cancellation rate."
+      }
+    ],
+    "rationale": "Funded approved rollout placements for Los Angeles (ad_102 capped at $68.0 by ad-limit_67) and Orange County (ad_101 up to its scope max of $71.0). Remaining budget ($37.0) is insufficient for the $60.0 test requirement, so the test is marked as not fitting the budget."
+  },
+  "csv_row": {
+    "case_id": "case_122",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_325\"},\"allocation_usd\":68.0},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_326\"},\"allocation_usd\":71.0}]",
+    "unallocated_budget_usd": "37",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_325\"},\"spend_usd\":106.0,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.05,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percentage\",\"value\":4.17,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_326\"},\"spend_usd\":106.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.07,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percentage\",\"value\":6.67,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_102\",\"element\":\"media_path\",\"proposed_change\":\"Enlarge the product crop and visual focus on the tiramisu layers and topping.\",\"reference\":\"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\",\"reason\":\"Tests whether a larger product crop improves order placement and collection rates.\",\"source_id\":\"scope_325\"}]",
+    "comparisons_json": "[{\"comparison_id\":null,\"status\":\"proposed\",\"arms\":[\"Control: standard Polaroid product crop (ad_102)\",\"Test: larger product crop highlighting product details\"],\"varied\":[\"Product crop framing and size in visual creative\"],\"held_fixed\":[\"Audience targeting, platform, and regional pickup scope\"],\"decision_rule\":\"Switch to the larger product crop if it lowers cost per fulfilled order while maintaining cancellation rate <= 8.0%.\",\"estimated_cost_usd\":60.0,\"available_for_test_usd\":37.0,\"fits_budget\":false,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_325\",\"detail\":\"Los Angeles scope allocation summary and max spend cap.\"},{\"source_id\":\"scope_326\",\"detail\":\"Orange County scope allocation summary and max spend cap.\"},{\"source_id\":\"ad-limit_67\",\"detail\":\"Signed placement clearance capping ad_102 at $68.0 in Los Angeles.\"},{\"source_id\":\"delivery_807\",\"detail\":\"Historical performance ledger for ad_102 showing confirmed outcomes and compliant cancellation rate.\"},{\"source_id\":\"delivery_808\",\"detail\":\"Historical performance ledger for ad_101 showing confirmed outcomes and compliant cancellation rate.\"}]",
+    "rationale": "Funded approved rollout placements for Los Angeles (ad_102 capped at $68.0 by ad-limit_67) and Orange County (ad_101 up to its scope max of $71.0). Remaining budget ($37.0) is insufficient for the $60.0 test requirement, so the test is marked as not fitting the budget."
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "case_id": "case_166",
+  "campaign_id": "campaign_24",
+  "request": {
+    "case_id": "case_166",
+    "campaign_id": "campaign_24",
+    "question": "The account team credits a single creative edit for the improvement in verified first published working projects. What can we claim and where could we repeat it? Count one first published project per builder after its URL and prescribed workflow are verified.",
+    "as_of": "2026-02-07",
+    "decision_deadline": "2026-02-10",
+    "budget_usd": 145.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "post_publish_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded lovable.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_166",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_179",
+        "scope": {
+          "scope_id": "scope_223"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_179",
+        "scope": {
+          "scope_id": "scope_223"
+        },
+        "spend_usd": 1050.3,
+        "qualifying_outcomes": 225,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.67,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "unit": "%",
+          "value": 8.54,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_223"
+        },
+        "spend_usd": 1050.3,
+        "qualifying_outcomes": 99,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.61,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "unit": "%",
+          "value": 8.8,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_179",
+        "element": "caption_opening_line",
+        "proposed_change": "Keep the opening line: 'Run the required workflow before publishing your first project.'",
+        "reference": "Ad caption text",
+        "reason": "Significantly improves conversion to verified published projects compared to control ad_113.",
+        "source_id": "ab-test_166"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_166",
+        "status": "analyzed",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": "Added an opening line to the existing ad copy ('Run the required workflow before publishing your first project.').",
+        "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.",
+        "finding": "Arm B (ad_179) achieved a much lower cost per outcome ($4.67 vs $10.61) with 225 outcomes versus 99, while maintaining a compliant secondary failure rate (8.54% <= 10.0%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_223",
+        "detail": "Eligible scope in US Northeast with max spend USD 145.0."
+      },
+      {
+        "source_id": "delivery_670",
+        "detail": "Performance ledger for ad_179 showing cost per outcome of $4.67."
+      },
+      {
+        "source_id": "ab-test_166",
+        "detail": "A/B test report documenting the creative edit impact."
+      }
+    ],
+    "rationale": "For case_166, scope_223 is eligible with a $145.0 max spend. Ad ad_179 (treatment with the headline edit) heavily outperforms control ad_113 with a cost per outcome of $4.67 vs $10.61 and 225 qualifying outcomes, while passing the secondary limit (8.54% <= 10.0%). Allocate the entire $145.0 budget to ad_179."
+  },
+  "csv_row": {
+    "case_id": "case_166",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_179\",\"scope\":{\"scope_id\":\"scope_223\"},\"allocation_usd\":145.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_179\",\"scope\":{\"scope_id\":\"scope_223\"},\"spend_usd\":1050.3,\"qualifying_outcomes\":225,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.67,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"%\",\"value\":8.54,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_223\"},\"spend_usd\":1050.3,\"qualifying_outcomes\":99,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.61,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"%\",\"value\":8.8,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_179\",\"element\":\"caption_opening_line\",\"proposed_change\":\"Keep the opening line: 'Run the required workflow before publishing your first project.'\",\"reference\":\"Ad caption text\",\"reason\":\"Significantly improves conversion to verified published projects compared to control ad_113.\",\"source_id\":\"ab-test_166\"}]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_166\",\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":\"Added an opening line to the existing ad copy ('Run the required workflow before publishing your first project.').\",\"held_fixed\":\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\",\"finding\":\"Arm B (ad_179) achieved a much lower cost per outcome ($4.67 vs $10.61) with 225 outcomes versus 99, while maintaining a compliant secondary failure rate (8.54% <= 10.0%).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_223\",\"detail\":\"Eligible scope in US Northeast with max spend USD 145.0.\"},{\"source_id\":\"delivery_670\",\"detail\":\"Performance ledger for ad_179 showing cost per outcome of $4.67.\"},{\"source_id\":\"ab-test_166\",\"detail\":\"A/B test report documenting the creative edit impact.\"}]",
+    "rationale": "For case_166, scope_223 is eligible with a $145.0 max spend. Ad ad_179 (treatment with the headline edit) heavily outperforms control ad_113 with a cost per outcome of $4.67 vs $10.61 and 225 qualifying outcomes, while passing the secondary limit (8.54% <= 10.0%). Allocate the entire $145.0 budget to ad_179."
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "case_id": "case_600",
+  "campaign_id": "campaign_14",
+  "request": {
+    "case_id": "case_600",
+    "campaign_id": "campaign_14",
+    "question": "How should we split $140 across the two approved markets for eligible attributed first app opens? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘would explaining the first session more plainly improve verified opens?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one eligible first app open following a new install attributed to the ad.",
+    "as_of": "2026-09-15",
+    "decision_deadline": "2026-09-17",
+    "budget_usd": 140.0,
+    "objective": "cost_per_outcome",
+    "success_event": "eligible_attributed_first_app_open",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "install_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 5.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded draftkings.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 3 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_600",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1445"
+        },
+        "allocation_usd": 50.0
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1446"
+        },
+        "allocation_usd": 80.0
+      }
+    ],
+    "unallocated_budget_usd": 10.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1445"
+        },
+        "spend_usd": 983.58,
+        "qualifying_outcomes": 325,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.03,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "pct",
+          "value": 2.8,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1446"
+        },
+        "spend_usd": 983.58,
+        "qualifying_outcomes": 234,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.2,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "pct",
+          "value": 2.65,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_164",
+        "scope": {
+          "scope_id": "scope_1445"
+        },
+        "spend_usd": 983.58,
+        "qualifying_outcomes": 429,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.29,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "pct",
+          "value": 9.57,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1445",
+        "detail": "Scope 1445 max spend USD 140.0."
+      },
+      {
+        "source_id": "scope_1446",
+        "detail": "Scope 1446 max spend is null."
+      },
+      {
+        "source_id": "ad-limit_610",
+        "detail": "ad_63 max spend capped at $50.0 in scope_1445."
+      },
+      {
+        "source_id": "ad-limit_611",
+        "detail": "ad_64 max spend capped at $80.0 in scope_1446."
+      },
+      {
+        "source_id": "delivery_2458",
+        "detail": "ad_164 fails secondary metric limit with 9.57% rejection rate."
+      }
+    ],
+    "rationale": "In scope_1445, ad_63 is compliant and funded up to its $50.0 limit (ad-limit_610). Ad_164 fails the secondary metric limit (9.57% > 5.0%) and is ineligible. In scope_1446, ad_64 is compliant and funded up to its $80.0 limit (ad-limit_611). Total allocated spend is $130.0, leaving $10.0 unallocated from the $140.0 budget."
+  },
+  "csv_row": {
+    "case_id": "case_600",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1445\"},\"allocation_usd\":50.0},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1446\"},\"allocation_usd\":80.0}]",
+    "unallocated_budget_usd": "10",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1445\"},\"spend_usd\":983.58,\"qualifying_outcomes\":325,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.03,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"pct\",\"value\":2.8,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1446\"},\"spend_usd\":983.58,\"qualifying_outcomes\":234,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.2,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"pct\",\"value\":2.65,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_164\",\"scope\":{\"scope_id\":\"scope_1445\"},\"spend_usd\":983.58,\"qualifying_outcomes\":429,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.29,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"pct\",\"value\":9.57,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1445\",\"detail\":\"Scope 1445 max spend USD 140.0.\"},{\"source_id\":\"scope_1446\",\"detail\":\"Scope 1446 max spend is null.\"},{\"source_id\":\"ad-limit_610\",\"detail\":\"ad_63 max spend capped at $50.0 in scope_1445.\"},{\"source_id\":\"ad-limit_611\",\"detail\":\"ad_64 max spend capped at $80.0 in scope_1446.\"},{\"source_id\":\"delivery_2458\",\"detail\":\"ad_164 fails secondary metric limit with 9.57% rejection rate.\"}]",
+    "rationale": "In scope_1445, ad_63 is compliant and funded up to its $50.0 limit (ad-limit_610). Ad_164 fails the secondary metric limit (9.57% > 5.0%) and is ineligible. In scope_1446, ad_64 is compliant and funded up to its $80.0 limit (ad-limit_611). Total allocated spend is $130.0, leaving $10.0 unallocated from the $140.0 budget."
+  }
+}

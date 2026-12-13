@@ -1,0 +1,170 @@
+{
+  "case_id": "case_528",
+  "campaign_id": "campaign_21",
+  "request": {
+    "case_id": "case_528",
+    "campaign_id": "campaign_21",
+    "question": "Review the A/B report for fulfilled first app orders. Can the team apply the proposed creative edit in Colorado before the next flight? Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+    "as_of": "2026-10-17",
+    "decision_deadline": "2026-10-21",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded puma.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "5 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_528",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_174",
+        "scope": {
+          "scope_id": "scope_211"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_174",
+        "scope": {
+          "scope_id": "scope_211"
+        },
+        "spend_usd": 486.92,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.31,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "pct",
+          "value": 8.85,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_211"
+        },
+        "spend_usd": 486.92,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.8,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "pct",
+          "value": 9.47,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_174",
+        "element": "ad_copy",
+        "proposed_change": "Adopt treatment copy opening with 'Check the PUMA app for products you can order during the drop.'",
+        "reference": "ab-test_528",
+        "reason": "Achieved a lower cost per fulfilled first app order (3.31 USD vs 5.80 USD) while maintaining safety on the secondary uninstall rate limit.",
+        "source_id": "ab-test_528"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_528",
+        "status": "analyzed",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": "Opening line of ad copy",
+        "held_fixed": "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend",
+        "finding": "Arm B (ad_174) achieved 147 qualifying outcomes at $3.31 per outcome with an 8.85% uninstall rate, outperforming control Arm A (ad_97) which yielded 84 outcomes at $5.80 per outcome with a 9.47% uninstall rate. Both met the secondary threshold of <= 10%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_211",
+        "detail": "Colorado scope is eligible with max spend USD 130.0."
+      },
+      {
+        "source_id": "scope_212",
+        "detail": "Texas scope is ineligible (eligible == 0)."
+      },
+      {
+        "source_id": "ab-test_528",
+        "detail": "A/B test report comparing control ad_97 and treatment ad_174 in Colorado."
+      },
+      {
+        "source_id": "secondary-report_746",
+        "detail": "Confirmed seven day uninstall rate of 8.85% for ad_174 meeting the <= 10% limit."
+      }
+    ],
+    "rationale": "Scope 211 is the only eligible scope, capped at USD 130.0. Ad ad_174 demonstrated superior efficiency with a cost per outcome of USD 3.31 compared to ad_97 at USD 5.80, while both met the secondary uninstall rate threshold. The entire USD 130 budget is allocated to ad_174."
+  },
+  "csv_row": {
+    "case_id": "case_528",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_174\",\"scope\":{\"scope_id\":\"scope_211\"},\"allocation_usd\":130.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_174\",\"scope\":{\"scope_id\":\"scope_211\"},\"spend_usd\":486.92,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.31,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"pct\",\"value\":8.85,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_211\"},\"spend_usd\":486.92,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.8,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"pct\",\"value\":9.47,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_174\",\"element\":\"ad_copy\",\"proposed_change\":\"Adopt treatment copy opening with 'Check the PUMA app for products you can order during the drop.'\",\"reference\":\"ab-test_528\",\"reason\":\"Achieved a lower cost per fulfilled first app order (3.31 USD vs 5.80 USD) while maintaining safety on the secondary uninstall rate limit.\",\"source_id\":\"ab-test_528\"}]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_528\",\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":\"Opening line of ad copy\",\"held_fixed\":\"Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend\",\"finding\":\"Arm B (ad_174) achieved 147 qualifying outcomes at $3.31 per outcome with an 8.85% uninstall rate, outperforming control Arm A (ad_97) which yielded 84 outcomes at $5.80 per outcome with a 9.47% uninstall rate. Both met the secondary threshold of <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_211\",\"detail\":\"Colorado scope is eligible with max spend USD 130.0.\"},{\"source_id\":\"scope_212\",\"detail\":\"Texas scope is ineligible (eligible == 0).\"},{\"source_id\":\"ab-test_528\",\"detail\":\"A/B test report comparing control ad_97 and treatment ad_174 in Colorado.\"},{\"source_id\":\"secondary-report_746\",\"detail\":\"Confirmed seven day uninstall rate of 8.85% for ad_174 meeting the <= 10% limit.\"}]",
+    "rationale": "Scope 211 is the only eligible scope, capped at USD 130.0. Ad ad_174 demonstrated superior efficiency with a cost per outcome of USD 3.31 compared to ad_97 at USD 5.80, while both met the secondary uninstall rate threshold. The entire USD 130 budget is allocated to ad_174."
+  }
+}

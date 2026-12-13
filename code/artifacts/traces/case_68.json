@@ -1,0 +1,131 @@
+{
+  "case_id": "case_68",
+  "campaign_id": "campaign_20",
+  "request": {
+    "case_id": "case_68",
+    "campaign_id": "campaign_20",
+    "question": "Can we use New Balance to set an engagement target for the next creative test? Which client spend still makes sense for retained eligible Air Monarch IV orders? Use delivery_1977 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+    "as_of": "2026-09-27",
+    "decision_deadline": "2026-09-30",
+    "budget_usd": 125.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_air_monarch_iv_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded nike.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": true
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_68",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1092"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1092"
+        },
+        "spend_usd": 885.82,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.54,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "pct",
+          "value": 6.25,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_95",
+        "element": "offer_and_terms",
+        "proposed_change": "Incorporate clear holiday discount messaging ('Up to 40% off select styles') and fine print terms to set an engagement target for upcoming creative tests.",
+        "reference": "Image detail: 'Up to 40% off select styles' and footer terms.",
+        "reason": "Inspired by New Balance peer ad_95 (delivery_1977), which successfully drove engagement and in-store conversions with explicit discount framing.",
+        "source_id": "delivery_1977"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1092",
+        "detail": "Scope 1092 is eligible with max spend USD 125.0."
+      },
+      {
+        "source_id": "delivery_1974",
+        "detail": "Ad 92 delivered USD 4.54 cost per outcome with a 6.25% return rate."
+      },
+      {
+        "source_id": "delivery_1977",
+        "detail": "New Balance peer delivery reference showing clear promotional text and high engagement."
+      }
+    ],
+    "rationale": "Scope_1092 is funded fully with the USD 125.0 budget on ad_92, which outperforms ad_93 with a USD 4.54 cost per outcome and 6.25% return rate. Peer creative ad_95 inspires incorporating clear promotional terms for future creative tests."
+  },
+  "csv_row": {
+    "case_id": "case_68",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1092\"},\"allocation_usd\":125.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1092\"},\"spend_usd\":885.82,\"qualifying_outcomes\":195,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.54,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"unit\":\"pct\",\"value\":6.25,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_95\",\"element\":\"offer_and_terms\",\"proposed_change\":\"Incorporate clear holiday discount messaging ('Up to 40% off select styles') and fine print terms to set an engagement target for upcoming creative tests.\",\"reference\":\"Image detail: 'Up to 40% off select styles' and footer terms.\",\"reason\":\"Inspired by New Balance peer ad_95 (delivery_1977), which successfully drove engagement and in-store conversions with explicit discount framing.\",\"source_id\":\"delivery_1977\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1092\",\"detail\":\"Scope 1092 is eligible with max spend USD 125.0.\"},{\"source_id\":\"delivery_1974\",\"detail\":\"Ad 92 delivered USD 4.54 cost per outcome with a 6.25% return rate.\"},{\"source_id\":\"delivery_1977\",\"detail\":\"New Balance peer delivery reference showing clear promotional text and high engagement.\"}]",
+    "rationale": "Scope_1092 is funded fully with the USD 125.0 budget on ad_92, which outperforms ad_93 with a USD 4.54 cost per outcome and 6.25% return rate. Peer creative ad_95 inspires incorporating clear promotional terms for future creative tests."
+  }
+}

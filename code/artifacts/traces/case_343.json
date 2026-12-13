@@ -1,0 +1,148 @@
+{
+  "case_id": "case_343",
+  "campaign_id": "campaign_18",
+  "request": {
+    "case_id": "case_343",
+    "campaign_id": "campaign_18",
+    "question": "Amazon Grocery wants the bigger contribution from its next Atlanta first-order placement. Check the signed per-basket contribution and the per-order offer credit as well as the approved substitution rate. Count one paid and fulfilled first grocery order per eligible customer. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+    "as_of": "2026-07-03",
+    "decision_deadline": "2026-07-07",
+    "budget_usd": 160.0,
+    "objective": "net_value",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": 0.8,
+    "secondary_metric": "substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded amazon.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 2 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_343",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_500"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_500"
+        },
+        "spend_usd": 683.04,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 907.36,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "unit": "%",
+          "value": 8.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_500"
+        },
+        "spend_usd": 683.04,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 1139.2,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "unit": "%",
+          "value": 7.23,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_500",
+        "detail": "Atlanta scope budget and max spend is $160.00."
+      },
+      {
+        "source_id": "ad-limit_755",
+        "detail": "Ad 81 finance terms: contribution is $6.10 per qualifying order before incentive."
+      },
+      {
+        "source_id": "ad-limit_757",
+        "detail": "Ad 82 finance terms: contribution is $9.40 per qualifying order before incentive."
+      },
+      {
+        "source_id": "delivery_1075",
+        "detail": "Ad 81 historical outcomes per dollar = 0.2577."
+      },
+      {
+        "source_id": "delivery_1076",
+        "detail": "Ad 82 historical outcomes per dollar = 0.1874."
+      }
+    ],
+    "rationale": "Projected outcomes for Ad 81: $160 * 0.2577 = 41 qualifying orders. Net value = 41 * ($6.10 - $0.80) = $217.30. Projected outcomes for Ad 82: $160 * 0.1874 = 29 qualifying orders. Net value = 29 * ($9.40 - $0.80) = $249.40. Ad 82 delivers higher net value and is selected for the full $160 allocation."
+  },
+  "csv_row": {
+    "case_id": "case_343",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_500\"},\"allocation_usd\":160.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_500\"},\"spend_usd\":683.04,\"qualifying_outcomes\":176,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":907.36,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"%\",\"value\":8.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_500\"},\"spend_usd\":683.04,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":1139.2,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"%\",\"value\":7.23,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_500\",\"detail\":\"Atlanta scope budget and max spend is $160.00.\"},{\"source_id\":\"ad-limit_755\",\"detail\":\"Ad 81 finance terms: contribution is $6.10 per qualifying order before incentive.\"},{\"source_id\":\"ad-limit_757\",\"detail\":\"Ad 82 finance terms: contribution is $9.40 per qualifying order before incentive.\"},{\"source_id\":\"delivery_1075\",\"detail\":\"Ad 81 historical outcomes per dollar = 0.2577.\"},{\"source_id\":\"delivery_1076\",\"detail\":\"Ad 82 historical outcomes per dollar = 0.1874.\"}]",
+    "rationale": "Projected outcomes for Ad 81: $160 * 0.2577 = 41 qualifying orders. Net value = 41 * ($6.10 - $0.80) = $217.30. Projected outcomes for Ad 82: $160 * 0.1874 = 29 qualifying orders. Net value = 29 * ($9.40 - $0.80) = $249.40. Ad 82 delivers higher net value and is selected for the full $160 allocation."
+  }
+}

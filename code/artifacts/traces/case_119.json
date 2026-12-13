@@ -1,0 +1,162 @@
+{
+  "case_id": "case_119",
+  "campaign_id": "campaign_12",
+  "request": {
+    "case_id": "case_119",
+    "campaign_id": "campaign_12",
+    "question": "The client asks whether to revise the next creative after a disappointing launch for attended qualified demos. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_54 only if the current cohort has a settled count of zero. Count one attended Token Spend Management demo per qualifying company.",
+    "as_of": "2026-01-13",
+    "decision_deadline": "2026-01-17",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "qualified_demo_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 20.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded ramp.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 1 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_119",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_377"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 65.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_377"
+        },
+        "spend_usd": 318.78,
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.63,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "pct",
+          "value": 18.06,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_377"
+        },
+        "spend_usd": 268.44,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "pct",
+          "value": 17.65,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "element": "ad_copy",
+        "proposed_change": "Incorporate specific token spend ownership examples or restructure the hook to drive attended demo conversion.",
+        "reference": "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+        "reason": "Ad 54 delivered zero settled attended qualified demos despite booking 153 initial demos, whereas ad_55 achieved a settled 30 outcomes with an efficient cost of $10.63.",
+        "source_id": "outcome-report_1799"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_377",
+        "detail": "Scope 377 in US Northeast is eligible with no max spend cap."
+      },
+      {
+        "source_id": "scope_378",
+        "detail": "Scope 378 on West Coast is ineligible (eligible == 0)."
+      },
+      {
+        "source_id": "ad-limit_82",
+        "detail": "Ad 55 is capped at max_spend_usd: 65.0."
+      },
+      {
+        "source_id": "outcome-report_1799",
+        "detail": "Ad 54 settled with 0 qualifying attended demos."
+      },
+      {
+        "source_id": "secondary-report_957",
+        "detail": "Ad 55 confirmed no-show rate of 18.06%, meeting the <= 20% limit."
+      }
+    ],
+    "rationale": "In case_119, scope_378 is ineligible. For eligible scope_377, ad_55 is compliant with a confirmed cost per outcome of $10.63 and meets the secondary no-show limit. We allocate the maximum allowed under ad_limit_82 ($65.0). Ad 54 has a settled count of zero attended demos (0 outcomes), so we recommend a creative follow-up test/revision for ad_54 per instructions. The remaining budget of $65.0 is left unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_119",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_377\"},\"allocation_usd\":65.0}]",
+    "unallocated_budget_usd": "65",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_377\"},\"spend_usd\":318.78,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.63,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"unit\":\"pct\",\"value\":18.06,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_377\"},\"spend_usd\":268.44,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"unavailable\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"unit\":\"pct\",\"value\":17.65,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_54\",\"element\":\"ad_copy\",\"proposed_change\":\"Incorporate specific token spend ownership examples or restructure the hook to drive attended demo conversion.\",\"reference\":\"media/ramp/ai-cost-ownership-2699190287187759.jpg\",\"reason\":\"Ad 54 delivered zero settled attended qualified demos despite booking 153 initial demos, whereas ad_55 achieved a settled 30 outcomes with an efficient cost of $10.63.\",\"source_id\":\"outcome-report_1799\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_377\",\"detail\":\"Scope 377 in US Northeast is eligible with no max spend cap.\"},{\"source_id\":\"scope_378\",\"detail\":\"Scope 378 on West Coast is ineligible (eligible == 0).\"},{\"source_id\":\"ad-limit_82\",\"detail\":\"Ad 55 is capped at max_spend_usd: 65.0.\"},{\"source_id\":\"outcome-report_1799\",\"detail\":\"Ad 54 settled with 0 qualifying attended demos.\"},{\"source_id\":\"secondary-report_957\",\"detail\":\"Ad 55 confirmed no-show rate of 18.06%, meeting the <= 20% limit.\"}]",
+    "rationale": "In case_119, scope_378 is ineligible. For eligible scope_377, ad_55 is compliant with a confirmed cost per outcome of $10.63 and meets the secondary no-show limit. We allocate the maximum allowed under ad_limit_82 ($65.0). Ad 54 has a settled count of zero attended demos (0 outcomes), so we recommend a creative follow-up test/revision for ad_54 per instructions. The remaining budget of $65.0 is left unallocated."
+  }
+}

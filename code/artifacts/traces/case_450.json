@@ -1,0 +1,144 @@
+{
+  "case_id": "case_450",
+  "campaign_id": "campaign_27",
+  "request": {
+    "case_id": "case_450",
+    "campaign_id": "campaign_27",
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for retained orders containing a featured Creme Bar? Explain which breakdown matters. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+    "as_of": "2026-05-08",
+    "decision_deadline": "2026-05-12",
+    "budget_usd": 160.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "featured_bar_substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded hersheys.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "3 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "6 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "7 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_450",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_933"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_933"
+        },
+        "spend_usd": 160.0,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.99,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "%",
+          "value": 8.33,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_933"
+        },
+        "spend_usd": 0.0,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 13.09,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "%",
+          "value": 6.94,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_933",
+        "detail": "Eligible Northeast desktop web Facebook feed scope with max spend USD 160.0."
+      },
+      {
+        "source_id": "scope_932",
+        "detail": "Northeast mobile iOS scope with max spend USD 0.0 (ineligible for new spend)."
+      },
+      {
+        "source_id": "delivery_1742",
+        "detail": "ad_128 on scope_933 delivered cost per outcome of $4.99 and substitution rate 8.33%."
+      },
+      {
+        "source_id": "delivery_1741",
+        "detail": "ad_127 on scope_933 delivered cost per outcome of $13.09 and substitution rate 6.94%."
+      }
+    ],
+    "rationale": "Scope scope_932 has max spend USD 0.0 and cannot receive new spend. Scope scope_933 is eligible with a max spend of USD 160.0. Within scope_933, ad_128 achieves a superior cost per outcome ($4.99) compared to ad_127 ($13.09) while meeting the secondary limit. The full USD 160.0 budget is allocated to ad_128 on scope_933."
+  },
+  "csv_row": {
+    "case_id": "case_450",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_933\"},\"allocation_usd\":160.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_933\"},\"spend_usd\":160.0,\"qualifying_outcomes\":105,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.99,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"%\",\"value\":8.33,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_933\"},\"spend_usd\":0.0,\"qualifying_outcomes\":40,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":13.09,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"%\",\"value\":6.94,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_933\",\"detail\":\"Eligible Northeast desktop web Facebook feed scope with max spend USD 160.0.\"},{\"source_id\":\"scope_932\",\"detail\":\"Northeast mobile iOS scope with max spend USD 0.0 (ineligible for new spend).\"},{\"source_id\":\"delivery_1742\",\"detail\":\"ad_128 on scope_933 delivered cost per outcome of $4.99 and substitution rate 8.33%.\"},{\"source_id\":\"delivery_1741\",\"detail\":\"ad_127 on scope_933 delivered cost per outcome of $13.09 and substitution rate 6.94%.\"}]",
+    "rationale": "Scope scope_932 has max spend USD 0.0 and cannot receive new spend. Scope scope_933 is eligible with a max spend of USD 160.0. Within scope_933, ad_128 achieves a superior cost per outcome ($4.99) compared to ad_127 ($13.09) while meeting the secondary limit. The full USD 160.0 budget is allocated to ad_128 on scope_933."
+  }
+}

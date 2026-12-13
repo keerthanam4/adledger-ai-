@@ -1,0 +1,195 @@
+{
+  "case_id": "case_402",
+  "campaign_id": "campaign_15",
+  "request": {
+    "case_id": "case_402",
+    "campaign_id": "campaign_15",
+    "question": "How should we split $145 across the two approved markets for fulfilled featured multipack orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘should retailer availability appear before the festive montage?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count each paid order for the featured multipack once it is fulfilled.",
+    "as_of": "2026-12-16",
+    "decision_deadline": "2026-12-19",
+    "budget_usd": 145.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "stock_related_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded red-bull.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 3 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "5 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_402",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1425"
+        },
+        "allocation_usd": 52.0
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1426"
+        },
+        "allocation_usd": 83.0
+      }
+    ],
+    "unallocated_budget_usd": 10.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1425"
+        },
+        "spend_usd": 1622.61,
+        "qualifying_outcomes": 231,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.02,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "unit": "pct",
+          "value": 5.33,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1426"
+        },
+        "spend_usd": 1622.61,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.54,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "unit": "pct",
+          "value": 4.88,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_70",
+        "scope": {
+          "scope_id": "scope_1425"
+        },
+        "spend_usd": 1622.61,
+        "qualifying_outcomes": 319,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.09,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "unit": "pct",
+          "value": 13.04,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "comparison_id": null,
+        "status": "proposed",
+        "arms": [
+          "ad_67 (control)",
+          "retailer availability first variant"
+        ],
+        "varied": "Position of retailer availability in video structure",
+        "held_fixed": "Audience, budget, platform, and core festive messaging",
+        "decision_rule": "Adopt the variation if stock-related cancellation rate remains <=8.0% and cost per outcome improves.",
+        "estimated_cost_usd": 145.0,
+        "available_for_test_usd": 145.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1425",
+        "detail": "Scope 1425 has ad-limit_574 restricting ad_67 to 52.0 USD."
+      },
+      {
+        "source_id": "scope_1426",
+        "detail": "Scope 1426 has ad-limit_575 restricting ad_68 to 83.0 USD."
+      },
+      {
+        "source_id": "delivery_2430",
+        "detail": "ad_67 achieved confirmed cost_per_outcome of 7.02 USD and cancellation rate 5.33% in Greater London."
+      },
+      {
+        "source_id": "delivery_2431",
+        "detail": "ad_68 achieved confirmed cost_per_outcome of 10.54 USD and cancellation rate 4.88% in West Midlands."
+      }
+    ],
+    "rationale": "In case_402, ad_67 in scope_1425 is funded up to its signed clearance limit of $52.0. ad_68 in scope_1426 is funded up to its signed clearance limit of $83.0. Total allocated spend is $135.0, leaving $10.0 unallocated due to ad limits. A creative comparison is proposed to test retailer availability positioning, though it is awaiting approval and does not affect today's spend."
+  },
+  "csv_row": {
+    "case_id": "case_402",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1425\"},\"allocation_usd\":52.0},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1426\"},\"allocation_usd\":83.0}]",
+    "unallocated_budget_usd": "10",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1425\"},\"spend_usd\":1622.61,\"qualifying_outcomes\":231,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.02,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"unit\":\"pct\",\"value\":5.33,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1426\"},\"spend_usd\":1622.61,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.54,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"unit\":\"pct\",\"value\":4.88,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_70\",\"scope\":{\"scope_id\":\"scope_1425\"},\"spend_usd\":1622.61,\"qualifying_outcomes\":319,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.09,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"unit\":\"pct\",\"value\":13.04,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"comparison_id\":null,\"status\":\"proposed\",\"arms\":[\"ad_67 (control)\",\"retailer availability first variant\"],\"varied\":\"Position of retailer availability in video structure\",\"held_fixed\":\"Audience, budget, platform, and core festive messaging\",\"decision_rule\":\"Adopt the variation if stock-related cancellation rate remains <=8.0% and cost per outcome improves.\",\"estimated_cost_usd\":145.0,\"available_for_test_usd\":145.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1425\",\"detail\":\"Scope 1425 has ad-limit_574 restricting ad_67 to 52.0 USD.\"},{\"source_id\":\"scope_1426\",\"detail\":\"Scope 1426 has ad-limit_575 restricting ad_68 to 83.0 USD.\"},{\"source_id\":\"delivery_2430\",\"detail\":\"ad_67 achieved confirmed cost_per_outcome of 7.02 USD and cancellation rate 5.33% in Greater London.\"},{\"source_id\":\"delivery_2431\",\"detail\":\"ad_68 achieved confirmed cost_per_outcome of 10.54 USD and cancellation rate 4.88% in West Midlands.\"}]",
+    "rationale": "In case_402, ad_67 in scope_1425 is funded up to its signed clearance limit of $52.0. ad_68 in scope_1426 is funded up to its signed clearance limit of $83.0. Total allocated spend is $135.0, leaving $10.0 unallocated due to ad limits. A creative comparison is proposed to test retailer availability positioning, though it is awaiting approval and does not affect today's spend."
+  }
+}

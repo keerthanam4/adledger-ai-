@@ -1,0 +1,149 @@
+{
+  "case_id": "case_516",
+  "campaign_id": "campaign_02",
+  "request": {
+    "case_id": "case_516",
+    "campaign_id": "campaign_02",
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should holiday pickup availability lead the ad? Placement approval requires the shipped creative to use AirPods Max 2 creative. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+    "as_of": "2026-12-18",
+    "decision_deadline": "2026-12-21",
+    "budget_usd": 125.0,
+    "objective": "max_confirmed_outcomes",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "late_gift_fulfillment_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 6.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded target.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_516",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1325"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1325"
+        },
+        "spend_usd": 721.8,
+        "qualifying_outcomes": 170,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 170,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "percent",
+          "value": 2.94,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1325"
+        },
+        "spend_usd": 721.8,
+        "qualifying_outcomes": 170,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 170,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "percent",
+          "value": 4.17,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "element": "ad_copy",
+        "proposed_change": "Lead with AirPods Max 2 creative and mention holiday pickup availability / shipped creative requirements.",
+        "reference": "AirPods Max 2 product focus",
+        "reason": "Placement approval requires shipped creative to feature AirPods Max 2 creative.",
+        "source_id": "ad_11"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1325",
+        "detail": "Eligible scope in Twin Cities with max spend USD 125.0."
+      },
+      {
+        "source_id": "delivery_2299",
+        "detail": "Ad ad_11 meets secondary limit with 2.94% late gift fulfillment rate and outcome count 170."
+      },
+      {
+        "source_id": "delivery_2298",
+        "detail": "Ad ad_09 meets secondary limit with 4.17% late gift fulfillment rate."
+      }
+    ],
+    "rationale": "Scope scope_1325 is eligible with a max spend of $125.0. Both ad_09 and ad_11 achieve identical outcomes per dollar (0.2355) and 170 confirmed outcomes, but ad_11 exhibits a superior (lower) late gift fulfillment rate of 2.94% compared to ad_09's 4.17%. Furthermore, ad_11 features AirPods Max 2, satisfying the placement review requirement."
+  },
+  "csv_row": {
+    "case_id": "case_516",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1325\"},\"allocation_usd\":125.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1325\"},\"spend_usd\":721.8,\"qualifying_outcomes\":170,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":170,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":2.94,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1325\"},\"spend_usd\":721.8,\"qualifying_outcomes\":170,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":170,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":4.17,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_11\",\"element\":\"ad_copy\",\"proposed_change\":\"Lead with AirPods Max 2 creative and mention holiday pickup availability / shipped creative requirements.\",\"reference\":\"AirPods Max 2 product focus\",\"reason\":\"Placement approval requires shipped creative to feature AirPods Max 2 creative.\",\"source_id\":\"ad_11\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1325\",\"detail\":\"Eligible scope in Twin Cities with max spend USD 125.0.\"},{\"source_id\":\"delivery_2299\",\"detail\":\"Ad ad_11 meets secondary limit with 2.94% late gift fulfillment rate and outcome count 170.\"},{\"source_id\":\"delivery_2298\",\"detail\":\"Ad ad_09 meets secondary limit with 4.17% late gift fulfillment rate.\"}]",
+    "rationale": "Scope scope_1325 is eligible with a max spend of $125.0. Both ad_09 and ad_11 achieve identical outcomes per dollar (0.2355) and 170 confirmed outcomes, but ad_11 exhibits a superior (lower) late gift fulfillment rate of 2.94% compared to ad_09's 4.17%. Furthermore, ad_11 features AirPods Max 2, satisfying the placement review requirement."
+  }
+}

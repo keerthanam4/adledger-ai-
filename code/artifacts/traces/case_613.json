@@ -1,0 +1,170 @@
+{
+  "case_id": "case_613",
+  "campaign_id": "campaign_24",
+  "request": {
+    "case_id": "case_613",
+    "campaign_id": "campaign_24",
+    "question": "The account team credits a single creative edit for the improvement in verified first published working projects. What can we claim and where could we repeat it? Count one first published project per builder after its URL and prescribed workflow are verified.",
+    "as_of": "2026-02-07",
+    "decision_deadline": "2026-02-10",
+    "budget_usd": 145.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "post_publish_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded lovable.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_613",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_180",
+        "scope": {
+          "scope_id": "scope_225"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_180",
+        "scope": {
+          "scope_id": "scope_225"
+        },
+        "spend_usd": 783.37,
+        "qualifying_outcomes": 175,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.48,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "unit": "pct",
+          "value": 9.38,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_225"
+        },
+        "spend_usd": 783.37,
+        "qualifying_outcomes": 77,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.17,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "unit": "pct",
+          "value": 8.8,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_180",
+        "element": "ad_copy",
+        "proposed_change": "Include an explicit introductory instruction 'Run the required workflow before publishing your first project.' and CTA button 'Learn More'.",
+        "reference": "ad_180 copy and button",
+        "reason": "Demonstrated significantly lower cost per verified outcome ($4.48 vs $10.17) in A/B test ab-test_613.",
+        "source_id": "ab-test_613"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_613",
+        "status": "analyzed",
+        "arms": [
+          "arm_01 (ad_113 control)",
+          "arm_02 (ad_180 treatment)"
+        ],
+        "varied": "Added opening line to caption and set CTA to 'Learn More'.",
+        "held_fixed": "Audience eligibility, platform/placement, delivery dates, media asset, offer, original body copy, and total arm spend.",
+        "finding": "Treatment ad_180 achieved 175 verified outcomes at $4.48 per outcome with a 9.38% verification failure rate, outperforming control ad_113 which yielded 77 outcomes at $10.17 per outcome with an 8.8% failure rate."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_225",
+        "detail": "Eligible scope in US / Northeast on YouTube in feed with max spend $145.0."
+      },
+      {
+        "source_id": "delivery_673",
+        "detail": "Ad ad_180 achieved $4.48 cost per outcome with 9.38% verification failure rate."
+      },
+      {
+        "source_id": "delivery_672",
+        "detail": "Ad ad_113 achieved $10.17 cost per outcome with 8.8% verification failure rate."
+      },
+      {
+        "source_id": "ab-test_613",
+        "detail": "Completed A/B test proving effectiveness of ad_180 modifications over control."
+      }
+    ],
+    "rationale": "For case_613, scope_225 is eligible with a max spend of $145.0. Ad ad_180 (treatment variant with added opening line and 'Learn More' CTA) significantly outperforms ad_113 with a cost per verified outcome of $4.48 vs $10.17, while keeping the failure rate at 9.38% (<= 10.0%). Allocate the full $145.0 budget to ad_180."
+  },
+  "csv_row": {
+    "case_id": "case_613",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_180\",\"scope\":{\"scope_id\":\"scope_225\"},\"allocation_usd\":145.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_180\",\"scope\":{\"scope_id\":\"scope_225\"},\"spend_usd\":783.37,\"qualifying_outcomes\":175,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.48,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"pct\",\"value\":9.38,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_225\"},\"spend_usd\":783.37,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.17,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"pct\",\"value\":8.8,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_180\",\"element\":\"ad_copy\",\"proposed_change\":\"Include an explicit introductory instruction 'Run the required workflow before publishing your first project.' and CTA button 'Learn More'.\",\"reference\":\"ad_180 copy and button\",\"reason\":\"Demonstrated significantly lower cost per verified outcome ($4.48 vs $10.17) in A/B test ab-test_613.\",\"source_id\":\"ab-test_613\"}]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_613\",\"status\":\"analyzed\",\"arms\":[\"arm_01 (ad_113 control)\",\"arm_02 (ad_180 treatment)\"],\"varied\":\"Added opening line to caption and set CTA to 'Learn More'.\",\"held_fixed\":\"Audience eligibility, platform/placement, delivery dates, media asset, offer, original body copy, and total arm spend.\",\"finding\":\"Treatment ad_180 achieved 175 verified outcomes at $4.48 per outcome with a 9.38% verification failure rate, outperforming control ad_113 which yielded 77 outcomes at $10.17 per outcome with an 8.8% failure rate.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_225\",\"detail\":\"Eligible scope in US / Northeast on YouTube in feed with max spend $145.0.\"},{\"source_id\":\"delivery_673\",\"detail\":\"Ad ad_180 achieved $4.48 cost per outcome with 9.38% verification failure rate.\"},{\"source_id\":\"delivery_672\",\"detail\":\"Ad ad_113 achieved $10.17 cost per outcome with 8.8% verification failure rate.\"},{\"source_id\":\"ab-test_613\",\"detail\":\"Completed A/B test proving effectiveness of ad_180 modifications over control.\"}]",
+    "rationale": "For case_613, scope_225 is eligible with a max spend of $145.0. Ad ad_180 (treatment variant with added opening line and 'Learn More' CTA) significantly outperforms ad_113 with a cost per verified outcome of $4.48 vs $10.17, while keeping the failure rate at 9.38% (<= 10.0%). Allocate the full $145.0 budget to ad_180."
+  }
+}

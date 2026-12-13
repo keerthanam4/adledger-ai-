@@ -1,0 +1,117 @@
+{
+  "case_id": "case_510",
+  "campaign_id": "campaign_28",
+  "request": {
+    "case_id": "case_510",
+    "campaign_id": "campaign_28",
+    "question": "Which creative earns the next $120 when the client is optimizing for verified first sandbox campaigns published and caps the first sandbox publish failure rate at 10%? Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+    "as_of": "2026-08-29",
+    "decision_deadline": "2026-09-01",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_sandbox_publish_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded linkedin.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "5 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_510",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_590"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_590"
+        },
+        "spend_usd": 272.1,
+        "qualifying_outcomes": 45,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.05,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "unit": "pct",
+          "value": 8.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_590",
+        "detail": "Eligible scope in Texas with max spend $120."
+      },
+      {
+        "source_id": "delivery_1213",
+        "detail": "Ad ad_132 meets primary and secondary criteria with cost per outcome of $6.05 and failure rate of 8.0%."
+      },
+      {
+        "source_id": "secondary-report_1282",
+        "detail": "Confirmed secondary metric report for ad_132."
+      }
+    ],
+    "rationale": "Scope 590 in Texas is eligible with a max spend of $120. Ad ad_131 fails the secondary failure rate limit (11.0% > 10.0%), whereas ad_132 is compliant and meets the failure rate limit at 8.0% with a confirmed cost per outcome of $6.05. Therefore, the full $120 budget is allocated to ad_132."
+  },
+  "csv_row": {
+    "case_id": "case_510",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_590\"},\"allocation_usd\":120.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_590\"},\"spend_usd\":272.1,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.05,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"unit\":\"pct\",\"value\":8.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_590\",\"detail\":\"Eligible scope in Texas with max spend $120.\"},{\"source_id\":\"delivery_1213\",\"detail\":\"Ad ad_132 meets primary and secondary criteria with cost per outcome of $6.05 and failure rate of 8.0%.\"},{\"source_id\":\"secondary-report_1282\",\"detail\":\"Confirmed secondary metric report for ad_132.\"}]",
+    "rationale": "Scope 590 in Texas is eligible with a max spend of $120. Ad ad_131 fails the secondary failure rate limit (11.0% > 10.0%), whereas ad_132 is compliant and meets the failure rate limit at 8.0% with a confirmed cost per outcome of $6.05. Therefore, the full $120 budget is allocated to ad_132."
+  }
+}

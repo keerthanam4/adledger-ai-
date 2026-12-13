@@ -1,0 +1,172 @@
+{
+  "case_id": "case_392",
+  "campaign_id": "campaign_05",
+  "request": {
+    "case_id": "case_392",
+    "campaign_id": "campaign_05",
+    "question": "The client has $140 left. How many dollars can go into next week’s budget to support unique intended PDF downloads, and how would you test the second variant later? The shared cap covers ad_24 and ad_25 together. The shared cap published and effective on 2026-02-11 was $148. The shared cap published and effective on 2026-02-17 is $125. The draft creative question is ‘could finance-specific examples make the right guide easier to recognize?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+    "as_of": "2026-02-18",
+    "decision_deadline": "2026-02-21",
+    "budget_usd": 140.0,
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "failed_guide_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded postman.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 3 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_392",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_1421"
+        },
+        "allocation_usd": 80.0
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_1422"
+        },
+        "allocation_usd": 60.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_1421"
+        },
+        "spend_usd": 797.3,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.69,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "pct",
+          "value": 4.6,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_1422"
+        },
+        "spend_usd": 797.3,
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.14,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "pct",
+          "value": 5.68,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "comparison_id": null,
+        "status": "proposed",
+        "arms": [
+          "ad_24",
+          "ad_25"
+        ],
+        "varied": "guide edition / copy angle (general vs finance-specific)",
+        "held_fixed": "platform, channel, device, audience",
+        "decision_rule": "Compare unique confirmed intended guide downloads and failed delivery rates to determine if finance-specific messaging improves recognition without exceeding the 8% failure limit.",
+        "estimated_cost_usd": 140.0,
+        "available_for_test_usd": 140.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_566",
+        "detail": "ad_24 max spend usd is 80.0 as of 2026-02-17."
+      },
+      {
+        "source_id": "ad-limit_567",
+        "detail": "ad_25 max spend usd is 60.0 as of 2026-02-17."
+      },
+      {
+        "source_id": "scope_1421",
+        "detail": "Scope 1421 eligible with max spend USD 115.0."
+      },
+      {
+        "source_id": "scope_1422",
+        "detail": "Scope 1422 eligible with max spend USD 140.0."
+      }
+    ],
+    "rationale": "Ad_24 is allocated its max allowed spend of USD 80.0 (per ad limit ad-limit_566), and ad_25 is allocated its max allowed spend of USD 60.0 (per ad limit ad-limit_567). Total allocation equals the USD 140.0 budget. A proposed comparison is included to test finance-specific examples."
+  },
+  "csv_row": {
+    "case_id": "case_392",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_1421\"},\"allocation_usd\":80.0},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_1422\"},\"allocation_usd\":60.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_1421\"},\"spend_usd\":797.3,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.69,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"pct\",\"value\":4.6,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_1422\"},\"spend_usd\":797.3,\"qualifying_outcomes\":98,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.14,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"pct\",\"value\":5.68,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"comparison_id\":null,\"status\":\"proposed\",\"arms\":[\"ad_24\",\"ad_25\"],\"varied\":\"guide edition / copy angle (general vs finance-specific)\",\"held_fixed\":\"platform, channel, device, audience\",\"decision_rule\":\"Compare unique confirmed intended guide downloads and failed delivery rates to determine if finance-specific messaging improves recognition without exceeding the 8% failure limit.\",\"estimated_cost_usd\":140.0,\"available_for_test_usd\":140.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_566\",\"detail\":\"ad_24 max spend usd is 80.0 as of 2026-02-17.\"},{\"source_id\":\"ad-limit_567\",\"detail\":\"ad_25 max spend usd is 60.0 as of 2026-02-17.\"},{\"source_id\":\"scope_1421\",\"detail\":\"Scope 1421 eligible with max spend USD 115.0.\"},{\"source_id\":\"scope_1422\",\"detail\":\"Scope 1422 eligible with max spend USD 140.0.\"}]",
+    "rationale": "Ad_24 is allocated its max allowed spend of USD 80.0 (per ad limit ad-limit_566), and ad_25 is allocated its max allowed spend of USD 60.0 (per ad limit ad-limit_567). Total allocation equals the USD 140.0 budget. A proposed comparison is included to test finance-specific examples."
+  }
+}

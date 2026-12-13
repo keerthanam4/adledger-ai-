@@ -1,0 +1,166 @@
+{
+  "case_id": "case_486",
+  "campaign_id": "campaign_14",
+  "request": {
+    "case_id": "case_486",
+    "campaign_id": "campaign_14",
+    "question": "The account team credits a single creative edit for the improvement in eligible attributed first app opens. What can we claim and where could we repeat it? Count one eligible first app open following a new install attributed to the ad.",
+    "as_of": "2026-09-18",
+    "decision_deadline": "2026-09-20",
+    "budget_usd": 140.0,
+    "objective": "cost_per_outcome",
+    "success_event": "eligible_attributed_first_app_open",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "install_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 5.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded draftkings.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_486",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_165",
+        "scope": {
+          "scope_id": "scope_183"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_183"
+        },
+        "spend_usd": 614.18,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.75,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "pct",
+          "value": 3.66,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_165",
+        "scope": {
+          "scope_id": "scope_183"
+        },
+        "spend_usd": 614.18,
+        "qualifying_outcomes": 189,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.25,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "pct",
+          "value": 4.35,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_165",
+        "element": "Ad copy and CTA",
+        "proposed_change": "Use the opening line 'Eligible adults can open the fantasy app to see the Battle Royale format.' and update CTA to 'Learn More'.",
+        "reference": "Comparison ab-test_486 between control ad_63 and treatment ad_165",
+        "reason": "Treatment ad_165 achieved significantly lower cost per outcome ($3.25 vs $6.75) and higher outcomes per dollar while maintaining compliance under the secondary limit.",
+        "source_id": "ab-test_486"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_486",
+        "status": "analyzed",
+        "arms": [
+          "arm_01 (control ad_63)",
+          "arm_02 (treatment ad_165)"
+        ],
+        "varied": "Added opening line to ad copy and changed CTA from 'Install Now' to 'Learn More'.",
+        "held_fixed": "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend.",
+        "finding": "Treatment ad_165 significantly outperformed control ad_63, yielding 189 qualifying outcomes vs 91, reducing cost per outcome from $6.75 to $3.25, and meeting the secondary rejection rate limit (4.35% <= 5.0%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_486",
+        "detail": "A/B test comparing ad_63 (control) and ad_165 (treatment) in scope_183."
+      },
+      {
+        "source_id": "delivery_609",
+        "detail": "Ad_165 achieved 189 qualifying outcomes at $3.25 cost per outcome in scope_183."
+      },
+      {
+        "source_id": "scope_183",
+        "detail": "Scope 183 is eligible with max spend 140.0 USD."
+      }
+    ],
+    "rationale": "Scope 183 is eligible and compliant. Treatment ad_165 demonstrates superior performance over control ad_63, delivering 189 outcomes at a cost per outcome of $3.25 vs $6.75 while respecting the secondary rejection rate limit. We allocate the full $140.0 budget to ad_165 in scope_183."
+  },
+  "csv_row": {
+    "case_id": "case_486",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_165\",\"scope\":{\"scope_id\":\"scope_183\"},\"allocation_usd\":140.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_183\"},\"spend_usd\":614.18,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.75,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"pct\",\"value\":3.66,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_165\",\"scope\":{\"scope_id\":\"scope_183\"},\"spend_usd\":614.18,\"qualifying_outcomes\":189,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.25,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"pct\",\"value\":4.35,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_165\",\"element\":\"Ad copy and CTA\",\"proposed_change\":\"Use the opening line 'Eligible adults can open the fantasy app to see the Battle Royale format.' and update CTA to 'Learn More'.\",\"reference\":\"Comparison ab-test_486 between control ad_63 and treatment ad_165\",\"reason\":\"Treatment ad_165 achieved significantly lower cost per outcome ($3.25 vs $6.75) and higher outcomes per dollar while maintaining compliance under the secondary limit.\",\"source_id\":\"ab-test_486\"}]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_486\",\"status\":\"analyzed\",\"arms\":[\"arm_01 (control ad_63)\",\"arm_02 (treatment ad_165)\"],\"varied\":\"Added opening line to ad copy and changed CTA from 'Install Now' to 'Learn More'.\",\"held_fixed\":\"Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend.\",\"finding\":\"Treatment ad_165 significantly outperformed control ad_63, yielding 189 qualifying outcomes vs 91, reducing cost per outcome from $6.75 to $3.25, and meeting the secondary rejection rate limit (4.35% <= 5.0%).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_486\",\"detail\":\"A/B test comparing ad_63 (control) and ad_165 (treatment) in scope_183.\"},{\"source_id\":\"delivery_609\",\"detail\":\"Ad_165 achieved 189 qualifying outcomes at $3.25 cost per outcome in scope_183.\"},{\"source_id\":\"scope_183\",\"detail\":\"Scope 183 is eligible with max spend 140.0 USD.\"}]",
+    "rationale": "Scope 183 is eligible and compliant. Treatment ad_165 demonstrates superior performance over control ad_63, delivering 189 outcomes at a cost per outcome of $3.25 vs $6.75 while respecting the secondary rejection rate limit. We allocate the full $140.0 budget to ad_165 in scope_183."
+  }
+}

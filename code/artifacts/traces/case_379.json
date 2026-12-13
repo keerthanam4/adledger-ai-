@@ -1,0 +1,181 @@
+{
+  "case_id": "case_379",
+  "campaign_id": "campaign_29",
+  "request": {
+    "case_id": "case_379",
+    "campaign_id": "campaign_29",
+    "question": "The Northeast Cursor account is choosing which starter exercise promo can be booked. Check the portion viewers saw and the current production clearance. Interpret the existing experiment and propose one change the client could actually test. Count one first submitted review of the assigned agent change after it passes the starter tests. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-10-08",
+    "decision_deadline": "2026-10-11",
+    "budget_usd": 125.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_exercise_test_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 12.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded cursor.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 4 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 6 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_379",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_207",
+        "scope": {
+          "scope_id": "scope_1268"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_207",
+        "scope": {
+          "scope_id": "scope_1268"
+        },
+        "spend_usd": 473.16,
+        "qualifying_outcomes": 42,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 11.27,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "pct",
+          "value": 8.7,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_206",
+        "scope": {
+          "scope_id": "scope_1268"
+        },
+        "spend_usd": 473.16,
+        "qualifying_outcomes": 31,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 15.26,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "pct",
+          "value": 8.96,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_207",
+        "element": "opening_hook",
+        "proposed_change": "Maintain the green-sweater discussion shot with the laptop out of frame as required by signed trafficking clearance.",
+        "reference": "media/cursor/demo-first-review-1533986461599660.mp4 (00:00-00:03)",
+        "reason": "Meets all operational handoff requirements and secondary failure rate limits while achieving superior cost per outcome.",
+        "source_id": "scope_1268"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_379",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": "Ad variant presentation (ad_206 vs ad_207) and CTA differences",
+        "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort.",
+        "finding": "ad_207 achieved a lower cost per outcome of $11.27 with an 8.7% failure rate compared to ad_206's $15.26 and 8.96% failure rate."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Rollout control (ad_207 original caption)",
+          "Rollout variant (tested copy tweak)"
+        ],
+        "varied": "Introductory copy framing on ad_207",
+        "held_fixed": "Placement, audience, media asset, and CTA",
+        "decision_rule": "Deploy rollout-ready creative if cost per outcome remains below baseline and failure rate stays under 12%.",
+        "estimated_cost_usd": 60.0,
+        "available_for_test_usd": 330.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1268",
+        "detail": "Eligible scope in Northeast with max spend USD 125.0."
+      },
+      {
+        "source_id": "delivery_2220",
+        "detail": "ad_207 performance ledger showing $11.27 cost per outcome and 8.7% failure rate."
+      },
+      {
+        "source_id": "ab-test_379",
+        "detail": "Completed A/B test analysis for case_379 arms."
+      }
+    ],
+    "rationale": "For case_379, ad_207 meets all secondary metric limits (8.7% <= 12%) and delivers the lowest cost per outcome ($11.27) in scope_1268. We allocate the full $125.0 budget to ad_207."
+  },
+  "csv_row": {
+    "case_id": "case_379",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_207\",\"scope\":{\"scope_id\":\"scope_1268\"},\"allocation_usd\":125.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_207\",\"scope\":{\"scope_id\":\"scope_1268\"},\"spend_usd\":473.16,\"qualifying_outcomes\":42,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":11.27,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"unit\":\"pct\",\"value\":8.7,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_206\",\"scope\":{\"scope_id\":\"scope_1268\"},\"spend_usd\":473.16,\"qualifying_outcomes\":31,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":15.26,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"unit\":\"pct\",\"value\":8.96,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_207\",\"element\":\"opening_hook\",\"proposed_change\":\"Maintain the green-sweater discussion shot with the laptop out of frame as required by signed trafficking clearance.\",\"reference\":\"media/cursor/demo-first-review-1533986461599660.mp4 (00:00-00:03)\",\"reason\":\"Meets all operational handoff requirements and secondary failure rate limits while achieving superior cost per outcome.\",\"source_id\":\"scope_1268\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_379\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":\"Ad variant presentation (ad_206 vs ad_207) and CTA differences\",\"held_fixed\":\"Same eligible randomized audience, placement, delivery dates and qualifying cohort.\",\"finding\":\"ad_207 achieved a lower cost per outcome of $11.27 with an 8.7% failure rate compared to ad_206's $15.26 and 8.96% failure rate.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Rollout control (ad_207 original caption)\",\"Rollout variant (tested copy tweak)\"],\"varied\":\"Introductory copy framing on ad_207\",\"held_fixed\":\"Placement, audience, media asset, and CTA\",\"decision_rule\":\"Deploy rollout-ready creative if cost per outcome remains below baseline and failure rate stays under 12%.\",\"estimated_cost_usd\":60.0,\"available_for_test_usd\":330.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1268\",\"detail\":\"Eligible scope in Northeast with max spend USD 125.0.\"},{\"source_id\":\"delivery_2220\",\"detail\":\"ad_207 performance ledger showing $11.27 cost per outcome and 8.7% failure rate.\"},{\"source_id\":\"ab-test_379\",\"detail\":\"Completed A/B test analysis for case_379 arms.\"}]",
+    "rationale": "For case_379, ad_207 meets all secondary metric limits (8.7% <= 12%) and delivers the lowest cost per outcome ($11.27) in scope_1268. We allocate the full $125.0 budget to ad_207."
+  }
+}

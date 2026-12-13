@@ -1,0 +1,170 @@
+{
+  "case_id": "case_219",
+  "campaign_id": "campaign_03",
+  "request": {
+    "case_id": "case_219",
+    "campaign_id": "campaign_03",
+    "question": "Seattle needs one version of the Starbucks pickup ad for the next booking. Review the two delivery blocks behind the reported caption lift. Can we credit the new opening and promote it, or does the next test need a different assignment? Count the first paid app order from an attributed new install only when a participating store fulfills it.",
+    "as_of": "2026-06-05",
+    "decision_deadline": "2026-06-07",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded starbucks.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "3 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "4 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "3 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_219",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_137"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_137"
+        },
+        "spend_usd": 130.0,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.46,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "pct",
+          "value": 8.73,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_146",
+        "scope": {
+          "scope_id": "scope_137"
+        },
+        "spend_usd": 0.0,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 11.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "pct",
+          "value": 8.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "Opening hook / caption",
+        "proposed_change": "Retain original first sentence and proven high-intent audience roster without applying unverified caption lifts that dilute performance.",
+        "reference": "00:00–00:02",
+        "reason": "Delivery block for ad_13 (delivery_539) achieved a better cost per outcome (8.46 USD) than the variant with the prepended caption line ad_146 (delivery_540 at 11.00 USD).",
+        "source_id": "delivery_539"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_219",
+        "status": "analyzed",
+        "arms": [
+          "arm_01 (ad_13 control)",
+          "arm_02 (ad_146 treatment with prepended caption)"
+        ],
+        "varied": "Caption prepended with 'Choose a pickup time in the Starbucks app before you leave.'",
+        "held_fixed": "Design controls, observed settings, offer, CTA, same media and original body copy, same market, channel and delivery dates.",
+        "finding": "Control ad_13 achieved 104 qualifying outcomes at 8.46 USD cost per outcome (uninstall rate 8.73%), outperforming treatment ad_146 which achieved 48 outcomes at 11.00 USD (uninstall rate 8.0%). The control is more efficient."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_137",
+        "detail": "Eligible scope scope_137 in US / Seattle with max spend 130.0 USD."
+      },
+      {
+        "source_id": "delivery_539",
+        "detail": "Ad ad_13 delivered in scope_137 with cost per outcome of 8.46 USD."
+      },
+      {
+        "source_id": "delivery_540",
+        "detail": "Ad ad_146 delivered in scope_137 with cost per outcome of 11.00 USD."
+      },
+      {
+        "source_id": "ab-test_219",
+        "detail": "A/B test comparing ad_13 (control) and ad_146 (treatment)."
+      }
+    ],
+    "rationale": "Scope scope_137 permits up to 130.0 USD. Comparing the two delivery blocks, ad_13 (control) achieved superior efficiency with a cost per outcome of 8.46 USD compared to ad_146 at 11.00 USD. Therefore, allocate the full 130.0 USD budget to ad_13."
+  },
+  "csv_row": {
+    "case_id": "case_219",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_137\"},\"allocation_usd\":130.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_137\"},\"spend_usd\":130.0,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.46,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"pct\",\"value\":8.73,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_146\",\"scope\":{\"scope_id\":\"scope_137\"},\"spend_usd\":0.0,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":11.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"pct\",\"value\":8.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_13\",\"element\":\"Opening hook / caption\",\"proposed_change\":\"Retain original first sentence and proven high-intent audience roster without applying unverified caption lifts that dilute performance.\",\"reference\":\"00:00–00:02\",\"reason\":\"Delivery block for ad_13 (delivery_539) achieved a better cost per outcome (8.46 USD) than the variant with the prepended caption line ad_146 (delivery_540 at 11.00 USD).\",\"source_id\":\"delivery_539\"}]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_219\",\"status\":\"analyzed\",\"arms\":[\"arm_01 (ad_13 control)\",\"arm_02 (ad_146 treatment with prepended caption)\"],\"varied\":\"Caption prepended with 'Choose a pickup time in the Starbucks app before you leave.'\",\"held_fixed\":\"Design controls, observed settings, offer, CTA, same media and original body copy, same market, channel and delivery dates.\",\"finding\":\"Control ad_13 achieved 104 qualifying outcomes at 8.46 USD cost per outcome (uninstall rate 8.73%), outperforming treatment ad_146 which achieved 48 outcomes at 11.00 USD (uninstall rate 8.0%). The control is more efficient.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_137\",\"detail\":\"Eligible scope scope_137 in US / Seattle with max spend 130.0 USD.\"},{\"source_id\":\"delivery_539\",\"detail\":\"Ad ad_13 delivered in scope_137 with cost per outcome of 8.46 USD.\"},{\"source_id\":\"delivery_540\",\"detail\":\"Ad ad_146 delivered in scope_137 with cost per outcome of 11.00 USD.\"},{\"source_id\":\"ab-test_219\",\"detail\":\"A/B test comparing ad_13 (control) and ad_146 (treatment).\"}]",
+    "rationale": "Scope scope_137 permits up to 130.0 USD. Comparing the two delivery blocks, ad_13 (control) achieved superior efficiency with a cost per outcome of 8.46 USD compared to ad_146 at 11.00 USD. Therefore, allocate the full 130.0 USD budget to ad_13."
+  }
+}

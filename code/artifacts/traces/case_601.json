@@ -1,0 +1,154 @@
+{
+  "case_id": "case_601",
+  "campaign_id": "campaign_03",
+  "request": {
+    "case_id": "case_601",
+    "campaign_id": "campaign_03",
+    "question": "Can we use Dunkin’ to set an engagement target for the next creative test? Which client spend still makes sense for first fulfilled orders? Use delivery_2348 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+    "as_of": "2026-06-06",
+    "decision_deadline": "2026-06-08",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded starbucks.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": true
+      },
+      "summary": "9 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_601",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1361"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1361"
+        },
+        "spend_usd": 732.72,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.58,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percent",
+          "value": 6.52,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1361"
+        },
+        "spend_usd": 732.72,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.72,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percent",
+          "value": 7.69,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "ad_copy",
+        "proposed_change": "Incorporate a clear value or meal deal bundle proposition similar to the peer approach to strengthen engagement.",
+        "reference": "Image detail showing Dunkin's $6 breakfast meal deal display in ad_17",
+        "reason": "Peer ad_17 achieved strong engagement (1554 interactions under delivery_2348), showing that explicitly featuring a bundle or deal drives robust top-of-funnel interest.",
+        "source_id": "ad_17"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1361",
+        "detail": "Seattle scope is eligible with max spend USD 130.0."
+      },
+      {
+        "source_id": "delivery_2345",
+        "detail": "ad_13 achieved cost per first fulfilled order of USD 4.58 with 6.52% uninstall rate in Seattle."
+      },
+      {
+        "source_id": "delivery_2348",
+        "detail": "Reference extract for peer ad_17 showing 1134 clicks and 1554 interactions."
+      }
+    ],
+    "rationale": "Scope scope_1361 in Seattle is eligible and compliant. Between the active campaign ads, ad_13 provides the superior cost per first fulfilled attributed app order (USD 4.58 vs USD 5.72 for ad_12) while easily satisfying the secondary uninstall rate limit (6.52% <= 10.0%). We allocate the full available USD 130.0 budget to ad_13. Peer creative ad_17 inspires incorporating a meal or bundle callout to further lift engagement."
+  },
+  "csv_row": {
+    "case_id": "case_601",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1361\"},\"allocation_usd\":130.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1361\"},\"spend_usd\":732.72,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.58,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":6.52,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_1361\"},\"spend_usd\":732.72,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.72,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":7.69,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_13\",\"element\":\"ad_copy\",\"proposed_change\":\"Incorporate a clear value or meal deal bundle proposition similar to the peer approach to strengthen engagement.\",\"reference\":\"Image detail showing Dunkin's $6 breakfast meal deal display in ad_17\",\"reason\":\"Peer ad_17 achieved strong engagement (1554 interactions under delivery_2348), showing that explicitly featuring a bundle or deal drives robust top-of-funnel interest.\",\"source_id\":\"ad_17\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1361\",\"detail\":\"Seattle scope is eligible with max spend USD 130.0.\"},{\"source_id\":\"delivery_2345\",\"detail\":\"ad_13 achieved cost per first fulfilled order of USD 4.58 with 6.52% uninstall rate in Seattle.\"},{\"source_id\":\"delivery_2348\",\"detail\":\"Reference extract for peer ad_17 showing 1134 clicks and 1554 interactions.\"}]",
+    "rationale": "Scope scope_1361 in Seattle is eligible and compliant. Between the active campaign ads, ad_13 provides the superior cost per first fulfilled attributed app order (USD 4.58 vs USD 5.72 for ad_12) while easily satisfying the secondary uninstall rate limit (6.52% <= 10.0%). We allocate the full available USD 130.0 budget to ad_13. Peer creative ad_17 inspires incorporating a meal or bundle callout to further lift engagement."
+  }
+}

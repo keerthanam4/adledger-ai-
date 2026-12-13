@@ -1,0 +1,172 @@
+{
+  "case_id": "case_153",
+  "campaign_id": "campaign_12",
+  "request": {
+    "case_id": "case_153",
+    "campaign_id": "campaign_12",
+    "question": "Ramp wants more qualified demo attendees from finance teams. Design a comparison that tests whether a concrete cost-ownership example makes the offer clearer. Use the mature evidence to fund the approved rollout placements in Northeast and West Coast up to their applicable caps. Assess a separate test slot in Northeast using the balance after those rollout allocations. A useful comparison requires at least $24 of media per arm plus a one-time $12 setup fee. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count one attended Token Spend Management demo per qualifying company.",
+    "as_of": "2026-01-13",
+    "decision_deadline": "2026-01-17",
+    "budget_usd": 196.0,
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "qualified_demo_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 20.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded ramp.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 2 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_153",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_309"
+        },
+        "allocation_usd": 80.0
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_310"
+        },
+        "allocation_usd": 73.0
+      }
+    ],
+    "unallocated_budget_usd": 43.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_309"
+        },
+        "spend_usd": 102.0,
+        "qualifying_outcomes": 25,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.08,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "pct",
+          "value": 17.31,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_310"
+        },
+        "spend_usd": 102.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.1,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "pct",
+          "value": 18.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "comparison_id": null,
+        "status": "proposed",
+        "arms": [
+          "Arm 1: Control (ad_54 general copy)",
+          "Arm 2: Variant (concrete cost-ownership example copy)"
+        ],
+        "varied": "Ad copy emphasizing concrete cost-ownership examples vs general copy",
+        "held_fixed": "Platform, audience, geo (Northeast test slot), and budget",
+        "decision_rule": "Switch rollout preference if variant achieves lower cost per attended qualified demo while maintaining no-show rate <= 20%.",
+        "estimated_cost_usd": 60.0,
+        "available_for_test_usd": 43.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_309",
+        "detail": "Scope 309 in Northeast has max spend USD 98.0, and ad_54 has ad limit max spend USD 80.0."
+      },
+      {
+        "source_id": "scope_310",
+        "detail": "Scope 310 on West Coast has max spend USD 73.0, funded for ad_55."
+      },
+      {
+        "source_id": "delivery_783",
+        "detail": "Ad 54 in Northeast achieved $4.08 cost per outcome and 17.31% no-show rate."
+      },
+      {
+        "source_id": "delivery_784",
+        "detail": "Ad 55 on West Coast achieved $5.10 cost per outcome and 18.0% no-show rate."
+      }
+    ],
+    "rationale": "In case_153, total budget is $196.0. Rollout placements are funded up to caps: ad_54 in scope_309 is capped at $80.0 (by ad_limit_43), and ad_55 in scope_310 is funded up to its scope cap of $73.0. Total rollout spend = $153.0. Remaining budget for test slot = $43.0. A useful test requires at least $24 per arm + $12 setup fee = $60 minimum. Since $43.0 < $60.0, the test does not fit the remaining budget. Thus, fits_budget is false, and $43.0 remains unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_153",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_309\"},\"allocation_usd\":80.0},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_310\"},\"allocation_usd\":73.0}]",
+    "unallocated_budget_usd": "43",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_309\"},\"spend_usd\":102.0,\"qualifying_outcomes\":25,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.08,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"unit\":\"pct\",\"value\":17.31,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_310\"},\"spend_usd\":102.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.1,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"unit\":\"pct\",\"value\":18.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"comparison_id\":null,\"status\":\"proposed\",\"arms\":[\"Arm 1: Control (ad_54 general copy)\",\"Arm 2: Variant (concrete cost-ownership example copy)\"],\"varied\":\"Ad copy emphasizing concrete cost-ownership examples vs general copy\",\"held_fixed\":\"Platform, audience, geo (Northeast test slot), and budget\",\"decision_rule\":\"Switch rollout preference if variant achieves lower cost per attended qualified demo while maintaining no-show rate <= 20%.\",\"estimated_cost_usd\":60.0,\"available_for_test_usd\":43.0,\"fits_budget\":false,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_309\",\"detail\":\"Scope 309 in Northeast has max spend USD 98.0, and ad_54 has ad limit max spend USD 80.0.\"},{\"source_id\":\"scope_310\",\"detail\":\"Scope 310 on West Coast has max spend USD 73.0, funded for ad_55.\"},{\"source_id\":\"delivery_783\",\"detail\":\"Ad 54 in Northeast achieved $4.08 cost per outcome and 17.31% no-show rate.\"},{\"source_id\":\"delivery_784\",\"detail\":\"Ad 55 on West Coast achieved $5.10 cost per outcome and 18.0% no-show rate.\"}]",
+    "rationale": "In case_153, total budget is $196.0. Rollout placements are funded up to caps: ad_54 in scope_309 is capped at $80.0 (by ad_limit_43), and ad_55 in scope_310 is funded up to its scope cap of $73.0. Total rollout spend = $153.0. Remaining budget for test slot = $43.0. A useful test requires at least $24 per arm + $12 setup fee = $60 minimum. Since $43.0 < $60.0, the test does not fit the remaining budget. Thus, fits_budget is false, and $43.0 remains unallocated."
+  }
+}

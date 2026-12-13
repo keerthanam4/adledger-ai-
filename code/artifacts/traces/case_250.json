@@ -1,0 +1,134 @@
+{
+  "case_id": "case_250",
+  "campaign_id": "campaign_12",
+  "request": {
+    "case_id": "case_250",
+    "campaign_id": "campaign_12",
+    "question": "The account team credits a single creative edit for the improvement in attended qualified demos. What can we claim and where could we repeat it? Count one attended Token Spend Management demo per qualifying company.",
+    "as_of": "2026-01-16",
+    "decision_deadline": "2026-01-20",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "qualified_demo_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 20.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded ramp.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_250",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_161",
+        "scope": {
+          "scope_id": "scope_175"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_161",
+        "scope": {
+          "scope_id": "scope_175"
+        },
+        "spend_usd": 291.06,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.88,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "percent",
+          "value": 19.09,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_250",
+        "status": "analyzed",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": "Opening line added and CTA changed from 'Learn More' to 'See Details'.",
+        "held_fixed": "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend.",
+        "finding": "Arm B (ad_161) achieved 75 qualifying outcomes at 3.88 USD cost per outcome compared to ad_54's 33 outcomes at 8.82 USD, while both met the secondary no-show rate limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_175",
+        "detail": "Eligible scope in US Northeast."
+      },
+      {
+        "source_id": "delivery_597",
+        "detail": "Ad ad_161 achieved confirmed cost per outcome of 3.88 USD and met secondary no-show rate limit."
+      },
+      {
+        "source_id": "ab-test_250",
+        "detail": "Completed A/B test comparing control ad_54 and treatment ad_161."
+      }
+    ],
+    "rationale": "For case_250, scope_175 is the eligible scope. Ad_161 outperformed ad_54 significantly (cost per outcome of 3.88 USD vs 8.82 USD) while meeting secondary limits. We allocate the full budget of 130.0 USD to ad_161."
+  },
+  "csv_row": {
+    "case_id": "case_250",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_161\",\"scope\":{\"scope_id\":\"scope_175\"},\"allocation_usd\":130.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_161\",\"scope\":{\"scope_id\":\"scope_175\"},\"spend_usd\":291.06,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.88,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"unit\":\"percent\",\"value\":19.09,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_250\",\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":\"Opening line added and CTA changed from 'Learn More' to 'See Details'.\",\"held_fixed\":\"Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend.\",\"finding\":\"Arm B (ad_161) achieved 75 qualifying outcomes at 3.88 USD cost per outcome compared to ad_54's 33 outcomes at 8.82 USD, while both met the secondary no-show rate limit.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_175\",\"detail\":\"Eligible scope in US Northeast.\"},{\"source_id\":\"delivery_597\",\"detail\":\"Ad ad_161 achieved confirmed cost per outcome of 3.88 USD and met secondary no-show rate limit.\"},{\"source_id\":\"ab-test_250\",\"detail\":\"Completed A/B test comparing control ad_54 and treatment ad_161.\"}]",
+    "rationale": "For case_250, scope_175 is the eligible scope. Ad_161 outperformed ad_54 significantly (cost per outcome of 3.88 USD vs 8.82 USD) while meeting secondary limits. We allocate the full budget of 130.0 USD to ad_161."
+  }
+}

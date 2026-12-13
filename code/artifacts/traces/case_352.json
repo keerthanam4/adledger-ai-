@@ -1,0 +1,168 @@
+{
+  "case_id": "case_352",
+  "campaign_id": "campaign_06",
+  "request": {
+    "case_id": "case_352",
+    "campaign_id": "campaign_06",
+    "question": "AT&T is seeing interest from households that may have fewer than four eligible phones. Recommend a test that could qualify them earlier. Use the mature evidence to fund the approved rollout placements in Dallas–Fort Worth and Houston up to their applicable caps. Assess a separate test slot in Dallas–Fort Worth using the balance after those rollout allocations. A useful comparison requires at least $32 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+    "as_of": "2026-03-11",
+    "decision_deadline": "2026-03-15",
+    "budget_usd": 215.0,
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "number_transfer_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded att.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 2 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "8 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_352",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_299"
+        },
+        "allocation_usd": 69.0
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_300"
+        },
+        "allocation_usd": 75.0
+      }
+    ],
+    "unallocated_budget_usd": 71.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_299"
+        },
+        "spend_usd": 93.0,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.58,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "pct",
+          "value": 7.55,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_300"
+        },
+        "spend_usd": 93.0,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.43,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "pct",
+          "value": 7.84,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "comparison_id": null,
+        "status": "proposed",
+        "arms": [
+          "Test Arm: Fewer than four eligible phones messaging / qualification flow",
+          "Control Arm: Standard four-line requirement messaging"
+        ],
+        "varied": "Messaging regarding qualification criteria for households with fewer than four eligible phones",
+        "held_fixed": "Platform, geographic targeting, and budget allocation of $71.0 remaining test funds in Dallas-Fort Worth",
+        "decision_rule": "Switch to test messaging if cost per outcome is lower and transfer failure rate remains <= 10%.",
+        "estimated_cost_usd": 71.0,
+        "available_for_test_usd": 71.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_299",
+        "detail": "Dallas-Fort Worth scope with ad-limit_28 capping ad_28 at $69.0."
+      },
+      {
+        "source_id": "scope_300",
+        "detail": "Houston scope with max spend $75.0 for ad_29."
+      },
+      {
+        "source_id": "ad-limit_28",
+        "detail": "Signed placement clearance capping ad_28 at $69.0 in scope_299."
+      }
+    ],
+    "rationale": "Rollout allocations are funded up to applicable caps: $69.0 for ad_28 in scope_299 (capped by ad-limit_28) and $75.0 for ad_29 in scope_300. This totals $144.0. The remaining budget balance of $71.0 ($215.0 total budget - $144.0 rollout spend) is allocated to a proposed test slot in Dallas-Fort Worth to test qualifying households with fewer than four phones, satisfying the minimum $32 per arm testing requirement."
+  },
+  "csv_row": {
+    "case_id": "case_352",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_299\"},\"allocation_usd\":69.0},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_300\"},\"allocation_usd\":75.0}]",
+    "unallocated_budget_usd": "71",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_299\"},\"spend_usd\":93.0,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.58,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"pct\",\"value\":7.55,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_300\"},\"spend_usd\":93.0,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.43,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"pct\",\"value\":7.84,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"comparison_id\":null,\"status\":\"proposed\",\"arms\":[\"Test Arm: Fewer than four eligible phones messaging / qualification flow\",\"Control Arm: Standard four-line requirement messaging\"],\"varied\":\"Messaging regarding qualification criteria for households with fewer than four eligible phones\",\"held_fixed\":\"Platform, geographic targeting, and budget allocation of $71.0 remaining test funds in Dallas-Fort Worth\",\"decision_rule\":\"Switch to test messaging if cost per outcome is lower and transfer failure rate remains <= 10%.\",\"estimated_cost_usd\":71.0,\"available_for_test_usd\":71.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_299\",\"detail\":\"Dallas-Fort Worth scope with ad-limit_28 capping ad_28 at $69.0.\"},{\"source_id\":\"scope_300\",\"detail\":\"Houston scope with max spend $75.0 for ad_29.\"},{\"source_id\":\"ad-limit_28\",\"detail\":\"Signed placement clearance capping ad_28 at $69.0 in scope_299.\"}]",
+    "rationale": "Rollout allocations are funded up to applicable caps: $69.0 for ad_28 in scope_299 (capped by ad-limit_28) and $75.0 for ad_29 in scope_300. This totals $144.0. The remaining budget balance of $71.0 ($215.0 total budget - $144.0 rollout spend) is allocated to a proposed test slot in Dallas-Fort Worth to test qualifying households with fewer than four phones, satisfying the minimum $32 per arm testing requirement."
+  }
+}

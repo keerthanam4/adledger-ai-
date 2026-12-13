@@ -1,0 +1,170 @@
+{
+  "case_id": "case_561",
+  "campaign_id": "campaign_15",
+  "request": {
+    "case_id": "case_561",
+    "campaign_id": "campaign_15",
+    "question": "Review the A/B report for fulfilled featured multipack orders. Can the team apply the proposed creative edit in Greater London before the next flight? Count each paid order for the featured multipack once it is fulfilled.",
+    "as_of": "2026-12-19",
+    "decision_deadline": "2026-12-22",
+    "budget_usd": 145.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "stock_related_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded red-bull.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "5 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_561",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_187"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_187"
+        },
+        "spend_usd": 641.41,
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.54,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "unit": "pct",
+          "value": 7.29,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_166",
+        "scope": {
+          "scope_id": "scope_187"
+        },
+        "spend_usd": 641.41,
+        "qualifying_outcomes": 161,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.98,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "unit": "pct",
+          "value": null,
+          "status": "pending",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "element": "caption",
+        "proposed_change": "Retain confirmed compliant copy opening with 'Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.'",
+        "reference": "ad_67 copy",
+        "reason": "ad_166 secondary cancellation metric is pending settlement past decision deadline, leaving ad_67 as the only eligible and fully compliant ad in scope_187.",
+        "source_id": "scope_187"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_561",
+        "status": "analyzed",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": "Opening line of ad copy",
+        "held_fixed": "Audience eligibility, platform, placement, delivery dates, media asset, offer, CTA label, and total arm spend",
+        "finding": "Arm B (ad_166) achieved a lower cost per outcome ($3.98 vs $6.54), but its secondary cancellation rate report is pending settlement until 2026-12-23, which falls after the decision deadline of 2026-12-22. Therefore, ad_166 cannot be funded."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_187",
+        "detail": "Greater London mobile iOS scope eligible with max spend $145.0."
+      },
+      {
+        "source_id": "delivery_614",
+        "detail": "ad_67 confirmed primary cost per outcome $6.54 and confirmed secondary cancellation rate 7.29% <= 8.0%."
+      },
+      {
+        "source_id": "delivery_615",
+        "detail": "ad_166 secondary cancellation metric status is pending with settles_on 2026-12-23, violating compliance checks at as_of 2026-12-19."
+      },
+      {
+        "source_id": "ab-test_561",
+        "detail": "A/B test comparing ad_67 control and ad_166 treatment."
+      }
+    ],
+    "rationale": "Scope scope_187 is eligible with a max spend of $145.0. Ad ad_67 is fully compliant with confirmed primary and secondary metrics. Ad ad_166 has a pending secondary cancellation rate report settling after the decision deadline, rendering it non-compliant for allocation. Thus, the entire budget is allocated to ad_67."
+  },
+  "csv_row": {
+    "case_id": "case_561",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_187\"},\"allocation_usd\":145.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_187\"},\"spend_usd\":641.41,\"qualifying_outcomes\":98,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.54,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"unit\":\"pct\",\"value\":7.29,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_166\",\"scope\":{\"scope_id\":\"scope_187\"},\"spend_usd\":641.41,\"qualifying_outcomes\":161,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.98,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"unit\":\"pct\",\"value\":null,\"status\":\"pending\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":null}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_67\",\"element\":\"caption\",\"proposed_change\":\"Retain confirmed compliant copy opening with 'Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.'\",\"reference\":\"ad_67 copy\",\"reason\":\"ad_166 secondary cancellation metric is pending settlement past decision deadline, leaving ad_67 as the only eligible and fully compliant ad in scope_187.\",\"source_id\":\"scope_187\"}]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_561\",\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":\"Opening line of ad copy\",\"held_fixed\":\"Audience eligibility, platform, placement, delivery dates, media asset, offer, CTA label, and total arm spend\",\"finding\":\"Arm B (ad_166) achieved a lower cost per outcome ($3.98 vs $6.54), but its secondary cancellation rate report is pending settlement until 2026-12-23, which falls after the decision deadline of 2026-12-22. Therefore, ad_166 cannot be funded.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_187\",\"detail\":\"Greater London mobile iOS scope eligible with max spend $145.0.\"},{\"source_id\":\"delivery_614\",\"detail\":\"ad_67 confirmed primary cost per outcome $6.54 and confirmed secondary cancellation rate 7.29% <= 8.0%.\"},{\"source_id\":\"delivery_615\",\"detail\":\"ad_166 secondary cancellation metric status is pending with settles_on 2026-12-23, violating compliance checks at as_of 2026-12-19.\"},{\"source_id\":\"ab-test_561\",\"detail\":\"A/B test comparing ad_67 control and ad_166 treatment.\"}]",
+    "rationale": "Scope scope_187 is eligible with a max spend of $145.0. Ad ad_67 is fully compliant with confirmed primary and secondary metrics. Ad ad_166 has a pending secondary cancellation rate report settling after the decision deadline, rendering it non-compliant for allocation. Thus, the entire budget is allocated to ad_67."
+  }
+}

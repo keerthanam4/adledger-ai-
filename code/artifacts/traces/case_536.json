@@ -1,0 +1,177 @@
+{
+  "case_id": "case_536",
+  "campaign_id": "campaign_23",
+  "request": {
+    "case_id": "case_536",
+    "campaign_id": "campaign_23",
+    "question": "Stripe needs one US Eastern Payment Link placement. Compare the video viewers received with the current account clearance, then separate the A/B result from the effect of any single element. Give a controlled follow-up for the approved version. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-10-23",
+    "decision_deadline": "2026-10-26",
+    "budget_usd": 140.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "live_mode_misrouting_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 2.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded stripe.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 4 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "2 AB arm rows, 6 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "9 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_536",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_205",
+        "scope": {
+          "scope_id": "scope_1333"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_205",
+        "scope": {
+          "scope_id": "scope_1333"
+        },
+        "spend_usd": 362.2,
+        "qualifying_outcomes": 46,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.87,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "unit": "pct",
+          "value": 0.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_204",
+        "scope": {
+          "scope_id": "scope_1333"
+        },
+        "spend_usd": 362.2,
+        "qualifying_outcomes": 34,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.65,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "unit": "pct",
+          "value": 0.0,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_205",
+        "element": "video_segment",
+        "proposed_change": "Maintain the winning video framing and CTA button ('Sign Up') as verified in segment performance reports.",
+        "reference": "video-segment_588–590",
+        "reason": "ad_205 outperformed ad_204 in qualifying outcomes (46 vs 34) and cost per outcome ($7.87 vs $10.65).",
+        "source_id": "delivery_2309"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_536",
+        "status": "analyzed",
+        "arms": [
+          "arm_01 (ad_204)",
+          "arm_02 (ad_205)"
+        ],
+        "varied": "Presentation and CTA difference between ad_204 and ad_205.",
+        "held_fixed": "Same eligible randomized audience, placement, delivery dates, offer, and destination.",
+        "finding": "Ad 205 achieved 46 qualifying outcomes at $7.87 per outcome with 0.0% misrouting, outperforming ad_204 (34 outcomes at $10.65)."
+      },
+      {
+        "comparison_id": null,
+        "status": "proposed",
+        "arms": [
+          "Rollout Control (ad_205)",
+          "Rollout Treatment (ad_205 with optimized opening hook)"
+        ],
+        "varied": "Opening hook timestamp or initial caption text.",
+        "held_fixed": "Currently approved cue, audience, placement, offer, destination, and CTA.",
+        "decision_rule": "If treatment achieves lower cost per outcome with live-mode misrouting <=2.0%, adopt globally.",
+        "estimated_cost_usd": 70.0,
+        "available_for_test_usd": 140.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_2309",
+        "detail": "ad_205 achieved $7.87 cost per outcome and 46 qualifying outcomes."
+      },
+      {
+        "source_id": "ab-test_536",
+        "detail": "Completed pilot comparison between ad_205 and ad_204."
+      }
+    ],
+    "rationale": "Ad 205 delivered a superior cost per outcome ($7.87 vs $10.65) and higher qualifying outcomes (46 vs 34) while meeting the misrouting limit. Allocate the full $140.00 budget to ad_205 in scope_1333."
+  },
+  "csv_row": {
+    "case_id": "case_536",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_205\",\"scope\":{\"scope_id\":\"scope_1333\"},\"allocation_usd\":140.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_205\",\"scope\":{\"scope_id\":\"scope_1333\"},\"spend_usd\":362.2,\"qualifying_outcomes\":46,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.87,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"unit\":\"pct\",\"value\":0.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_204\",\"scope\":{\"scope_id\":\"scope_1333\"},\"spend_usd\":362.2,\"qualifying_outcomes\":34,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.65,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"unit\":\"pct\",\"value\":0.0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_205\",\"element\":\"video_segment\",\"proposed_change\":\"Maintain the winning video framing and CTA button ('Sign Up') as verified in segment performance reports.\",\"reference\":\"video-segment_588–590\",\"reason\":\"ad_205 outperformed ad_204 in qualifying outcomes (46 vs 34) and cost per outcome ($7.87 vs $10.65).\",\"source_id\":\"delivery_2309\"}]",
+    "comparisons_json": "[{\"comparison_id\":\"ab-test_536\",\"status\":\"analyzed\",\"arms\":[\"arm_01 (ad_204)\",\"arm_02 (ad_205)\"],\"varied\":\"Presentation and CTA difference between ad_204 and ad_205.\",\"held_fixed\":\"Same eligible randomized audience, placement, delivery dates, offer, and destination.\",\"finding\":\"Ad 205 achieved 46 qualifying outcomes at $7.87 per outcome with 0.0% misrouting, outperforming ad_204 (34 outcomes at $10.65).\"},{\"comparison_id\":null,\"status\":\"proposed\",\"arms\":[\"Rollout Control (ad_205)\",\"Rollout Treatment (ad_205 with optimized opening hook)\"],\"varied\":\"Opening hook timestamp or initial caption text.\",\"held_fixed\":\"Currently approved cue, audience, placement, offer, destination, and CTA.\",\"decision_rule\":\"If treatment achieves lower cost per outcome with live-mode misrouting <=2.0%, adopt globally.\",\"estimated_cost_usd\":70.0,\"available_for_test_usd\":140.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2309\",\"detail\":\"ad_205 achieved $7.87 cost per outcome and 46 qualifying outcomes.\"},{\"source_id\":\"ab-test_536\",\"detail\":\"Completed pilot comparison between ad_205 and ad_204.\"}]",
+    "rationale": "Ad 205 delivered a superior cost per outcome ($7.87 vs $10.65) and higher qualifying outcomes (46 vs 34) while meeting the misrouting limit. Allocate the full $140.00 budget to ad_205 in scope_1333."
+  }
+}

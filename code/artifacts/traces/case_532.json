@@ -1,0 +1,140 @@
+{
+  "case_id": "case_532",
+  "campaign_id": "campaign_02",
+  "request": {
+    "case_id": "case_532",
+    "campaign_id": "campaign_02",
+    "question": "We can run one more $125 block for Target. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $18 per qualifying unit for ad_09 and $25 for ad_11. These amounts already reflect returns and offer credits. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+    "as_of": "2026-12-16",
+    "decision_deadline": "2026-12-19",
+    "budget_usd": 125.0,
+    "objective": "net_value",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "late_gift_fulfillment_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 6.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded target.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "1 scopes, 0 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "2 delivery rows retrieved"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_532",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1441"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1441"
+        },
+        "spend_usd": 1261.56,
+        "qualifying_outcomes": 192,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 4800.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "percent",
+          "value": 3.85,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1441"
+        },
+        "spend_usd": 1261.56,
+        "qualifying_outcomes": 240,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 4320.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "percent",
+          "value": 3.61,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1441",
+        "detail": "Twin Cities scope eligible with max spend USD 125.0."
+      },
+      {
+        "source_id": "delivery_2450",
+        "detail": "Ad ad_11 delivered 192 qualifying outcomes with signed contribution $25/unit, totaling $4,800 net value."
+      },
+      {
+        "source_id": "delivery_2449",
+        "detail": "Ad ad_09 delivered 240 qualifying outcomes with signed contribution $18/unit, totaling $4,320 net value."
+      }
+    ],
+    "rationale": "Under the objective `net_value`, we calculate total net contribution using the published signed contribution terms effective on 2026-12-15 ($18 per unit for ad_09 and $25 per unit for ad_11). For ad_09: 240 units * $18 = $4,320. For ad_11: 192 units * $25 = $4,800. Ad_11 generates higher net value and meets the secondary limit (3.85% <= 6.0%), making it the optimal selection to fund up to the $125.0 scope maximum."
+  },
+  "csv_row": {
+    "case_id": "case_532",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1441\"},\"allocation_usd\":125.0}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1441\"},\"spend_usd\":1261.56,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":4800.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":3.85,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1441\"},\"spend_usd\":1261.56,\"qualifying_outcomes\":240,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":4320.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":3.61,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1441\",\"detail\":\"Twin Cities scope eligible with max spend USD 125.0.\"},{\"source_id\":\"delivery_2450\",\"detail\":\"Ad ad_11 delivered 192 qualifying outcomes with signed contribution $25/unit, totaling $4,800 net value.\"},{\"source_id\":\"delivery_2449\",\"detail\":\"Ad ad_09 delivered 240 qualifying outcomes with signed contribution $18/unit, totaling $4,320 net value.\"}]",
+    "rationale": "Under the objective `net_value`, we calculate total net contribution using the published signed contribution terms effective on 2026-12-15 ($18 per unit for ad_09 and $25 per unit for ad_11). For ad_09: 240 units * $18 = $4,320. For ad_11: 192 units * $25 = $4,800. Ad_11 generates higher net value and meets the secondary limit (3.85% <= 6.0%), making it the optimal selection to fund up to the $125.0 scope maximum."
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "case_id": "case_598",
+  "campaign_id": "campaign_07",
+  "request": {
+    "case_id": "case_598",
+    "campaign_id": "campaign_07",
+    "question": "DailyObjects wants buyers to check their phone model before picking a colour. What A/B test would show whether leading with compatibility helps? Use the mature evidence to fund the approved rollout placements in Mumbai and Delhi NCR up to their applicable caps. Assess a separate test slot in Mumbai using the balance after those rollout allocations. A useful comparison requires at least $20 of media per arm plus a one-time $16 setup fee. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+    "as_of": "2026-05-13",
+    "decision_deadline": "2026-05-15",
+    "budget_usd": 207.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_stack_case_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_case_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "tool_calls": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "summary": "Loaded dailyobjects.md"
+    },
+    {
+      "tool": "get_scopes_and_limits",
+      "args": {},
+      "summary": "2 scopes, 2 active ad_limits"
+    },
+    {
+      "tool": "get_performance_ledger",
+      "args": {},
+      "summary": "3 delivery rows retrieved"
+    },
+    {
+      "tool": "get_ab_tests_and_video_segments",
+      "args": {},
+      "summary": "0 AB arm rows, 0 video segments"
+    },
+    {
+      "tool": "get_creatives_and_peers",
+      "args": {
+        "include_peers": false
+      },
+      "summary": "6 creatives returned"
+    }
+  ],
+  "critic_history": [
+    {
+      "attempt": 0,
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "final_critic_passed": true,
+  "plan": {
+    "case_id": "case_598",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_303"
+        },
+        "allocation_usd": 60.0
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_304"
+        },
+        "allocation_usd": 82.0
+      }
+    ],
+    "unallocated_budget_usd": 65.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_303"
+        },
+        "spend_usd": 100.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "pct",
+          "value": 6.38,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_304"
+        },
+        "spend_usd": 100.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.14,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "pct",
+          "value": 6.82,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "comparison_id": null,
+        "status": "proposed",
+        "arms": [
+          "Control: Ad without explicit compatibility prompt",
+          "Treatment: Ad prompting shoppers to check phone model compatibility before picking color"
+        ],
+        "varied": "Ad copy opening prompt regarding device compatibility",
+        "held_fixed": "Platform (Facebook feed), device (mobile), os (iOS), geography (Mumbai test slot), and total media budget per arm.",
+        "estimated_cost_usd": 56.0,
+        "available_for_test_usd": 65.0,
+        "fits_budget": true,
+        "fits_deadline": true,
+        "decision_rule": "Switch rollout weighting or adopt treatment if treatment achieves a lower cost per retained eligible case order with return rate <= 10.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_303",
+        "detail": "Mumbai scope with max spend USD 106.0 and ad_33 capped at USD 60.0."
+      },
+      {
+        "source_id": "scope_304",
+        "detail": "Delhi NCR scope with max spend USD 82.0."
+      },
+      {
+        "source_id": "ad-limit_34",
+        "detail": "Signed placement clearance capping ad_33 at USD 60.0 in scope_303."
+      }
+    ],
+    "rationale": "Approved rollout placements in Mumbai (scope_303) and Delhi NCR (scope_304) are funded up to applicable caps: USD 60.0 for ad_33 in Mumbai (capped by ad-limit_34) and USD 82.0 for ad_34 in Delhi NCR. Total rollout spend is USD 142.0. The remaining balance of USD 65.0 exceeds the required USD 56.0 test cost ($20/arm + $16 setup fee), allowing a separate test slot in Mumbai for the proposed A/B test. Unallocated budget is USD 65.0."
+  },
+  "csv_row": {
+    "case_id": "case_598",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_303\"},\"allocation_usd\":60.0},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_304\"},\"allocation_usd\":82.0}]",
+    "unallocated_budget_usd": "65",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_303\"},\"spend_usd\":100.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"unit\":\"pct\",\"value\":6.38,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_304\"},\"spend_usd\":100.0,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.14,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"unit\":\"pct\",\"value\":6.82,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"comparison_id\":null,\"status\":\"proposed\",\"arms\":[\"Control: Ad without explicit compatibility prompt\",\"Treatment: Ad prompting shoppers to check phone model compatibility before picking color\"],\"varied\":\"Ad copy opening prompt regarding device compatibility\",\"held_fixed\":\"Platform (Facebook feed), device (mobile), os (iOS), geography (Mumbai test slot), and total media budget per arm.\",\"estimated_cost_usd\":56.0,\"available_for_test_usd\":65.0,\"fits_budget\":true,\"fits_deadline\":true,\"decision_rule\":\"Switch rollout weighting or adopt treatment if treatment achieves a lower cost per retained eligible case order with return rate <= 10.0%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_303\",\"detail\":\"Mumbai scope with max spend USD 106.0 and ad_33 capped at USD 60.0.\"},{\"source_id\":\"scope_304\",\"detail\":\"Delhi NCR scope with max spend USD 82.0.\"},{\"source_id\":\"ad-limit_34\",\"detail\":\"Signed placement clearance capping ad_33 at USD 60.0 in scope_303.\"}]",
+    "rationale": "Approved rollout placements in Mumbai (scope_303) and Delhi NCR (scope_304) are funded up to applicable caps: USD 60.0 for ad_33 in Mumbai (capped by ad-limit_34) and USD 82.0 for ad_34 in Delhi NCR. Total rollout spend is USD 142.0. The remaining balance of USD 65.0 exceeds the required USD 56.0 test cost ($20/arm + $16 setup fee), allowing a separate test slot in Mumbai for the proposed A/B test. Unallocated budget is USD 65.0."
+  }
+}
